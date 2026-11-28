@@ -3545,5 +3545,74 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261128_1445",
+  "t": "2026-11-28T22:42:41+00:00",
+  "template": "flash",
+  "music": "Gathering Darkness",
+  "hook": "Zooming in on NGC 4449.",
+  "closer": "12.5 MILLION LIGHT-YEARS",
+  "assets": [
+   "potm2405e"
+  ],
+  "windows": [],
+  "hashes": [
+   8278056988818074096,
+   17501429025672854000,
+   17339299439087513832,
+   17339299164209606892,
+   17339299164226384108,
+   8115997493154623780
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261128_1447",
+  "t": "2026-11-28T22:44:25+00:00",
+  "template": "target",
+  "music": "Rite of Passage",
+  "hook": "Zooming in on Westerlund 2.",
+  "closer": "NAME OUR NEXT DESTINATION",
+  "assets": [
+   "potm2512a"
+  ],
+  "windows": [],
+  "hashes": [
+   16456883768584640908,
+   7104578368294194373,
+   10576741526926050703,
+   14420633181538340759,
+   12169140751129085843,
+   7021491484642743247
+  ],
+  "narrated": true,
+  "clean": true
+ },
+ {
+  "id": "20261128_1460",
+  "t": "2026-11-28T22:46:01+00:00",
+  "template": "guess",
+  "music": "Impact Prelude",
+  "hook": "Guess the distance in light-years.",
+  "closer": "WHICH ONE SURPRISED YOU?",
+  "assets": [
+   "heic2012b",
+   "heic2505g",
+   "potw2510a",
+   "potw2446a"
+  ],
+  "windows": [],
+  "hashes": [
+   9279887969357461752,
+   872596703848695808,
+   5207113915403879936,
+   13869099901125196964,
+   13875590696691103744,
+   11585650886256295036
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]
