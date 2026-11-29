@@ -3662,5 +3662,49 @@
   ],
   "narrated": true,
   "clean": true
+ },
+ {
+  "id": "20261129_1479",
+  "t": "2026-11-29T22:50:25+00:00",
+  "template": "flash",
+  "music": "Crossing the Chasm",
+  "hook": "Zooming in on the Butterfly Nebula.",
+  "closer": "3,400 LIGHT-YEARS",
+  "assets": [
+   "weic2517a"
+  ],
+  "windows": [],
+  "hashes": [
+   16846218947811381400,
+   16855227281474355352,
+   18008148794671153296,
+   18008146594641264768,
+   17431720885070447040,
+   17436224484697817536
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261129_1482",
+  "t": "2026-11-29T22:52:13+00:00",
+  "template": "target",
+  "music": "Mesmerize",
+  "hook": "Have you seen Abell S1063?",
+  "closer": "WHERE SHOULD WE GO NEXT?",
+  "assets": [
+   "potm2505a"
+  ],
+  "windows": [],
+  "hashes": [
+   12859172087023575337,
+   10570076903346053545,
+   1779543037704177825,
+   2124206389149622408,
+   3746391191364624608,
+   6981947634735016036
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]

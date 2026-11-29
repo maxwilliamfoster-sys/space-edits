@@ -3353,6 +3353,36 @@
     "heic1919b",
     "heic1920a"
    ]
+  },
+  {
+   "id": "20261129_1479",
+   "seed": 1479,
+   "template": "flash",
+   "music": "Crossing the Chasm",
+   "qc": true,
+   "assets": [
+    "weic2517a"
+   ]
+  },
+  {
+   "id": "20261129_1481",
+   "seed": 1481,
+   "template": "target",
+   "music": "Echoes of Time v2",
+   "qc": true,
+   "assets": [
+    "heic1720a"
+   ]
+  },
+  {
+   "id": "20261129_1482",
+   "seed": 1482,
+   "template": "target",
+   "music": "Mesmerize",
+   "qc": true,
+   "assets": [
+    "potm2505a"
+   ]
   }
  ],
  "usage": {
@@ -3432,13 +3462,13 @@
   "weic2305b": 4,
   "weic2311a": 1,
   "weic2608b": 1,
-  "heic1720a": 29,
+  "heic1720a": 30,
   "potm2303b": 6,
   "heic1816b": 5,
   "heic2211a": 1,
   "potm2410c": 1,
   "weic2427b": 4,
-  "potm2505a": 6,
+  "potm2505a": 7,
   "potw2418a": 3,
   "potm2506d": 2,
   "heic1811a": 10,
@@ -3472,7 +3502,7 @@
   "weic2518a": 6,
   "heic2108b": 2,
   "weic2612b": 4,
-  "weic2517a": 7,
+  "weic2517a": 8,
   "weic2423a": 1,
   "weic2503c": 6,
   "potw2502a": 1,
