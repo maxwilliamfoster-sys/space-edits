@@ -3706,5 +3706,49 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261130_1487",
+  "t": "2026-11-30T19:40:02+00:00",
+  "template": "flash",
+  "music": "Eternal Hope",
+  "hook": "Destination: MACS J1149.",
+  "closer": "5 BILLION LIGHT-YEARS",
+  "assets": [
+   "potm2601b"
+  ],
+  "windows": [],
+  "hashes": [
+   5290705851922040924,
+   2975991982859803220,
+   7808389507271137882,
+   5640882653084835352,
+   5253573085189724696,
+   4969988145666341432
+  ],
+  "narrated": true,
+  "clean": true
+ },
+ {
+  "id": "20261130_1498",
+  "t": "2026-11-30T19:42:13+00:00",
+  "template": "target",
+  "music": "Dreams Become Real",
+  "hook": "We flew to the Treasure Chest Nebula.",
+  "closer": "WHERE SHOULD WE GO NEXT?",
+  "assets": [
+   "potm2607b"
+  ],
+  "windows": [],
+  "hashes": [
+   227533680934918,
+   16784028303210509464,
+   4255506858645440688,
+   18228593162381846158,
+   12730758835654398088,
+   18429821908623504934
+  ],
+  "narrated": true,
+  "clean": true
  }
 ]

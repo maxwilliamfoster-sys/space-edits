@@ -3383,6 +3383,46 @@
    "assets": [
     "potm2505a"
    ]
+  },
+  {
+   "id": "20261130_1487",
+   "seed": 1487,
+   "template": "flash",
+   "music": "Eternal Hope",
+   "qc": true,
+   "assets": [
+    "potm2601b"
+   ]
+  },
+  {
+   "id": "20261130_1491",
+   "seed": 1491,
+   "template": "target",
+   "music": "Cut and Run",
+   "qc": true,
+   "assets": [
+    "heic1513a"
+   ]
+  },
+  {
+   "id": "20261130_1495",
+   "seed": 1495,
+   "template": "target",
+   "music": "Cut and Run",
+   "qc": true,
+   "assets": [
+    "heic1513a"
+   ]
+  },
+  {
+   "id": "20261130_1498",
+   "seed": 1498,
+   "template": "target",
+   "music": "Dreams Become Real",
+   "qc": true,
+   "assets": [
+    "potm2607b"
+   ]
   }
  ],
  "usage": {
@@ -3395,7 +3435,7 @@
   "sdo_flare": 19,
   "weic2214b": 9,
   "potm2211a": 4,
-  "potm2601b": 9,
+  "potm2601b": 10,
   "potw2511a": 2,
   "potw2425a": 5,
   "potm2410b": 2,
@@ -3507,7 +3547,7 @@
   "weic2503c": 6,
   "potw2502a": 1,
   "potm2608a": 2,
-  "potm2607b": 7,
+  "potm2607b": 8,
   "heic2204c": 1,
   "potw2444a": 1,
   "potm2305a": 1,
@@ -3680,7 +3720,7 @@
   "potw2543a": 1,
   "potw2315a": 1,
   "potw2545a": 1,
-  "heic1513a": 6,
+  "heic1513a": 8,
   "potm2405d": 1,
   "heic2004b": 1,
   "heic1906b": 1,
