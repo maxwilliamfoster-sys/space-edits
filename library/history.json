@@ -3423,6 +3423,36 @@
    "assets": [
     "potm2607b"
    ]
+  },
+  {
+   "id": "20261202_1503",
+   "seed": 1503,
+   "template": "flash",
+   "music": "Windswept",
+   "qc": true,
+   "assets": [
+    "potw2422a"
+   ]
+  },
+  {
+   "id": "20261202_1506",
+   "seed": 1506,
+   "template": "target",
+   "music": "Crossing the Chasm",
+   "qc": true,
+   "assets": [
+    "weic2503c"
+   ]
+  },
+  {
+   "id": "20261202_1512",
+   "seed": 1512,
+   "template": "flash",
+   "music": "Epic Unease",
+   "qc": true,
+   "assets": [
+    "weic2216c"
+   ]
   }
  ],
  "usage": {
@@ -3544,7 +3574,7 @@
   "weic2612b": 4,
   "weic2517a": 8,
   "weic2423a": 1,
-  "weic2503c": 6,
+  "weic2503c": 7,
   "potw2502a": 1,
   "potm2608a": 2,
   "potm2607b": 8,
@@ -3658,7 +3688,7 @@
   "potw2551a": 1,
   "weic2205b": 1,
   "weic2517b": 5,
-  "weic2216c": 5,
+  "weic2216c": 6,
   "weic2411d": 5,
   "potw2435a": 2,
   "weic2327a": 5,
@@ -3743,6 +3773,7 @@
   "potw2547a": 1,
   "potm2409a": 1,
   "potw2531a": 1,
-  "potw2342a": 1
+  "potw2342a": 1,
+  "potw2422a": 1
  }
 }

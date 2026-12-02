@@ -3750,5 +3750,71 @@
   ],
   "narrated": true,
   "clean": true
+ },
+ {
+  "id": "20261202_1503",
+  "t": "2026-12-02T03:24:06+00:00",
+  "template": "flash",
+  "music": "Windswept",
+  "hook": "Zooming in on NGC 4731.",
+  "closer": "43 MILLION LIGHT-YEARS",
+  "assets": [
+   "potw2422a"
+  ],
+  "windows": [],
+  "hashes": [
+   608039280186479571,
+   590094700531154899,
+   13634015604572115,
+   6808659198803959,
+   3461069572577294591,
+   3463329894140866815
+  ],
+  "narrated": true,
+  "clean": true
+ },
+ {
+  "id": "20261202_1506",
+  "t": "2026-12-02T03:25:46+00:00",
+  "template": "target",
+  "music": "Crossing the Chasm",
+  "hook": "Destination: Lynds 483.",
+  "closer": "COMMENT THE NEXT STOP",
+  "assets": [
+   "weic2503c"
+  ],
+  "windows": [],
+  "hashes": [
+   32915580904602893,
+   6953557859698262023,
+   13256282734848,
+   13862377635327465758,
+   104958263296,
+   106057479225344
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261202_1512",
+  "t": "2026-12-02T03:27:36+00:00",
+  "template": "flash",
+  "music": "Epic Unease",
+  "hook": "Real footage of the Pillars of Creation.",
+  "closer": "6,500 LIGHT-YEARS",
+  "assets": [
+   "weic2216c"
+  ],
+  "windows": [],
+  "hashes": [
+   2560829362675259404,
+   14061269262539728400,
+   10359162643028954278,
+   9119722327853776076,
+   4503190348684192820,
+   3188265462457780712
+  ],
+  "narrated": true,
+  "clean": true
  }
 ]
