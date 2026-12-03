@@ -3453,6 +3453,63 @@
    "assets": [
     "weic2216c"
    ]
+  },
+  {
+   "id": "20261203_1515",
+   "seed": 1515,
+   "template": "guess",
+   "music": "Dark Fog",
+   "qc": true,
+   "assets": [
+    "potw2514a",
+    "potm2410b",
+    "weic2611a",
+    "potw2321a"
+   ]
+  },
+  {
+   "id": "20261203_1517",
+   "seed": 1517,
+   "template": "target",
+   "music": "Call to Adventure",
+   "qc": true,
+   "assets": [
+    "heic1513a"
+   ]
+  },
+  {
+   "id": "20261203_1518",
+   "seed": 1518,
+   "template": "target",
+   "music": "Ghost Story",
+   "qc": true,
+   "assets": [
+    "heic1720a"
+   ]
+  },
+  {
+   "id": "20261203_1520",
+   "seed": 1520,
+   "template": "target",
+   "music": "Gathering Darkness",
+   "qc": true,
+   "assets": [
+    "weic2518b"
+   ]
+  },
+  {
+   "id": "20261203_1526",
+   "seed": 1526,
+   "template": "timemachine",
+   "music": "Crossing the Chasm",
+   "qc": true,
+   "assets": [
+    "heic2406a",
+    "weic2517b",
+    "potm2512a",
+    "potw2535a",
+    "potw2418a"
+   ]
   }
  ],
  "usage": {
@@ -3468,7 +3525,7 @@
   "potm2601b": 10,
   "potw2511a": 2,
   "potw2425a": 5,
-  "potm2410b": 2,
+  "potm2410b": 3,
   "heic2011c": 11,
   "heic1816a": 8,
   "potw2434a": 1,
@@ -3532,21 +3589,21 @@
   "weic2305b": 4,
   "weic2311a": 1,
   "weic2608b": 1,
-  "heic1720a": 30,
+  "heic1720a": 31,
   "potm2303b": 6,
   "heic1816b": 5,
   "heic2211a": 1,
   "potm2410c": 1,
   "weic2427b": 4,
   "potm2505a": 7,
-  "potw2418a": 3,
+  "potw2418a": 4,
   "potm2506d": 2,
   "heic1811a": 10,
   "heic1901b": 14,
   "weic2218a": 6,
   "potm2405e": 3,
   "potw2406a": 1,
-  "weic2518b": 7,
+  "weic2518b": 8,
   "potm2603b": 3,
   "heic2505d": 7,
   "heic1819b": 5,
@@ -3568,7 +3625,7 @@
   "potw2528a": 1,
   "weic2427c": 2,
   "heic2502b": 4,
-  "potm2512a": 11,
+  "potm2512a": 12,
   "weic2518a": 6,
   "heic2108b": 2,
   "weic2612b": 4,
@@ -3585,7 +3642,7 @@
   "potm2604b": 3,
   "potm2401a": 1,
   "weic2407b": 1,
-  "potw2535a": 1,
+  "potw2535a": 2,
   "heic1720b": 1,
   "potw2439a": 1,
   "heic1707b": 1,
@@ -3630,7 +3687,7 @@
   "potw2317a": 1,
   "potw2534a": 2,
   "heic1910b": 2,
-  "potw2514a": 4,
+  "potw2514a": 5,
   "potm2602a": 2,
   "potm2408a": 4,
   "heic1812c": 2,
@@ -3687,13 +3744,13 @@
   "potw2430a": 1,
   "potw2551a": 1,
   "weic2205b": 1,
-  "weic2517b": 5,
+  "weic2517b": 6,
   "weic2216c": 6,
   "weic2411d": 5,
   "potw2435a": 2,
   "weic2327a": 5,
   "potw2318a": 2,
-  "weic2611a": 8,
+  "weic2611a": 9,
   "potw2420a": 1,
   "potw2542a": 3,
   "potw2446a": 3,
@@ -3710,7 +3767,7 @@
   "potm2211b": 3,
   "potw2538a": 5,
   "potw2512a": 1,
-  "heic2406a": 2,
+  "heic2406a": 3,
   "potw2437a": 2,
   "weic2307c": 1,
   "potw2539a": 2,
@@ -3719,7 +3776,7 @@
   "potm2506c": 1,
   "potw2310a": 3,
   "potw2338a": 1,
-  "potw2321a": 1,
+  "potw2321a": 2,
   "weic2503b": 3,
   "potm2603a": 3,
   "weic2616c": 1,
@@ -3750,7 +3807,7 @@
   "potw2543a": 1,
   "potw2315a": 1,
   "potw2545a": 1,
-  "heic1513a": 8,
+  "heic1513a": 9,
   "potm2405d": 1,
   "heic2004b": 1,
   "heic1906b": 1,

@@ -3816,5 +3816,78 @@
   ],
   "narrated": true,
   "clean": true
+ },
+ {
+  "id": "20261203_1515",
+  "t": "2026-12-03T08:10:15+00:00",
+  "template": "guess",
+  "music": "Dark Fog",
+  "hook": "Light-years quiz: how far is this?",
+  "closer": "WHICH ONE SURPRISED YOU?",
+  "assets": [
+   "potw2514a",
+   "potm2410b",
+   "weic2611a",
+   "potw2321a"
+  ],
+  "windows": [],
+  "hashes": [
+   33892304071476440,
+   8681954367240040314,
+   11880760734628507888,
+   3738780408284215512,
+   7082165203104,
+   79165322752498
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261203_1520",
+  "t": "2026-12-03T08:12:19+00:00",
+  "template": "target",
+  "music": "Gathering Darkness",
+  "hook": "A closer look at Pismis 24.",
+  "closer": "NAME OUR NEXT DESTINATION",
+  "assets": [
+   "weic2518b"
+  ],
+  "windows": [],
+  "hashes": [
+   31790943153729536,
+   13884650641984709568,
+   8428487393854128192,
+   67814256290191536,
+   17361623819962334456,
+   215818965139520
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261203_1526",
+  "t": "2026-12-03T08:14:46+00:00",
+  "template": "timemachine",
+  "music": "Crossing the Chasm",
+  "hook": "Telescopes look into the universe's past.",
+  "closer": "YOU ARE LOOKING BACK IN TIME",
+  "assets": [
+   "heic2406a",
+   "weic2517b",
+   "potm2512a",
+   "potw2535a",
+   "potw2418a"
+  ],
+  "windows": [],
+  "hashes": [
+   9288951819330969824,
+   944692446009340384,
+   22906559212417496,
+   16057216104676778728,
+   70358886303003120,
+   229723790763124
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]
