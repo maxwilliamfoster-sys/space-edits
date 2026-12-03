@@ -3510,10 +3510,82 @@
     "potw2535a",
     "potw2418a"
    ]
+  },
+  {
+   "id": "20261203_1529",
+   "seed": 1529,
+   "template": "target",
+   "music": "Echoes of Time v2",
+   "qc": true,
+   "assets": [
+    "heic2304d"
+   ]
+  },
+  {
+   "id": "20261203_1530",
+   "seed": 1530,
+   "template": "flash",
+   "music": "Crossing the Chasm",
+   "qc": true,
+   "assets": [
+    "heic1720a"
+   ]
+  },
+  {
+   "id": "20261203_1531",
+   "seed": 1531,
+   "template": "top7",
+   "music": "Crossing the Chasm",
+   "qc": true,
+   "assets": [
+    "weic2411b",
+    "weic2517a",
+    "weic2216d",
+    "potm2410a",
+    "potw2440a",
+    "potw2542a",
+    "potw2527a"
+   ]
+  },
+  {
+   "id": "20261203_1536",
+   "seed": 1536,
+   "template": "flash",
+   "music": "Dreams Become Real",
+   "qc": true,
+   "assets": [
+    "heic1903a"
+   ]
+  },
+  {
+   "id": "20261203_1546",
+   "seed": 1546,
+   "template": "target",
+   "music": "Long Time Coming",
+   "qc": true,
+   "assets": [
+    "heic1513a"
+   ]
+  },
+  {
+   "id": "20261203_1547",
+   "seed": 1547,
+   "template": "deep",
+   "music": "Windswept",
+   "qc": true,
+   "assets": [
+    "earth_exp65",
+    "mercury_transit",
+    "potm2512b",
+    "potm2306c",
+    "potm2306c",
+    "potm2208a",
+    "heic1615a"
+   ]
   }
  ],
  "usage": {
-  "earth_exp65": 167,
+  "earth_exp65": 168,
   "weic2510b": 1,
   "potw2428a": 1,
   "weic2520b": 1,
@@ -3533,7 +3605,7 @@
   "weic2420a": 3,
   "heic2018b": 2,
   "potm2606a": 6,
-  "mercury_transit": 18,
+  "mercury_transit": 19,
   "potm2510b": 2,
   "weic2427a": 2,
   "weic2420c": 6,
@@ -3551,7 +3623,7 @@
   "potm2312a": 7,
   "potw2403a": 1,
   "heic2301b": 1,
-  "potm2306c": 12,
+  "potm2306c": 14,
   "heic1417a": 7,
   "weic2606a": 9,
   "heic1712b": 1,
@@ -3559,8 +3631,8 @@
   "heic1711b": 4,
   "heic2604a": 2,
   "potw2517a": 4,
-  "heic1903a": 13,
-  "potw2527a": 5,
+  "heic1903a": 14,
+  "potw2527a": 6,
   "potw2525a": 1,
   "potw2316a": 2,
   "weic2517c": 4,
@@ -3571,7 +3643,7 @@
   "heic1716a": 1,
   "weic2212e": 1,
   "potw2445a": 1,
-  "heic2304d": 7,
+  "heic2304d": 8,
   "heic1711a": 7,
   "weic2620a": 2,
   "potm2604a": 1,
@@ -3581,15 +3653,15 @@
   "weic2608c": 4,
   "potm2606b": 4,
   "heic2002a": 14,
-  "heic1615a": 5,
+  "heic1615a": 6,
   "weic2303a": 1,
-  "weic2411b": 4,
+  "weic2411b": 5,
   "potw2235c": 1,
   "potm2305c": 4,
   "weic2305b": 4,
   "weic2311a": 1,
   "weic2608b": 1,
-  "heic1720a": 31,
+  "heic1720a": 32,
   "potm2303b": 6,
   "heic1816b": 5,
   "heic2211a": 1,
@@ -3611,7 +3683,7 @@
   "potw2235a": 1,
   "heic2505g": 9,
   "heic1801a": 5,
-  "weic2216d": 5,
+  "weic2216d": 6,
   "weic2305a": 3,
   "weic2211c": 14,
   "potw2510a": 6,
@@ -3629,7 +3701,7 @@
   "weic2518a": 6,
   "heic2108b": 2,
   "weic2612b": 4,
-  "weic2517a": 8,
+  "weic2517a": 9,
   "weic2423a": 1,
   "weic2503c": 7,
   "potw2502a": 1,
@@ -3677,12 +3749,12 @@
   "potw2521a": 3,
   "potw2452a": 1,
   "potw2450a": 1,
-  "potm2208a": 1,
+  "potm2208a": 2,
   "potm2507a": 1,
   "potw2537a": 2,
   "weic2605b": 1,
   "potw2533a": 1,
-  "potm2410a": 1,
+  "potm2410a": 2,
   "potw2507a": 1,
   "potw2317a": 1,
   "potw2534a": 2,
@@ -3752,7 +3824,7 @@
   "potw2318a": 2,
   "weic2611a": 9,
   "potw2420a": 1,
-  "potw2542a": 3,
+  "potw2542a": 4,
   "potw2446a": 3,
   "potm2412b": 2,
   "heic2112b": 4,
@@ -3807,7 +3879,7 @@
   "potw2543a": 1,
   "potw2315a": 1,
   "potw2545a": 1,
-  "heic1513a": 9,
+  "heic1513a": 10,
   "potm2405d": 1,
   "heic2004b": 1,
   "heic1906b": 1,
@@ -3819,7 +3891,7 @@
   "potm2511a": 1,
   "potw2520a": 1,
   "potw2442a": 1,
-  "potw2440a": 1,
+  "potw2440a": 2,
   "potw2413a": 1,
   "heic1912c": 1,
   "potm2508a": 1,
@@ -3831,6 +3903,7 @@
   "potm2409a": 1,
   "potw2531a": 1,
   "potw2342a": 1,
-  "potw2422a": 1
+  "potw2422a": 1,
+  "potm2512b": 1
  }
 }
