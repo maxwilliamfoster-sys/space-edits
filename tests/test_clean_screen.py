@@ -23,8 +23,10 @@ def plan(seed, template=None):
 
 
 class Draw(unittest.TestCase):
-    def test_half_of_edits_are_clean(self):
-        arms = [plan(f"c{s}")["clean"] for s in range(300)]
+    def test_half_of_edits_are_clean_at_half_share(self):
+        # decided 2026-12-03 (no clear winner): the default is 0 now; the draw still works if the test comes back
+        with mock.patch.object(compose, "CLEAN_SHARE", 0.5):
+            arms = [plan(f"c{s}")["clean"] for s in range(300)]
         self.assertTrue(0.4 < sum(arms) / len(arms) < 0.6)
 
     def test_the_draw_keeps_a_seeds_shots_and_text(self):

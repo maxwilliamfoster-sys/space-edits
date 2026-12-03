@@ -67,6 +67,15 @@ FORMAT_HASHTAGS = {
     "countdown": [["#space", "#top5", "#universe", "#hubble"], ["#astronomy", "#ranking", "#galaxy", "#webb"]],
     "drift": [["#space", "#relaxing", "#universe", "#webb"], ["#calm", "#cosmos", "#nebula", "#hubble"]],
 }
+# Top 7 list (compose.plan_top7, tracker test 'space-top7'). The title is held on screen the whole video, so it must stay true
+# of every list: 7 real places, ranked by distance, #1 the farthest. Structure borrowed from @astronomy_hq's 61 s list; the
+# words are our own.
+TOP7_TITLES = ["7 REAL PLACES IN SPACE, RANKED BY DISTANCE", "7 REAL PLACES IN SPACE. #1 IS THE FARTHEST",
+               "HOW FAR AWAY? 7 REAL PLACES, RANKED", "7 REAL TELESCOPE VIEWS, NEAREST TO FARTHEST"]
+TOP7_HOOKS = ["7 real places, ranked by distance.", "7 real telescope views. Farthest last.",
+              "Ranked: 7 real places across the universe.", "7 real views of space, nearest first.",
+              "7 real places in space, ranked.", "7 stops across the universe, farthest last."]
+TOP7_HASHTAGS = [["#space", "#top7", "#universe", "#webb"], ["#astronomy", "#ranking", "#galaxy", "#hubble"]]
 # The named-target cut (compose.plan_target). Kept apart from FORMAT_HOOKS: {name} is filled in from the clip.
 TARGET_HOOKS = ["We flew to {name}.", "Next stop: {name}.", "This is {name}. It's real.", "Real footage of {name}.",
                 "Destination: {name}.", "Have you seen {name}?", "A closer look at {name}.", "Zooming in on {name}."]

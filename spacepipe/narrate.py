@@ -280,6 +280,21 @@ def script(p):
                 end = bt(shot_k[i + 1]) + 0.1 if i + 1 < n else t_end
                 cues.append(_cue(bt(mid) + 0.15, end, f"About {d} light-years."))
         return cues
+    if tname == "top7":   # one line per item, #7 (nearest) to #1 (farthest); catalogue numbers are never read out
+        from .compose import TARGET_NAMES
+        for i, (s, k0) in enumerate(zip(p["shots"], shot_k)):
+            r, d = n - i, distance_words(s["dist_ly"])
+            end = bt(shot_k[i + 1]) + 0.1 if i + 1 < n else t_end
+            known = s["name"] in TARGET_NAMES.values()
+            what = spoken_name(s["name"]) if known else "this one"
+            far = f"About {d} light-years away." if d else ""
+            num = "And number one, the farthest" if r == 1 else f"Number {_ONES[r]}"
+            item = [f"{num}: {what}. {far}".strip(), f"{num}: {what}."]
+            if not known:
+                item = [f"{num}: about {d} light-years away." if d else f"{num}.", f"{num}."]
+            opts = ([f"Seven real places in space, ranked by distance. {o}" for o in item] if i == 0 else []) + item
+            cues.append(_cue(0.3 if i == 0 else bt(k0) + 0.2, end, options=opts))
+        return cues
     if tname == "countdown":
         for i, (s, k0) in enumerate(zip(p["shots"], shot_k)):
             d = distance_words(s["dist_ly"])

@@ -57,7 +57,16 @@ NARRATION_SHARE = float(os.environ.get("NARRATION_SHARE", "1"))
 # Clean-screen A/B (autopilot review 2026-11-18, tracker test 'space-clean'): a 'clean' edit drops the top hook and the small
 # sub-lines (render.text_layers) and keeps the big name/distance words and credits; the narrator says the rest. Own rng, so
 # a seed keeps its plan. When decided: 1 = every edit clean, 0 = off.
-CLEAN_SHARE = float(os.environ.get("CLEAN_SHARE", "0.5"))
+# 2026-12-03 (autopilot review): decided, no clear winner (clean 652 vs full text 663 median views, n=16/15 past 72 h), so
+# the full text (the control) is the default again. CLEAN_SHARE=0.5 brings the test back.
+CLEAN_SHARE = float(os.environ.get("CLEAN_SHARE", "0"))
+# Top 7 list (tracker test 'space-top7', pre-registered in EXPERIMENTS.md, built 2026-12-03): a 61-64 s ranked list of 7 real
+# places with a promise title held from frame 0, #7 to #1 (farthest last), one narrator line each. TikTok's Creator Rewards
+# only pays on videos of a minute or more, and every other edit is shorter. Drawn after flash with its own rng: 0.5 of the
+# non-flash seeds = about a third of all posts, so flash keeps its third and other seeds keep their plans. 0 stops it.
+TOP7_SHARE = float(os.environ.get("TOP7_SHARE", "0.5"))
+TOP7_SECONDS = 62.5
+TOP7_N = 7
 TARGET_NAMES = {   # the name people know, where the clip's own ESA page gives it
     **dict.fromkeys(["weic2427a", "weic2427b", "weic2427c"], "THE SOMBRERO GALAXY"),
     **dict.fromkeys(["weic2608c"], "THE WHIRLPOOL GALAXY"),
@@ -71,7 +80,7 @@ TARGET_NAMES = {   # the name people know, where the clip's own ESA page gives i
     **dict.fromkeys(["potm2303a", "potm2303b"], "THE COSMIC SEAHORSE"),
 }
 _CATALOG_NAME = re.compile(r"\b(NGC \d+|Messier \d+|M\d{1,3}|Arp \d+|Abell \w+|MACS ?\w+|Terzan \d+|Westerlund \d+|Pismis \d+|Lynds \d+)\b")
-FAMILY = {**{t: "zoom" for t in TEMPLATES}, **{f: f for f in FORMATS}, "target": "target", "flash": "flash"}
+FAMILY = {**{t: "zoom" for t in TEMPLATES}, **{f: f for f in FORMATS}, "target": "target", "flash": "flash", "top7": "top7"}
 FAMILIES = ["zoom", *FORMATS]
 STYLE = {   # grade (render_shot) and the cut between shots (xfade); "zoom" keeps render.GRADE
     "zoom":        dict(grade=None, tin=["fade", 0.25]),
@@ -189,6 +198,8 @@ def _plan(seed, template=None, track=None):
         tname = template
     elif FLASH_SHARE and random.Random(f"{seed}/flash").random() < FLASH_SHARE:
         tname = "flash"
+    elif TOP7_SHARE and random.Random(f"{seed}/top7").random() < TOP7_SHARE:
+        tname = "top7"
     elif TARGET_SHARE and rng.random() < TARGET_SHARE:
         tname = "target"
     else:
@@ -198,6 +209,8 @@ def _plan(seed, template=None, track=None):
         return plan_target(seed, track, rng, assets, usage)
     if tname == "flash":
         return plan_target(seed, track, rng, assets, usage, seconds=FLASH_SECONDS, flash=True)
+    if tname == "top7":
+        return plan_top7(seed, track, rng, assets, usage)
     if tname in FORMATS:
         return plan_format(seed, tname, track, rng, assets, usage)
     slots = TEMPLATES[tname]
@@ -400,3 +413,58 @@ def plan_format(seed, tname, track, rng, assets, usage):
     tr = dict(tr, start=music.pick_start(tr, T0 + 60 * P, T0 + k_last * P, random.Random(f"{seed}/music")))
     return dict(seed=seed, template=tname, music=tr, shots=shots, texts=texts, hook=rng.choice(facts.FORMAT_HOOKS[tname]),
                 hashtags=rng.choice(facts.FORMAT_HASHTAGS[tname]), P=P, T0=T0)
+
+
+def _one_per_name(pool, usage, rng):
+    """One clip per on-screen name (some places have 2-3 clips), the least used first, ties broken by rng."""
+    pool = sorted(pool, key=lambda a: (usage.get(a["id"], 0), rng.random()))
+    seen, out = set(), []
+    for a in pool:
+        if target_name(a) not in seen:
+            seen.add(target_name(a))
+            out.append(a)
+    return out
+
+
+def plan_top7(seed, track, rng, assets, usage):
+    """Seven real places ranked by distance: the nearest is #7, the farthest #1. A known name (TARGET_NAMES) is the headline
+    with its distance under it; a place known only by a catalogue number shows its distance as the headline and the number
+    small underneath, and the narrator never reads the number out. Up to 4 known names per list, so they rotate."""
+    tracks = [t for t in music.usable(music.pool()) if t["dur"] >= TOP7_SECONDS + 4]
+    pick = rng.choice(tracks)
+    tr = next((t for t in tracks if t["title"].lower() == track.lower()), pick) if track else pick
+    P, T0 = tr["P"], tr["T0"]
+    total = round((TOP7_SECONDS - T0) / P)
+    pool = _one_per_name([a for a in dist_pool(assets, set()) if target_name(a)], usage, rng)
+    known = [a for a in pool if a["id"] in TARGET_NAMES]
+    other = [a for a in pool if a["id"] not in TARGET_NAMES]
+    k = min(4, len(known))
+    clips = (_pick_spread(known, k, usage, rng) if k else []) + _pick_spread(other, TOP7_N - k, usage, rng)
+    clips.sort(key=lambda a: ly_value(a["dist_ly"]))
+    per = total // TOP7_N
+    beats_list = [per] * (TOP7_N - 1) + [total - per * (TOP7_N - 1)]
+    style = dict(grade=STYLE["countdown"]["grade"], tin=list(STYLE["countdown"]["tin"]))
+    title = rng.choice(facts.TOP7_TITLES)
+    texts = [dict(text=title, k0=0, k1=total, size=64, y=392, font="impact")]
+    shots, k0 = [], 0
+    card_k = total - 5   # render.CARD_BEATS: the credit card has the last beats to itself (under the held title)
+    for i, (a, beats) in enumerate(zip(clips, beats_list)):
+        L = beats * P + 0.6 + (T0 if i == 0 else 0.0)
+        s = _clip_shot(a, "top7", beats, L, rng, style, i == TOP7_N - 1)
+        s["name"] = target_name(a)
+        shots.append(s)
+        k1 = min(k0 + beats, card_k)
+        d = facts.ly_text(a["dist_ly"])
+        texts.append(dict(text=f"#{TOP7_N - i}", k0=k0, k1=k1, size=150, y=880, font="impact", color=GOLD))
+        if a["id"] in TARGET_NAMES:
+            texts.append(dict(text=s["name"], k0=k0, k1=k1, size=_size(s["name"], 84), y=1070, font="impact"))
+            texts.append(dict(text=f"{d} LIGHT-YEARS AWAY", k0=k0, k1=k1, size=42, y=1250, font="arial", color=GOLD))
+        else:
+            head = f"{d} LIGHT-YEARS AWAY"
+            texts.append(dict(text=head, k0=k0, k1=k1, size=_size(head, 84), y=1070, font="impact", color=GOLD))
+            texts.append(dict(text=s["name"], k0=k0, k1=k1, size=40, y=1250, font="arial"))
+        k0 += beats
+    k_last = total - beats_list[-1]   # the music's build lands on #1
+    tr = dict(tr, start=music.pick_start(tr, T0 + total * P, T0 + k_last * P, random.Random(f"{seed}/music")))
+    return dict(seed=seed, template="top7", music=tr, shots=shots, texts=texts, total_beats=total, held_title=title,
+                hook=rng.choice(facts.TOP7_HOOKS), hashtags=rng.choice(facts.TOP7_HASHTAGS), P=P, T0=T0)

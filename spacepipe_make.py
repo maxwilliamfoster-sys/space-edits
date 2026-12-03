@@ -36,7 +36,7 @@ def make_one(seed, template, track, silent=False, precheck=None):
     print(f"[{eid}] template={p['template']} music={p['music']['title']} ({p['music']['mode']}) "
           f"clips={[s['asset'] for s in p['shots']]}", flush=True)
     render.render(p, str(tmp / "video.mp4"))
-    res = qc.check(tmp / "video.mp4", silent=silent, min_s=qc.min_seconds(p))
+    res = qc.check(tmp / "video.mp4", silent=silent, min_s=qc.min_seconds(p), max_s=qc.max_seconds(p))
     (tmp / "caption.txt").write_text(render.caption_text(p), encoding="utf-8")
     (tmp / "plan.json").write_text(json.dumps(p, indent=1, default=str), encoding="utf-8")
     (tmp / "qc.json").write_text(json.dumps(res, indent=1), encoding="utf-8")

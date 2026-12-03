@@ -134,7 +134,8 @@ def text_layers(p):
         k += s["beats"]
     out = []
     clean = bool(p.get("clean"))   # clean-screen arm (compose.CLEAN_SHARE): no top hook, no small sub-lines
-    lines = textwrap.wrap(p["hook"].upper(), HOOK_WRAP) if p.get("hook") and not clean else []
+    # a top7 list holds its promise title in the hook band the whole video, so its hook goes in the caption only
+    lines = textwrap.wrap(p["hook"].upper(), HOOK_WRAP) if p.get("hook") and not clean and not p.get("held_title") else []
     y0 = HOOK_Y + (HOOK_LINE // 2 if len(lines) == 1 else 0)
     for i, line in enumerate(lines):
         out.append(dict(text=line, y=y0 + i * HOOK_LINE, size=HOOK_SIZE, font="impact", t0=0.0, hook=True,
