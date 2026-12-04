@@ -3889,5 +3889,73 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261204_1550",
+  "t": "2026-12-04T09:05:03+00:00",
+  "template": "flash",
+  "music": "Dark Fog",
+  "hook": "Destination: NGC 7722.",
+  "closer": "187 MILLION LIGHT-YEARS",
+  "assets": [
+   "potm2601a"
+  ],
+  "windows": [],
+  "hashes": [
+   13902876967317862648,
+   356049219468456184,
+   343646728307142896,
+   1373156358027504,
+   218669140539640,
+   7442648920312
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261204_1553",
+  "t": "2026-12-04T09:06:37+00:00",
+  "template": "drift",
+  "music": "Dark Fog",
+  "hook": "Breathe. This is the real universe.",
+  "closer": "SAVE THIS FOR LATER",
+  "assets": [
+   "heic2505d",
+   "potw2523a",
+   "weic2420a"
+  ],
+  "windows": [],
+  "hashes": [
+   33884520687204592,
+   4607992562232,
+   16208720009948622960,
+   17363901852935583744,
+   67818944386906124,
+   106519231741208
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261204_1558",
+  "t": "2026-12-04T09:08:53+00:00",
+  "template": "flash",
+  "music": "Echoes of Time v2",
+  "hook": "Real footage of NGC 2899.",
+  "closer": "4,500 LIGHT-YEARS",
+  "assets": [
+   "heic2505g"
+  ],
+  "windows": [],
+  "hashes": [
+   68946541888929792,
+   9247104694564220992,
+   9140852568077124774,
+   53160240201859072,
+   592371718228541576,
+   8147256213028864
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]

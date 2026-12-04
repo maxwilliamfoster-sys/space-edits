@@ -3582,6 +3582,38 @@
     "potm2208a",
     "heic1615a"
    ]
+  },
+  {
+   "id": "20261204_1550",
+   "seed": 1550,
+   "template": "flash",
+   "music": "Dark Fog",
+   "qc": true,
+   "assets": [
+    "potm2601a"
+   ]
+  },
+  {
+   "id": "20261204_1553",
+   "seed": 1553,
+   "template": "drift",
+   "music": "Dark Fog",
+   "qc": true,
+   "assets": [
+    "heic2505d",
+    "potw2523a",
+    "weic2420a"
+   ]
+  },
+  {
+   "id": "20261204_1558",
+   "seed": 1558,
+   "template": "flash",
+   "music": "Echoes of Time v2",
+   "qc": true,
+   "assets": [
+    "heic2505g"
+   ]
   }
  ],
  "usage": {
@@ -3601,8 +3633,8 @@
   "heic2011c": 11,
   "heic1816a": 8,
   "potw2434a": 1,
-  "potm2601a": 3,
-  "weic2420a": 3,
+  "potm2601a": 4,
+  "weic2420a": 4,
   "heic2018b": 2,
   "potm2606a": 6,
   "mercury_transit": 19,
@@ -3677,11 +3709,11 @@
   "potw2406a": 1,
   "weic2518b": 8,
   "potm2603b": 3,
-  "heic2505d": 7,
+  "heic2505d": 8,
   "heic1819b": 5,
   "weic2422a": 1,
   "potw2235a": 1,
-  "heic2505g": 9,
+  "heic2505g": 10,
   "heic1801a": 5,
   "weic2216d": 6,
   "weic2305a": 3,
@@ -3854,7 +3886,7 @@
   "weic2616c": 1,
   "potm2403a": 3,
   "potw2327a": 2,
-  "potw2523a": 1,
+  "potw2523a": 2,
   "potw2532a": 1,
   "potw2326a": 2,
   "potw2530a": 2,
