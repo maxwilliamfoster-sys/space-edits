@@ -3957,5 +3957,77 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261204_1561",
+  "t": "2026-12-04T23:33:05+00:00",
+  "template": "top7",
+  "music": "Gathering Darkness",
+  "hook": "7 real telescope views. Farthest last.",
+  "closer": "7 REAL PLACES IN SPACE, RANKED BY DISTANCE",
+  "assets": [
+   "heic2304c",
+   "weic2411d",
+   "weic2517a",
+   "potm2506c",
+   "potm2402a",
+   "potm2601b",
+   "potm2303a"
+  ],
+  "windows": [],
+  "hashes": [
+   14186805779104329980,
+   29389650378813632,
+   17940337509859584224,
+   18084469151803420832,
+   10982275908519360609,
+   29388916897964834
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261204_1563",
+  "t": "2026-12-04T23:35:36+00:00",
+  "template": "flash",
+  "music": "Impact Prelude",
+  "hook": "This is NGC 1559. It's real.",
+  "closer": "35 MILLION LIGHT-YEARS",
+  "assets": [
+   "potw2438a"
+  ],
+  "windows": [],
+  "hashes": [
+   14472442713273067772,
+   13889365652166339832,
+   9277490688727769324,
+   14042334623063013622,
+   14330727728103389694,
+   14330657357211728382
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261204_1566",
+  "t": "2026-12-04T23:37:43+00:00",
+  "template": "target",
+  "music": "Call to Adventure",
+  "hook": "Next stop: M77.",
+  "closer": "WHERE SHOULD WE GO NEXT?",
+  "assets": [
+   "potm2604b"
+  ],
+  "windows": [],
+  "hashes": [
+   16212110904950845680,
+   16195218008136284392,
+   16208702384479727856,
+   17934143988393111788,
+   17361628077081280736,
+   17357137336050180292
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]
