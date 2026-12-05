@@ -4086,5 +4086,52 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261205_1577",
+  "t": "2026-12-05T22:51:46+00:00",
+  "template": "flash",
+  "music": "Heart of the Beast",
+  "hook": "Zooming in on Terzan 5.",
+  "closer": "22,000 LIGHT-YEARS",
+  "assets": [
+   "weic2611a"
+  ],
+  "windows": [],
+  "hashes": [
+   3667320948571798168,
+   2585295953723947224,
+   4317492960401356922,
+   1182987585391753338,
+   1223838840535480440,
+   8115742650045397244
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261205_1584",
+  "t": "2026-12-05T22:53:43+00:00",
+  "template": "guess",
+  "music": "Heart of the Beast",
+  "hook": "Guess first. The light-years come after.",
+  "closer": "HOW MANY DID YOU GET RIGHT?",
+  "assets": [
+   "weic2517b",
+   "heic1920a",
+   "heic2406a",
+   "potw2312a"
+  ],
+  "windows": [],
+  "hashes": [
+   971785512096477664,
+   9838131060083295758,
+   11329954347229184,
+   9289867162777870560,
+   210259984384,
+   84082037882880
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]
