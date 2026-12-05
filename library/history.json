@@ -3660,16 +3660,52 @@
    "assets": [
     "potm2604b"
    ]
+  },
+  {
+   "id": "20261205_1568",
+   "seed": 1568,
+   "template": "flash",
+   "music": "Windswept",
+   "qc": true,
+   "assets": [
+    "heic1903a"
+   ]
+  },
+  {
+   "id": "20261205_1571",
+   "seed": 1571,
+   "template": "target",
+   "music": "Echoes of Time v2",
+   "qc": true,
+   "assets": [
+    "heic1720a"
+   ]
+  },
+  {
+   "id": "20261205_1573",
+   "seed": 1573,
+   "template": "classic",
+   "music": "Echoes of Time v2",
+   "qc": true,
+   "assets": [
+    "earth_exp65",
+    "weic2332a",
+    "sdo_flare",
+    "potw2449a",
+    "heic1502a",
+    "heic1502a",
+    "potm2606a"
+   ]
   }
  ],
  "usage": {
-  "earth_exp65": 168,
+  "earth_exp65": 169,
   "weic2510b": 1,
   "potw2428a": 1,
   "weic2520b": 1,
   "heic1620c": 2,
   "potm2507b": 4,
-  "sdo_flare": 19,
+  "sdo_flare": 20,
   "weic2214b": 9,
   "potm2211a": 4,
   "potm2601b": 11,
@@ -3682,14 +3718,14 @@
   "potm2601a": 4,
   "weic2420a": 4,
   "heic2018b": 2,
-  "potm2606a": 6,
+  "potm2606a": 7,
   "mercury_transit": 19,
   "potm2510b": 2,
   "weic2427a": 2,
   "weic2420c": 6,
   "potm2503a": 8,
   "sdo_year6": 22,
-  "weic2332a": 11,
+  "weic2332a": 12,
   "potm2301b": 6,
   "weic2429a": 8,
   "heic1919a": 12,
@@ -3709,7 +3745,7 @@
   "heic1711b": 4,
   "heic2604a": 2,
   "potw2517a": 4,
-  "heic1903a": 14,
+  "heic1903a": 15,
   "potw2527a": 6,
   "potw2525a": 1,
   "potw2316a": 2,
@@ -3739,7 +3775,7 @@
   "weic2305b": 4,
   "weic2311a": 1,
   "weic2608b": 1,
-  "heic1720a": 33,
+  "heic1720a": 34,
   "potm2303b": 6,
   "heic1816b": 5,
   "heic2211a": 1,
@@ -3766,7 +3802,7 @@
   "weic2211c": 14,
   "potw2510a": 6,
   "potw2412a": 1,
-  "heic1502a": 12,
+  "heic1502a": 14,
   "weic2207d": 1,
   "potw2516a": 2,
   "heic2108d": 8,
@@ -3962,7 +3998,7 @@
   "heic2004b": 1,
   "heic1906b": 1,
   "potw2320a": 1,
-  "potw2449a": 1,
+  "potw2449a": 2,
   "heic2011b": 1,
   "potw2419a": 1,
   "potw2346a": 1,

@@ -4029,5 +4029,62 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261205_1568",
+  "t": "2026-12-05T15:57:47+00:00",
+  "template": "flash",
+  "music": "Windswept",
+  "hook": "Zooming in on NGC 6752.",
+  "closer": "30 MILLION LIGHT-YEARS",
+  "assets": [
+   "heic1903a"
+  ],
+  "windows": [],
+  "hashes": [
+   63316459031625728,
+   500164519068958720,
+   3405120678133760,
+   55345706713514112,
+   1203159096380886696,
+   10851873882344345024
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261205_1573",
+  "t": "2026-12-05T16:00:05+00:00",
+  "template": "classic",
+  "music": "Echoes of Time v2",
+  "hook": "Everything you know is on Earth.",
+  "closer": "ALL OF HISTORY HAPPENED ON ONE SPECK",
+  "assets": [
+   "weic2332a",
+   "potw2449a",
+   "heic1502a",
+   "heic1502a",
+   "potm2606a"
+  ],
+  "windows": [
+   [
+    "earth_exp65",
+    2292
+   ],
+   [
+    "sdo_flare",
+    24
+   ]
+  ],
+  "hashes": [
+   14474829600676562052,
+   10878718648191586456,
+   17697175992588,
+   16172655788841074688,
+   290589302718546976,
+   145435373840409232
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]
