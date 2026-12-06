@@ -1362,7 +1362,9 @@
   "due": "2026-12-06T12:00:00Z",
   "file": "space_20261204_1563.mp4",
   "mode": "own",
-  "status": "scheduled"
+  "status": "sent",
+  "sent_at": "2026-12-06T12:04:29.468Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7716160409211800865"
  },
  "20261204_1566": {
   "post": "6b134ec7eaa13026b61e68c0",
@@ -1396,6 +1398,13 @@
   "post": "6b1495f78f3fff7d7298093d",
   "due": "2026-12-07T22:00:00Z",
   "file": "space_20261205_1584.mp4",
+  "mode": "own",
+  "status": "scheduled"
+ },
+ "20261206_1586": {
+  "post": "6b158508d2f760b7337d0e15",
+  "due": "2026-12-08T12:00:00Z",
+  "file": "space_20261206_1586.mp4",
   "mode": "own",
   "status": "scheduled"
  }

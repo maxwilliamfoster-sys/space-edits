@@ -3729,6 +3729,16 @@
     "heic2406a",
     "potw2312a"
    ]
+  },
+  {
+   "id": "20261206_1586",
+   "seed": 1586,
+   "template": "flash",
+   "music": "Long Time Coming",
+   "qc": true,
+   "assets": [
+    "potw2530a"
+   ]
   }
  ],
  "usage": {
@@ -4004,7 +4014,7 @@
   "potw2523a": 2,
   "potw2532a": 1,
   "potw2326a": 2,
-  "potw2530a": 2,
+  "potw2530a": 3,
   "potw2447a": 2,
   "potw2312a": 2,
   "weic2615a": 1,

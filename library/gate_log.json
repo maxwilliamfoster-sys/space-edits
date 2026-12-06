@@ -4133,5 +4133,27 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261206_1586",
+  "t": "2026-12-06T15:53:44+00:00",
+  "template": "flash",
+  "music": "Long Time Coming",
+  "hook": "We flew to NGC 1309.",
+  "closer": "100 MILLION LIGHT-YEARS",
+  "assets": [
+   "potw2530a"
+  ],
+  "windows": [],
+  "hashes": [
+   58811712948724208,
+   61067909693301232,
+   5832426468220723376,
+   15597356359343993016,
+   17361650041015579120,
+   8426509166275802616
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]
