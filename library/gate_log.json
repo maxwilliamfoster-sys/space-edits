@@ -4155,5 +4155,49 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261206_1593",
+  "t": "2026-12-06T22:57:11+00:00",
+  "template": "target",
+  "music": "Impact Prelude",
+  "hook": "Have you seen NGC 2835?",
+  "closer": "COMMENT THE NEXT STOP",
+  "assets": [
+   "potw2533a"
+  ],
+  "windows": [],
+  "hashes": [
+   4539062008041353456,
+   4511987633714802928,
+   4507484034091626736,
+   4507484033991028976,
+   4508046981729595632,
+   4507800111472161008
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261206_1595",
+  "t": "2026-12-06T22:59:02+00:00",
+  "template": "flash",
+  "music": "Gathering Darkness",
+  "hook": "Zooming in on Pismis 24.",
+  "closer": "5,500 LIGHT-YEARS",
+  "assets": [
+   "weic2518b"
+  ],
+  "windows": [],
+  "hashes": [
+   59938440824795136,
+   13893657781109908416,
+   8099724687628058696,
+   67809838907955248,
+   9867634040018500860,
+   9259617199432221024
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]

@@ -3739,6 +3739,26 @@
    "assets": [
     "potw2530a"
    ]
+  },
+  {
+   "id": "20261206_1593",
+   "seed": 1593,
+   "template": "target",
+   "music": "Impact Prelude",
+   "qc": true,
+   "assets": [
+    "potw2533a"
+   ]
+  },
+  {
+   "id": "20261206_1595",
+   "seed": 1595,
+   "template": "flash",
+   "music": "Gathering Darkness",
+   "qc": true,
+   "assets": [
+    "weic2518b"
+   ]
   }
  ],
  "usage": {
@@ -3832,7 +3852,7 @@
   "weic2218a": 6,
   "potm2405e": 3,
   "potw2406a": 1,
-  "weic2518b": 8,
+  "weic2518b": 9,
   "potm2603b": 3,
   "heic2505d": 8,
   "heic1819b": 5,
@@ -3910,7 +3930,7 @@
   "potm2507a": 1,
   "potw2537a": 2,
   "weic2605b": 1,
-  "potw2533a": 1,
+  "potw2533a": 2,
   "potm2410a": 2,
   "potw2507a": 1,
   "potw2317a": 1,
