@@ -65,6 +65,14 @@ CLEAN_SHARE = float(os.environ.get("CLEAN_SHARE", "0"))
 # only pays on videos of a minute or more, and every other edit is shorter. Drawn after flash with its own rng: 0.5 of the
 # non-flash seeds = about a third of all posts, so flash keeps its third and other seeds keep their plans. 0 stops it.
 TOP7_SHARE = float(os.environ.get("TOP7_SHARE", "0.5"))
+# Sizes (2026-12-06, report 'Breaking the flat view ceiling', tracker test 'space-sizes'): an original rendered size ladder
+# (spacepipe/sizes.py) that starts on something everyone knows (a football pitch, London, Earth) and climbs. Drawn first, with
+# its own rng; the gate refuses two edits of one family in a row, so 0.9 gives close to every other post. Adopt if average
+# watch reaches 5 s (vs 3.4 s) and 2 of 14 pass 2,100 views. SIZES_SHARE=0 stops it.
+SIZES_SHARE = float(os.environ.get("SIZES_SHARE", "0.9"))
+SIZES_SECONDS = 30
+# Nebulae were the weakest auto zoom (report, 6 Dec): left out of the random pick, still there for --template nebulae.
+AUTO_ZOOM = [t for t in TEMPLATES if t != "nebulae"]
 TOP7_SECONDS = 62.5
 TOP7_N = 7
 TARGET_NAMES = {   # the name people know, where the clip's own ESA page gives it
@@ -80,7 +88,7 @@ TARGET_NAMES = {   # the name people know, where the clip's own ESA page gives i
     **dict.fromkeys(["potm2303a", "potm2303b"], "THE COSMIC SEAHORSE"),
 }
 _CATALOG_NAME = re.compile(r"\b(NGC \d+|Messier \d+|M\d{1,3}|Arp \d+|Abell \w+|MACS ?\w+|Terzan \d+|Westerlund \d+|Pismis \d+|Lynds \d+)\b")
-FAMILY = {**{t: "zoom" for t in TEMPLATES}, **{f: f for f in FORMATS}, "target": "target", "flash": "flash", "top7": "top7"}
+FAMILY = {**{t: "zoom" for t in TEMPLATES}, **{f: f for f in FORMATS}, "target": "target", "flash": "flash", "top7": "top7", "sizes": "sizes"}
 FAMILIES = ["zoom", *FORMATS]
 STYLE = {   # grade (render_shot) and the cut between shots (xfade); "zoom" keeps render.GRADE
     "zoom":        dict(grade=None, tin=["fade", 0.25]),
@@ -196,6 +204,8 @@ def _plan(seed, template=None, track=None):
     usage = history()["usage"]
     if template:
         tname = template
+    elif SIZES_SHARE and random.Random(f"{seed}/sizes").random() < SIZES_SHARE:
+        tname = "sizes"
     elif FLASH_SHARE and random.Random(f"{seed}/flash").random() < FLASH_SHARE:
         tname = "flash"
     elif TOP7_SHARE and random.Random(f"{seed}/top7").random() < TOP7_SHARE:
@@ -204,7 +214,9 @@ def _plan(seed, template=None, track=None):
         tname = "target"
     else:
         fam = rng.choice(FAMILIES)
-        tname = rng.choice(list(TEMPLATES)) if fam == "zoom" else fam
+        tname = rng.choice(AUTO_ZOOM) if fam == "zoom" else fam
+    if tname == "sizes":
+        return plan_sizes(seed, track, rng)
     if tname == "target":
         return plan_target(seed, track, rng, assets, usage)
     if tname == "flash":
@@ -360,6 +372,36 @@ def plan_target(seed, track, rng, assets, usage, seconds=TARGET_SECONDS, flash=F
                 total_beats=total,
                 hook=rng.choice(facts.TARGET_HOOKS).format(name=hook_name(name)),
                 hashtags=rng.choice(facts.TARGET_HASHTAGS), P=P, T0=T0)
+
+
+def plan_sizes(seed, track, rng):
+    """A rendered size ladder (spacepipe/sizes.py): one stage per object on the beat, its name and size under it, then the closer."""
+    from . import sizes
+    tr = _track(rng, track)
+    P, T0 = tr["P"], tr["T0"]
+    total = round((SIZES_SECONDS - T0) / P)
+    ladder = rng.choice(sorted(sizes.LADDERS))
+    lad = sizes.LADDERS[ladder]
+    keys = lad["stages"]
+    body = total - CLOSER_BEATS
+    ks, starts = sizes.stage_times(len(keys), total, body, T0, P)
+    L = total * P + 0.6 + T0
+    shot = dict(slot="sizes", asset=f"sizes_{ladder}", beats=total, tier="rendered", title=f"Size ladder: {ladder}",
+                credit="Original animation; sizes from NASA/ESA figures", src="rendered", path="", url=None, kind="rendered",
+                len=L, speed=1.0, mode="crop", z=[1.0, 1.0], fx=0.5, dur=L, dist_ly=None, src_in=0.0, tin=["fade", 0.25],
+                grade=None, sizes=dict(ladder=ladder, stages=[[k, s] for k, s in zip(keys, starts)], bg=random.Random(f"{seed}/bg").randrange(100000),
+                                       flip=rng.random() < 0.5))
+    texts = []
+    for i, key in enumerate(keys):
+        o = sizes.OBJECTS[key]
+        k0, k1 = (0 if i == 0 else ks[i] + 2), ks[i + 1]
+        texts += [dict(text=o["name"], k0=k0, k1=k1, size=_size(o["name"], 84), y=1330, font="impact"),
+                  dict(text=o["line"], k0=k0, k1=k1, size=46, y=1440, font="arial", color=GOLD)]
+    closer = lad["closer"]
+    texts.append(dict(text=closer, k0=body, k1=total, size=60 if len(closer) <= 30 else 48, y=560, font="impact", color=GOLD))
+    tr = dict(tr, start=music.pick_start(tr, T0 + total * P, T0 + ks[-2] * P, random.Random(f"{seed}/music")))
+    return dict(seed=seed, template="sizes", loop=False, music=tr, shots=[shot], texts=texts, total_beats=total,
+                hook=rng.choice(lad["hooks"]), hashtags=list(lad["tags"]), P=P, T0=T0)
 
 
 def plan_format(seed, tname, track, rng, assets, usage):

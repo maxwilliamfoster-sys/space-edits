@@ -78,6 +78,7 @@ class Top7(unittest.TestCase):
             self.assertIn(f"umber {narrate._ONES[n]}", c["options"][-1])
         self.assertEqual([c["t0"] for c in cues], sorted(c["t0"] for c in cues))
 
+    @mock.patch.object(compose, "SIZES_SHARE", 0)   # the sizes test (space-sizes) has its own tests
     def test_about_a_third_of_posts_and_other_seeds_keep_their_plan(self):
         kinds = collections.Counter(plan(s)["template"] for s in range(5000, 5150))
         self.assertTrue(35 <= kinds["top7"] <= 65, kinds)

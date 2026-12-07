@@ -43,6 +43,7 @@ class SwitchedOff(unittest.TestCase):
 
 
 class SwitchedOn(unittest.TestCase):
+    @mock.patch.object(compose, "SIZES_SHARE", 0)   # the sizes test (space-sizes) has its own tests
     def test_it_comes_up_about_half_the_time_at_half_share(self):
         with mock.patch.object(compose, "TARGET_SHARE", 0.5), mock.patch.object(compose, "TOP7_SHARE", 0):
             n = sum(plan(s, None)["template"] == "target" for s in range(200))

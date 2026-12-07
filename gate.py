@@ -52,6 +52,15 @@ AI_PROMPT = (
     "footage itself; heavy blur or compression blocks; headline text cut off by the frame edge or overlapping other text; a "
     "glitch or solid black/green frame in the middle; imagery that is clearly not real space or Earth footage. Do not flag stars "
     "or diffraction spikes. When unsure, accept. Answer ONLY JSON: {\"ok\": true|false, \"problems\": [\"short reason\", ...]}.")
+# the 'sizes' format (tracker test space-sizes) is an original rendered animation, so drawn planets are expected there
+SIZES_PROMPT = (
+    "You are the quality gate for a TikTok size-comparison animation (vertical video, original rendered illustration: planets, "
+    "moons, stars and familiar objects drawn side by side on a starfield, with a white or gold name and a small gold subline "
+    "near the bottom). These are 12 frames in time order. Expected and fine: drawn or illustrated planets and objects, a bold "
+    "white hook line near the top in the first frames, a gold closing line near the top at the end, and in the LAST frame a small "
+    "semi-transparent black box listing credits. Reject (ok=false) ONLY for clear problems: text cut off by the frame edge or "
+    "overlapping other text; a glitch, tearing or solid black/green frame in the middle; heavy blur or compression blocks; a logo "
+    "or watermark. When unsure, accept. Answer ONLY JSON: {\"ok\": true|false, \"problems\": [\"short reason\", ...]}.")
 
 
 def _frames(video, times, w, h, gray=True):
@@ -162,7 +171,7 @@ def _ask_ai(body, key, post=None, sleep=time.sleep):
     return None
 
 
-def ai_review(video, dur):
+def ai_review(video, dur, template=None):
     """None = skipped (no key), else a list of problems (empty = looks fine)."""
     key = os.environ.get("GROQ_API_KEY")
     if not key:
@@ -178,7 +187,7 @@ def ai_review(video, dur):
                     "-i", "-", "-q:v", "4", str(tmp)], input=sheet.tobytes(), check=True)
     b64 = base64.b64encode(tmp.read_bytes()).decode()
     body = {"model": GROQ_MODEL, "temperature": 0, "reasoning_effort": "none", "max_tokens": 400,
-            "messages": [{"role": "user", "content": [{"type": "text", "text": AI_PROMPT},
+            "messages": [{"role": "user", "content": [{"type": "text", "text": SIZES_PROMPT if template == "sizes" else AI_PROMPT},
                                                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}]}]}
     v = _ask_ai(body, key)
     if v is None:               # a gate that cannot run must not wave things through when it is required
@@ -276,7 +285,7 @@ def check(folder, plan, eid=None, extra_log=()):
     reasons = quality(video, folder, dur, silent=bool(plan.get("silent")))
     cap = folder / "caption.txt"
     reasons += text_lint(plan, cap.read_text(encoding="utf-8") if cap.exists() else None)
-    ai = ai_review(video, dur)   # frames only, so works for silent edits too
+    ai = ai_review(video, dur, plan.get("template"))   # frames only, so works for silent edits too
     if ai:
         reasons += ai
     reasons += novelty(plan, hashes, load_log() + list(extra_log))

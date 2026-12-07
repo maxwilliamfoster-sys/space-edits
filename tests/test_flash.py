@@ -29,6 +29,7 @@ class Flash(unittest.TestCase):
             self.assertEqual(gate.text_lint(p), [], p["hook"])
             self.assertFalse(any(t["text"] in compose.facts.TARGET_CLOSERS for t in p["texts"]))
 
+    @mock.patch.object(compose, "SIZES_SHARE", 0)   # the sizes test (space-sizes) has its own tests
     def test_about_a_third_of_seeds_are_flash_and_others_keep_their_plan(self):
         kinds = collections.Counter(plan(s)["template"] == "flash" for s in range(3000, 3150))
         self.assertTrue(35 <= kinds[True] <= 70, kinds)

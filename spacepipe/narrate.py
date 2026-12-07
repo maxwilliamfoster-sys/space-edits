@@ -241,6 +241,13 @@ def script(p):
             cues.append(_cue(bt(mid) + 0.15, t_end, f"It's about {d} light-years away.",
                              f"The light you're seeing left it {era}." if era else None))
         return cues
+    if tname == "sizes":   # one line per object, from its stage start to the next stage start
+        from .sizes import OBJECTS
+        st = p["shots"][0]["sizes"]["stages"]
+        for i, (key, t0) in enumerate(st):
+            end = st[i + 1][1] - 0.1 if i + 1 < len(st) else t_end
+            cues.append(_cue(max(0.3, t0 + 0.15), end, OBJECTS[key]["say"]))
+        return [c for c in cues if c["options"]]
     shot_k, k = [], 0
     for s in p["shots"]:
         shot_k.append(k)

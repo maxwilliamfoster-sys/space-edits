@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import narrate
+from . import narrate, sizes
 from .lib import FFMPEG, ROOT, ensure_local
 
 try:
@@ -101,7 +101,7 @@ def credit_items(p):
     for s in p["shots"]:
         if s["credit"] not in items:
             items.append(s["credit"])
-    if any(s["src"] != "nasa" for s in p["shots"]):
+    if any(s["src"] not in ("nasa", "rendered") for s in p["shots"]):
         items.append("ESA/Webb and ESA/Hubble material: CC BY 4.0. Cropped to vertical, zooms sped up.")
     items.append("Music: " + p["music"]["credit"])
     return items
@@ -310,12 +310,14 @@ def assemble(p, final):
 def render(p, final):
     CACHE.mkdir(parents=True, exist_ok=True)
     for s in p["shots"]:
+        if s["src"] == "rendered":
+            continue   # drawn by spacepipe/sizes.py, no source clip
         if s["src"] != "nasa":
             s["path"] = str(ensure_local(dict(path=s["path"], src=s["src"], url=s["url"], id=s["asset"])))
         elif not Path(s["path"]).exists():
             s["path"] = s["url"]   # no local copy (CI): ffmpeg seeks straight into the NASA reel over HTTP
     with ThreadPoolExecutor(3) as ex:
-        list(ex.map(render_shot, p["shots"]))
+        list(ex.map(lambda s: sizes.render_shot(s) if s["src"] == "rendered" else render_shot(s), p["shots"]))
     if p.get("narrate"):
         tmp = ROOT / "out/pipe_tmp"
         tmp.mkdir(parents=True, exist_ok=True)
