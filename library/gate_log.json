@@ -4199,5 +4199,55 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261207_1597",
+  "t": "2026-12-07T20:13:37+00:00",
+  "template": "top7",
+  "music": "Cut and Run",
+  "hook": "7 real places, ranked by distance.",
+  "closer": "7 REAL PLACES IN SPACE. #1 IS THE FARTHEST",
+  "assets": [
+   "weic2411b",
+   "weic2518a",
+   "weic2216c",
+   "potm2506b",
+   "potw2545a",
+   "potm2601b",
+   "potm2303a"
+  ],
+  "windows": [],
+  "hashes": [
+   33909157475967170,
+   3817057655629208824,
+   7088912932492338144,
+   34051741441900544,
+   63543640377026914,
+   33822160665971522
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261207_1602",
+  "t": "2026-12-07T20:16:12+00:00",
+  "template": "flash",
+  "music": "Ghost Story",
+  "hook": "Have you seen NGC 2899?",
+  "closer": "4,500 LIGHT-YEARS",
+  "assets": [
+   "heic2505g"
+  ],
+  "windows": [],
+  "hashes": [
+   31791844963123200,
+   9246013841590513728,
+   13752538586504512678,
+   53160240210247680,
+   592371718228543624,
+   8147256213028864
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]

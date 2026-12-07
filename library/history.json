@@ -3759,6 +3759,42 @@
    "assets": [
     "weic2518b"
    ]
+  },
+  {
+   "id": "20261207_1597",
+   "seed": 1597,
+   "template": "top7",
+   "music": "Cut and Run",
+   "qc": true,
+   "assets": [
+    "weic2411b",
+    "weic2518a",
+    "weic2216c",
+    "potm2506b",
+    "potw2545a",
+    "potm2601b",
+    "potm2303a"
+   ]
+  },
+  {
+   "id": "20261207_1600",
+   "seed": 1600,
+   "template": "flash",
+   "music": "Call to Adventure",
+   "qc": true,
+   "assets": [
+    "heic2304d"
+   ]
+  },
+  {
+   "id": "20261207_1602",
+   "seed": 1602,
+   "template": "flash",
+   "music": "Ghost Story",
+   "qc": true,
+   "assets": [
+    "heic2505g"
+   ]
   }
  ],
  "usage": {
@@ -3771,7 +3807,7 @@
   "sdo_flare": 20,
   "weic2214b": 9,
   "potm2211a": 4,
-  "potm2601b": 11,
+  "potm2601b": 12,
   "potw2511a": 2,
   "potw2425a": 5,
   "potm2410b": 3,
@@ -3820,7 +3856,7 @@
   "heic1716a": 1,
   "weic2212e": 1,
   "potw2445a": 1,
-  "heic2304d": 8,
+  "heic2304d": 9,
   "heic1711a": 7,
   "weic2620a": 2,
   "potm2604a": 1,
@@ -3832,7 +3868,7 @@
   "heic2002a": 14,
   "heic1615a": 6,
   "weic2303a": 1,
-  "weic2411b": 5,
+  "weic2411b": 6,
   "potw2235c": 1,
   "potm2305c": 4,
   "weic2305b": 4,
@@ -3858,7 +3894,7 @@
   "heic1819b": 5,
   "weic2422a": 1,
   "potw2235a": 1,
-  "heic2505g": 10,
+  "heic2505g": 11,
   "heic1801a": 5,
   "weic2216d": 6,
   "weic2305a": 3,
@@ -3875,7 +3911,7 @@
   "weic2427c": 2,
   "heic2502b": 4,
   "potm2512a": 12,
-  "weic2518a": 6,
+  "weic2518a": 7,
   "heic2108b": 2,
   "weic2612b": 4,
   "weic2517a": 10,
@@ -3897,7 +3933,7 @@
   "heic1707b": 1,
   "weic2426a": 1,
   "potw2549a": 1,
-  "potm2303a": 9,
+  "potm2303a": 10,
   "potm2311a": 2,
   "potw2427a": 1,
   "weic2208b": 1,
@@ -3950,7 +3986,7 @@
   "potw2519a": 1,
   "potw2541a": 2,
   "heic2414a": 1,
-  "potm2506b": 2,
+  "potm2506b": 3,
   "weic2617b": 1,
   "potw2552a": 1,
   "potw2313a": 1,
@@ -3994,7 +4030,7 @@
   "potw2551a": 1,
   "weic2205b": 1,
   "weic2517b": 7,
-  "weic2216c": 6,
+  "weic2216c": 7,
   "weic2411d": 6,
   "potw2435a": 2,
   "weic2327a": 5,
@@ -4055,7 +4091,7 @@
   "potw2423a": 1,
   "potw2543a": 1,
   "potw2315a": 1,
-  "potw2545a": 1,
+  "potw2545a": 2,
   "heic1513a": 11,
   "potm2405d": 1,
   "heic2004b": 1,
