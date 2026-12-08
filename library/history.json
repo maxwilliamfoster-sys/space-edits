@@ -3795,6 +3795,42 @@
    "assets": [
     "heic2505g"
    ]
+  },
+  {
+   "id": "20261208_1604",
+   "seed": 1604,
+   "template": "target",
+   "music": "Windswept",
+   "qc": true,
+   "assets": [
+    "weic2503c"
+   ]
+  },
+  {
+   "id": "20261208_1605",
+   "seed": 1605,
+   "template": "top7",
+   "music": "Echoes of Time v2",
+   "qc": true,
+   "assets": [
+    "weic2411d",
+    "weic2517a",
+    "weic2216d",
+    "potm2305a",
+    "potm2607a",
+    "potw2518a",
+    "weic2327a"
+   ]
+  },
+  {
+   "id": "20261208_1608",
+   "seed": 1608,
+   "template": "target",
+   "music": "Long Time Coming",
+   "qc": true,
+   "assets": [
+    "potm2512a"
+   ]
   }
  ],
  "usage": {
@@ -3896,7 +3932,7 @@
   "potw2235a": 1,
   "heic2505g": 11,
   "heic1801a": 5,
-  "weic2216d": 6,
+  "weic2216d": 7,
   "weic2305a": 3,
   "weic2211c": 14,
   "potw2510a": 6,
@@ -3910,19 +3946,19 @@
   "potw2528a": 1,
   "weic2427c": 2,
   "heic2502b": 4,
-  "potm2512a": 12,
+  "potm2512a": 13,
   "weic2518a": 7,
   "heic2108b": 2,
   "weic2612b": 4,
-  "weic2517a": 10,
+  "weic2517a": 11,
   "weic2423a": 1,
-  "weic2503c": 7,
+  "weic2503c": 8,
   "potw2502a": 1,
   "potm2608a": 2,
   "potm2607b": 8,
   "heic2204c": 1,
   "potw2444a": 1,
-  "potm2305a": 1,
+  "potm2305a": 2,
   "heic1919b": 3,
   "potm2604b": 4,
   "potm2401a": 1,
@@ -3946,14 +3982,14 @@
   "heic2213a": 1,
   "potw2448a": 1,
   "weic2621a": 1,
-  "potm2607a": 6,
+  "potm2607a": 7,
   "potm2411a": 1,
   "heic2106b": 1,
   "weic2603a": 1,
   "potw2515a": 2,
   "potw2443a": 3,
   "heic2201b": 1,
-  "potw2518a": 3,
+  "potw2518a": 4,
   "potw2431a": 1,
   "potm2208c": 1,
   "weic2506c": 1,
@@ -4031,9 +4067,9 @@
   "weic2205b": 1,
   "weic2517b": 7,
   "weic2216c": 7,
-  "weic2411d": 6,
+  "weic2411d": 7,
   "potw2435a": 2,
-  "weic2327a": 5,
+  "weic2327a": 6,
   "potw2318a": 2,
   "weic2611a": 10,
   "potw2420a": 1,

@@ -4249,5 +4249,77 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261208_1604",
+  "t": "2026-12-08T19:04:19+00:00",
+  "template": "target",
+  "music": "Windswept",
+  "hook": "Real footage of Lynds 483.",
+  "closer": "WHERE SHOULD WE GO NEXT?",
+  "assets": [
+   "weic2503c"
+  ],
+  "windows": [],
+  "hashes": [
+   31631351323360525,
+   4647714850484568071,
+   4460189712640,
+   13862377631032498462,
+   104958263296,
+   264421513363456
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261208_1605",
+  "t": "2026-12-08T19:07:08+00:00",
+  "template": "top7",
+  "music": "Echoes of Time v2",
+  "hook": "Ranked: 7 real places across the universe.",
+  "closer": "7 REAL PLACES IN SPACE, RANKED BY DISTANCE",
+  "assets": [
+   "weic2411d",
+   "weic2517a",
+   "weic2216d",
+   "potm2305a",
+   "potm2607a",
+   "potw2518a",
+   "weic2327a"
+  ],
+  "windows": [],
+  "hashes": [
+   29389666317811712,
+   18007900162371936448,
+   10218888301939949792,
+   18373834327968506012,
+   16483386712684880322,
+   29688877148461064
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261208_1608",
+  "t": "2026-12-08T19:10:57+00:00",
+  "template": "target",
+  "music": "Long Time Coming",
+  "hook": "Destination: Westerlund 2.",
+  "closer": "COMMENT THE NEXT STOP",
+  "assets": [
+   "potm2512a"
+  ],
+  "windows": [],
+  "hashes": [
+   10479981996769109053,
+   13862248487831485822,
+   6960750612434484888,
+   12794107964675824792,
+   9929852738483296376,
+   10226936386596698224
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]
