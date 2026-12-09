@@ -1434,21 +1434,27 @@
   "due": "2026-12-08T22:00:00Z",
   "file": "space_20261206_1595.mp4",
   "mode": "own",
-  "status": "scheduled"
+  "status": "sent",
+  "sent_at": "2026-12-08T22:03:18.885Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7717057022025321767"
  },
  "20261207_1597": {
   "post": "6b171371f7feee742bc51ca1",
   "due": "2026-12-09T12:00:00Z",
   "file": "space_20261207_1597.mp4",
   "mode": "own",
-  "status": "scheduled"
+  "status": "sent",
+  "sent_at": "2026-12-09T12:04:49.376Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7717273714550672679"
  },
  "20261207_1602": {
   "post": "6b17140b505fea916554da1b",
   "due": "2026-12-09T17:00:00Z",
   "file": "space_20261207_1602.mp4",
   "mode": "own",
-  "status": "scheduled"
+  "status": "sent",
+  "sent_at": "2026-12-09T17:07:11.563Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7717351823044021543"
  },
  "20261208_1604": {
   "post": "6b1854b35c20a29e3c5c598b",
@@ -1468,6 +1474,27 @@
   "post": "6b185641a80e1f4a25d253c2",
   "due": "2026-12-10T17:00:00Z",
   "file": "space_20261208_1608.mp4",
+  "mode": "own",
+  "status": "scheduled"
+ },
+ "20261209_1610": {
+  "post": "6b19c98b7643e7e67e36fb3d",
+  "due": "2026-12-10T22:00:00Z",
+  "file": "space_20261209_1610.mp4",
+  "mode": "own",
+  "status": "scheduled"
+ },
+ "20261209_1614": {
+  "post": "6b19ca177643e7e67e3714ad",
+  "due": "2026-12-11T12:00:00Z",
+  "file": "space_20261209_1614.mp4",
+  "mode": "own",
+  "status": "scheduled"
+ },
+ "20261209_1629": {
+  "post": "6b19cabba9b56834a1d7ecf2",
+  "due": "2026-12-11T17:00:00Z",
+  "file": "space_20261209_1629.mp4",
   "mode": "own",
   "status": "scheduled"
  }

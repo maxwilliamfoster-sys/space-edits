@@ -3831,6 +3831,48 @@
    "assets": [
     "potm2512a"
    ]
+  },
+  {
+   "id": "20261209_1610",
+   "seed": 1610,
+   "template": "flash",
+   "music": "Heart of the Beast",
+   "qc": true,
+   "assets": [
+    "weic2611a"
+   ]
+  },
+  {
+   "id": "20261209_1614",
+   "seed": 1614,
+   "template": "target",
+   "music": "Gathering Darkness",
+   "qc": true,
+   "assets": [
+    "heic2011c"
+   ]
+  },
+  {
+   "id": "20261209_1618",
+   "seed": 1618,
+   "template": "flash",
+   "music": "Dark Fog",
+   "qc": true,
+   "assets": [
+    "heic1513a"
+   ]
+  },
+  {
+   "id": "20261209_1629",
+   "seed": 1629,
+   "template": "drift",
+   "music": "Crossing the Chasm",
+   "qc": true,
+   "assets": [
+    "heic2505d",
+    "weic2503b",
+    "potm2412b"
+   ]
   }
  ],
  "usage": {
@@ -3847,7 +3889,7 @@
   "potw2511a": 2,
   "potw2425a": 5,
   "potm2410b": 3,
-  "heic2011c": 11,
+  "heic2011c": 12,
   "heic1816a": 8,
   "potw2434a": 1,
   "potm2601a": 4,
@@ -3926,7 +3968,7 @@
   "potw2406a": 1,
   "weic2518b": 9,
   "potm2603b": 3,
-  "heic2505d": 8,
+  "heic2505d": 9,
   "heic1819b": 5,
   "weic2422a": 1,
   "potw2235a": 1,
@@ -4071,11 +4113,11 @@
   "potw2435a": 2,
   "weic2327a": 6,
   "potw2318a": 2,
-  "weic2611a": 10,
+  "weic2611a": 11,
   "potw2420a": 1,
   "potw2542a": 4,
   "potw2446a": 3,
-  "potm2412b": 2,
+  "potm2412b": 3,
   "heic2112b": 4,
   "potw2322a": 4,
   "potw2505a": 3,
@@ -4098,7 +4140,7 @@
   "potw2310a": 3,
   "potw2338a": 1,
   "potw2321a": 2,
-  "weic2503b": 3,
+  "weic2503b": 4,
   "potm2603a": 3,
   "weic2616c": 1,
   "potm2403a": 3,
@@ -4128,7 +4170,7 @@
   "potw2543a": 1,
   "potw2315a": 1,
   "potw2545a": 2,
-  "heic1513a": 11,
+  "heic1513a": 12,
   "potm2405d": 1,
   "heic2004b": 1,
   "heic1906b": 1,

@@ -4321,5 +4321,73 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261209_1610",
+  "t": "2026-12-09T21:35:07+00:00",
+  "template": "flash",
+  "music": "Heart of the Beast",
+  "hook": "Destination: Terzan 5.",
+  "closer": "22,000 LIGHT-YEARS",
+  "assets": [
+   "weic2611a"
+  ],
+  "windows": [],
+  "hashes": [
+   17361641481128614100,
+   16208719976521701584,
+   16920297513741244624,
+   16920297513883826840,
+   16920288752007994328,
+   3166823255733533144
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261209_1614",
+  "t": "2026-12-09T21:37:27+00:00",
+  "template": "target",
+  "music": "Gathering Darkness",
+  "hook": "This is NGC 6302. It's real.",
+  "closer": "COMMENT THE NEXT STOP",
+  "assets": [
+   "heic2011c"
+  ],
+  "windows": [],
+  "hashes": [
+   67819679542964224,
+   17357005027299975184,
+   87918687472,
+   22473164282144,
+   10964516732928,
+   880612408343140354
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261209_1629",
+  "t": "2026-12-09T21:40:11+00:00",
+  "template": "drift",
+  "music": "Crossing the Chasm",
+  "hook": "Sit back. Just the universe.",
+  "closer": "SAVE THIS FOR LATER",
+  "assets": [
+   "heic2505d",
+   "weic2503b",
+   "potm2412b"
+  ],
+  "windows": [],
+  "hashes": [
+   32054951039004896,
+   26877398016280,
+   6967342939563120,
+   8137152340461893660,
+   211309580721030816,
+   1799426097577912320
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]
