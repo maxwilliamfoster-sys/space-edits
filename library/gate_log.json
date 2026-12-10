@@ -4389,5 +4389,73 @@
   ],
   "narrated": true,
   "clean": false
+ },
+ {
+  "id": "20261210_1633",
+  "t": "2026-12-10T23:19:59+00:00",
+  "template": "flash",
+  "music": "Mesmerize",
+  "hook": "A closer look at the Sombrero Galaxy.",
+  "closer": "30 MILLION LIGHT-YEARS",
+  "assets": [
+   "weic2427a"
+  ],
+  "windows": [],
+  "hashes": [
+   63297784899371008,
+   63297771997499136,
+   67730985600171008,
+   63262466862807040,
+   36170361294942464,
+   36170221977990400
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261210_1645",
+  "t": "2026-12-10T23:22:18+00:00",
+  "template": "drift",
+  "music": "Impact Prelude",
+  "hook": "Real telescope footage of the universe.",
+  "closer": "SAVE THIS FOR LATER",
+  "assets": [
+   "weic2218a",
+   "potm2502a",
+   "potw2312a"
+  ],
+  "windows": [],
+  "hashes": [
+   8133748092884279328,
+   17075662835273025633,
+   14186603778064564728,
+   6981957045950410944,
+   4103044178144133120,
+   8714712531706314752
+  ],
+  "narrated": true,
+  "clean": false
+ },
+ {
+  "id": "20261210_1651",
+  "t": "2026-12-10T23:27:33+00:00",
+  "template": "target",
+  "music": "Heart of the Beast",
+  "hook": "Have you seen the Cosmic Seahorse?",
+  "closer": "COMMENT THE NEXT STOP",
+  "assets": [
+   "potm2303a"
+  ],
+  "windows": [],
+  "hashes": [
+   29387885910188292,
+   293882352152,
+   140810108871475,
+   2338410186308,
+   1130301782497408,
+   2366358813159425
+  ],
+  "narrated": true,
+  "clean": false
  }
 ]

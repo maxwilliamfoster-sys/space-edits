@@ -3873,6 +3873,48 @@
     "weic2503b",
     "potm2412b"
    ]
+  },
+  {
+   "id": "20261210_1633",
+   "seed": 1633,
+   "template": "flash",
+   "music": "Mesmerize",
+   "qc": true,
+   "assets": [
+    "weic2427a"
+   ]
+  },
+  {
+   "id": "20261210_1645",
+   "seed": 1645,
+   "template": "drift",
+   "music": "Impact Prelude",
+   "qc": true,
+   "assets": [
+    "weic2218a",
+    "potm2502a",
+    "potw2312a"
+   ]
+  },
+  {
+   "id": "20261210_1647",
+   "seed": 1647,
+   "template": "flash",
+   "music": "Windswept",
+   "qc": true,
+   "assets": [
+    "heic1513a"
+   ]
+  },
+  {
+   "id": "20261210_1651",
+   "seed": 1651,
+   "template": "target",
+   "music": "Heart of the Beast",
+   "qc": true,
+   "assets": [
+    "potm2303a"
+   ]
   }
  ],
  "usage": {
@@ -3898,7 +3940,7 @@
   "potm2606a": 7,
   "mercury_transit": 19,
   "potm2510b": 2,
-  "weic2427a": 2,
+  "weic2427a": 3,
   "weic2420c": 6,
   "potm2503a": 8,
   "sdo_year6": 22,
@@ -3963,7 +4005,7 @@
   "potm2506d": 2,
   "heic1811a": 10,
   "heic1901b": 14,
-  "weic2218a": 6,
+  "weic2218a": 7,
   "potm2405e": 3,
   "potw2406a": 1,
   "weic2518b": 9,
@@ -4011,7 +4053,7 @@
   "heic1707b": 1,
   "weic2426a": 1,
   "potw2549a": 1,
-  "potm2303a": 10,
+  "potm2303a": 11,
   "potm2311a": 2,
   "potw2427a": 1,
   "weic2208b": 1,
@@ -4055,7 +4097,7 @@
   "potm2408a": 4,
   "heic1812c": 2,
   "potm2604c": 2,
-  "potm2502a": 3,
+  "potm2502a": 4,
   "potw2329a": 1,
   "heic2505f": 1,
   "potw2508a": 1,
@@ -4150,7 +4192,7 @@
   "potw2326a": 2,
   "potw2530a": 3,
   "potw2447a": 2,
-  "potw2312a": 2,
+  "potw2312a": 3,
   "weic2615a": 1,
   "potm2405b": 1,
   "weic2415c": 1,
@@ -4170,7 +4212,7 @@
   "potw2543a": 1,
   "potw2315a": 1,
   "potw2545a": 2,
-  "heic1513a": 12,
+  "heic1513a": 13,
   "potm2405d": 1,
   "heic2004b": 1,
   "heic1906b": 1,
