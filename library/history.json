@@ -3915,6 +3915,16 @@
    "assets": [
     "potm2303a"
    ]
+  },
+  {
+   "id": "20261211_1654",
+   "seed": 1654,
+   "template": "roman",
+   "music": "Ethereal Relaxation",
+   "qc": true,
+   "assets": [
+    "roman_abell"
+   ]
   }
  ],
  "usage": {
@@ -4238,6 +4248,7 @@
   "potw2342a": 1,
   "potw2422a": 1,
   "potm2512b": 1,
-  "potm2402a": 1
+  "potm2402a": 1,
+  "roman_abell": 1
  }
 }
