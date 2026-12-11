@@ -62,6 +62,8 @@ LIMIT_ABOVE_DB = 6.0      # static gain above this gets a limiter first
 LIMIT_MARGIN_DB = 1.0     # alimiter is sample-peak; leave room for inter-sample peaks
 ALIMITER_FLOOR_DB = -24.0  # alimiter's smallest ceiling is 0.0625 (-24.08 dBFS)
 LIMIT_ROUNDS = 4          # limiter re-aims (each one is a measuring pass)
+PEAK_RECHECK_DB = 1.0     # output true peak above tp + this -> redo the gain without loudnorm (volume + limiter):
+                          # CI's apt ffmpeg once put a +2.3 dBTP one-channel bump into a linear loudnorm (2026-12-11)
 SILENCE_I = -70.0
 
 WINDOWS_FFMPEG = "C:/ffmpeg/ffmpeg-8.1.1-essentials_build/bin/ffmpeg.exe"
@@ -231,6 +233,37 @@ def normalize(src, dst, target=TARGET, tp=TRUE_PEAK, lra=LRA, keep_video=False, 
         res["output_i"] = None
     log(f"[audio_norm] {src}: {first['input_i']:.1f} -> {res.get('output_i')} LUFS "
         f"({res['normalization_type']})")
+    return _peak_guard(src, dst, res, target, tp, lra, keep_video, ffmpeg, log)
+
+
+def _peak_guard(src, dst, res, target, tp, lra, keep_video, ffmpeg, log):
+    """Re-measure the written file; if its true peak still overshoots tp by more than PEAK_RECHECK_DB, redo the same
+    static gain as a plain volume change behind a peak limiter (no loudnorm), and keep that if it measures better."""
+    try:
+        out = measure(dst, target, tp, lra, ffmpeg=ffmpeg)
+    except Exception:
+        return res
+    res["output_tp"] = out["input_tp"]
+    if out["input_tp"] <= tp + PEAK_RECHECK_DB:
+        return res
+    gain = float(res["gain_db"])   # the same static gain loudnorm aimed for, measured on src
+    af = f"{limiter_filter(gain, tp)},volume={gain:.2f}dB,aresample={SAMPLE_RATE}"
+    tmp = "{0}.peak{1}".format(*os.path.splitext(str(dst)))
+    try:
+        _run(ffmpeg, ["-i", str(src), "-af", af, *_codec_args(tmp, keep_video), tmp])
+        again = measure(tmp, target, tp, lra, ffmpeg=ffmpeg)
+    except Exception as e:
+        log(f"[audio_norm] peak guard failed, keeping the loudnorm output: {type(e).__name__}")
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        return res
+    if again["input_tp"] < out["input_tp"]:
+        os.replace(tmp, str(dst))
+        log(f"[audio_norm] true peak {out['input_tp']:+.1f} dBTP after loudnorm -> {again['input_tp']:+.1f} with volume + limiter")
+        res.update(normalization_type="volume_limited", output_i=again["input_i"], output_tp=again["input_tp"],
+                   limited=True, limiter=af)
+    elif os.path.exists(tmp):
+        os.remove(tmp)
     return res
 
 

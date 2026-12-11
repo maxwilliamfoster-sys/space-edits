@@ -98,6 +98,21 @@ class RealTone(unittest.TestCase):
             self.assertEqual((v0["codec_name"], v0["profile"], v0["nb_frames"]), (v1["codec_name"], v1["profile"], v1["nb_frames"]))
             self.assertEqual((a1["codec_name"], a1["sample_rate"]), ("aac", "48000"))
 
+    def test_peak_guard_redoes_an_overshooting_loudnorm(self):
+        # CI's ffmpeg once wrote a +2.3 dBTP bump in linear mode (2026-12-11); fake that with a pass that adds +12 dB
+        with tempfile.TemporaryDirectory() as d:
+            final = Path(d) / "video.mp4"
+            subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=s=108x192:r=30:d=3",
+                            "-f", "lavfi", "-i", "sine=f=220:r=48000:d=3", "-shortest",
+                            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", str(final)], check=True)
+            out = Path(d) / "out.mp4"
+            with mock.patch.object(audio_norm, "apply_filter", lambda *a, **k: "volume=24dB,aresample=48000"):
+                res = audio_norm.normalize(str(final), str(out), keep_video=True, ffmpeg=FFMPEG)
+            self.assertEqual(res["normalization_type"], "volume_limited")
+            self.assertLessEqual(audio_norm.measure(str(out), ffmpeg=FFMPEG)["input_tp"],
+                                 audio_norm.TRUE_PEAK + audio_norm.PEAK_RECHECK_DB)
+            self.assertAlmostEqual(lufs(out), -14, delta=1.5)
+
 
 if __name__ == "__main__":
     unittest.main()
