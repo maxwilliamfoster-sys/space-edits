@@ -63,13 +63,14 @@ SIZES_PROMPT = (
     "overlapping other text; a glitch, tearing or solid black/green frame in the middle; heavy blur or compression blocks; a logo "
     "or watermark. When unsure, accept. Answer ONLY JSON: {\"ok\": true|false, \"problems\": [\"short reason\", ...]}.")
 
-# the 'roman' format: one real Roman Space Telescope still per edit, filmed by a slow rendered camera move (zoom/pan), so
-# neighbouring frames can look alike and fine star fields are expected
+# the 'roman' format (montage since 2026-12-11): a real NASA photo of Earth, then quick cuts across Roman Space Telescope
+# stills and one slow reveal, all rendered camera moves, so neighbouring frames can look alike and fine star fields are expected
 ROMAN_PROMPT = (
-    "You are the quality gate for a TikTok space edit made from ONE real telescope image (NASA's Roman Space Telescope) with a "
-    "slow camera zoom and pan across it, so the 12 frames (time order) can look alike. Expected and fine: dense star fields, "
-    "nebula clouds or galaxies, a bold white hook line near the top in the first frames, a white or gold name and a small subline "
-    "near the bottom, a closing line near the top at the end, and in the LAST frame a small semi-transparent black box listing "
+    "You are the quality gate for a TikTok space edit (12 frames, time order): it opens on a real NASA photo of Earth (from "
+    "Apollo, Earth small in black space, maybe over the grey lunar horizon), then cuts between real telescope images (NASA's "
+    "Roman Space Telescope) with slow zooms, ending on one image zooming out. Expected and fine: Earth in a mostly black frame at "
+    "the start, dense star fields, nebula clouds or galaxies, a bold white hook line near the top in the first frames, a white "
+    "line and a small gold subline near the bottom, a closing line near the top at the end, and in the LAST frame a small semi-transparent black box listing "
     "credits. Reject (ok=false) ONLY for clear problems: text cut off by the frame edge or overlapping other text; a glitch, "
     "tearing, a hard black edge or empty black area where the image runs out, or a solid black/green frame in the middle; heavy "
     "blockiness; a logo or watermark. When unsure, accept. Answer ONLY JSON: {\"ok\": true|false, \"problems\": [\"short reason\", ...]}.")
@@ -217,7 +218,7 @@ def load_log():
 def entry_for(plan, hashes, eid):
     closer = next((t["text"] for t in plan["texts"] if t["k1"] == plan.get("total_beats", 60)), "")
     return dict(id=eid, t=datetime.now(timezone.utc).isoformat(timespec="seconds"), template=plan["template"], music=plan["music"]["title"],
-                hook=plan["hook"], closer=closer, assets=[s["asset"] for s in plan["shots"] if s["src"] != "nasa"],
+                hook=plan["hook"], closer=closer, assets=[s["asset"] for s in plan["shots"] if s["src"] != "nasa" and not s.get("insert")],   # not the montage's cuts
                 windows=[[s["asset"], s["src_in"]] for s in plan["shots"] if s["src"] == "nasa"], hashes=hashes,
                 narrated=narrated(plan), clean=plan.get("clean"))   # clean: clean-screen A/B arm, None = before the test
 
@@ -256,6 +257,10 @@ def novelty(plan, hashes, log):
         reasons.append("same hook + closing line as a recent edit")
     if hashes:
         for p in log[-NO_REPEAT_CLIPS:]:
+            # every montage opens on one of two Earth photos and ends wide on one of six Roman images, so two of them
+            # can share frames by design; NO_REPEAT_ROMAN and the hook rules keep those apart instead
+            if e["template"] == p.get("template") == "roman":
+                continue
             if p.get("hashes") and sum(hamming(a, b) <= HASH_NEAR for a, b in zip(hashes, p["hashes"])) >= HASH_MATCHES:
                 reasons.append(f"looks like edit {p['id']} (matching frames)")
                 break

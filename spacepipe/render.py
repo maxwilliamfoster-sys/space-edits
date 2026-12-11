@@ -139,7 +139,7 @@ def text_layers(p):
     y0 = HOOK_Y + (HOOK_LINE // 2 if len(lines) == 1 else 0)
     for i, line in enumerate(lines):
         out.append(dict(text=line, y=y0 + i * HOOK_LINE, size=HOOK_SIZE, font="impact", t0=0.0, hook=True,
-                        alpha=_fade_out(bt(HOOK_BEATS), HOOK_FADE)))
+                        alpha=_fade_out(bt(p.get("hook_beats", HOOK_BEATS)), HOOK_FADE)))   # the Roman montage: just its opener
     for tx in p["texts"]:
         if clean and tx["font"] != "impact":
             continue
@@ -211,7 +211,8 @@ def audio_filter(p, t_end):
         return "aresample=48000"
     st = float(p["music"].get("start") or 0.0)
     out = 0.3 if p.get("loop") else 1.8     # a loop mustn't sound like an ending
-    return (f"atrim=start={st:.2f}:end={st + t_end:.2f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.05,"
+    fx = (p.get("music_fx") + ",") if p.get("music_fx") else ""   # the Roman montage warms its track (compose.ROMAN_MUSIC_FX)
+    return (f"atrim=start={st:.2f}:end={st + t_end:.2f},asetpts=PTS-STARTPTS,{fx}afade=t=in:st=0:d=0.05,"
             f"afade=t=out:st={t_end - out:.2f}:d={out},aresample=48000")
 
 

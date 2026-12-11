@@ -21,7 +21,9 @@ def alpha_at(expr, t):
 
 
 def plan(seed=9001, **kw):
-    with mock.patch.object(compose, "history", return_value={"usage": {}, "edits": []}):
+    # these tests are about the older formats; every live upload is a Roman montage now (tests/test_roman.py)
+    with mock.patch.object(compose, "history", return_value={"usage": {}, "edits": []}), \
+            mock.patch.object(compose, "ROMAN_SHARE", 0):
         return compose.plan(seed, **kw)
 
 

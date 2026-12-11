@@ -6,6 +6,7 @@ that are uploaded as GitHub Release assets, and draws a contact sheet with a
 targets in roman.py.
 
   py -I spacepipe/roman_prep.py            # all images
+  py -I spacepipe/roman_prep.py earth      # the montage's Earth openers
 """
 import sys
 from pathlib import Path
@@ -71,5 +72,27 @@ def main(names):
         th.save(WEB / f"sheet_{src.stem}.png")
 
 
-if __name__ == "__main__":
+# The montage's Earth openers (NASA, public domain, images.nasa.gov originals saved as raw/roman/as08-14-2383.jpg and
+# raw/roman/as17-148-22727.jpg). Each is set on a black 9:16 canvas (space around it is still space), so the opener can pull back
+# until Earth hangs small in the dark with room for the hook above. (file, Earth's width on the canvas, Earth's centre on it)
+EARTH = {"earth_rise": ("as08-14-2383.jpg", 1.0, (0.5, 1 - 0.5 * 9 / 16)), "earth_marble": ("as17-148-22727.jpg", 0.5, (0.5, 0.52))}
+EARTH_W = 3400   # canvas width: the deepest zoom (864 x 1536 px) still lands at most 1.25x on the photo
+
+
+def earth():
+    W, H = EARTH_W, round(EARTH_W * 16 / 9)
+    for key, (name, frac, (cx, cy)) in EARTH.items():
+        img = Image.open(RAW / name).convert("RGB")
+        w = round(W * frac)
+        img = img.resize((w, round(w * img.height / img.width)), Image.LANCZOS)
+        canvas = Image.new("RGB", (W, H), (0, 0, 0))
+        x, y = round(cx * W - img.width / 2), round(cy * H - img.height / 2)
+        canvas.paste(img, (x, y))
+        canvas.save(WEB / f"{key}.jpg", quality=92)
+        print(key, canvas.size, "photo at", (x, y, x + img.width, y + img.height))
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["earth"]:
+    earth()
+elif __name__ == "__main__":
     main(set(sys.argv[1:]))

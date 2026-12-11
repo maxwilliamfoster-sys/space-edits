@@ -12,8 +12,8 @@ import json
 import math
 import os
 import subprocess
+import threading
 import urllib.request
-from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -58,8 +58,39 @@ IMAGES = {
 }
 
 
+# The montage (Max, 2026-12-11: "more like this type of style ... evoke emotion"): it opens on home, then cuts out to Roman's
+# universe. Public-domain NASA photos of Earth from images.nasa.gov, set on black 9:16 canvases by roman_prep.py earth and
+# hosted with the Roman stills. focus: where Earth is (fractions of the canvas); the opener starts close on it and pulls back.
+# Every upload is a montage now (Max, 2026-12-11), and a hook may not come back within gate.NO_REPEAT_HOOK (20) posts,
+# so the pool has to stay well above 20. Lines fit either photo; each opener adds a few of its own.
+EARTH_HOOKS = [
+    "Everyone you love lives on Earth", "Every love story happened on Earth", "Look how small Earth really is",
+    "Earth is the only home we have", "All of history happened on Earth", "Everything you know is on Earth",
+    "Every sunrise you've seen was on Earth", "Every song ever sung was on Earth", "Every goodbye ever said, on Earth",
+    "Every person you'll meet is on Earth", "Everyone who ever lived was on Earth", "Every first kiss happened on Earth",
+    "Every memory you have is on Earth", "Every dream you've had began on Earth", "Your whole story is set on Earth",
+    "Earth is all we've ever known", "Earth is smaller than you think", "Earth is floating in nothing",
+    "Earth from space looks so fragile", "This is Earth. This is home.", "We only get 1 Earth",
+    "All 8 billion of us live here", "Earth made every one of us", "Your mum, your mates: all on Earth",
+    "Every war, every hug, all on Earth",
+]
+OPENERS = {
+    "earth_rise": dict(credit="Earthrise: NASA (Apollo 8, 1968)", safe=(0.0, 0.0, 1.0, 1.0), focus=(0.57, 0.72), wide=(0.5, 0.5),
+                       hooks=EARTH_HOOKS + ["Apollo 8 looked back and saw home", "1968: humans saw Earth rise",
+                                            "Christmas Eve 1968: Earth rises"]),
+    "earth_marble": dict(credit="The Blue Marble: NASA (Apollo 17, 1972)", safe=(0.0, 0.0, 1.0, 1.0), focus=(0.5, 0.52),
+                         wide=(0.5, 0.5),
+                         hooks=EARTH_HOOKS + ["8 billion of us on one planet", "Earth. Everyone you have ever known.",
+                                              "Apollo 17 saw the whole Earth"]),
+}
+
+
+def info(key):
+    return IMAGES.get(key) or OPENERS[key]
+
+
 def src_path(key):
-    return SRC_DIR / f"roman_{key}.jpg"
+    return SRC_DIR / (f"roman_{key}.jpg" if key in IMAGES else f"{key}.jpg")
 
 
 def ensure_image(key):
@@ -77,20 +108,27 @@ def ensure_image(key):
     return p
 
 
-@lru_cache(maxsize=1)
+_PYR, _PYR_LOCK, PYR_KEEP = {}, threading.Lock(), 7   # a montage touches 6 images; ~200 MB each at 8000 px
+
+
 def pyramid(key):
-    """[full, 1/2, 1/4, ...] down to ~1500 px tall."""
-    img = Image.open(ensure_image(key)).convert("RGB")
-    levels = [img]
-    while levels[-1].height > 3000:
-        levels.append(levels[-1].reduce(2))
-    return levels
+    """[full, 1/2, 1/4, ...] down to ~1500 px tall. Cached (shots render in parallel threads, so built once under a lock)."""
+    with _PYR_LOCK:
+        if key not in _PYR:
+            img = Image.open(ensure_image(key)).convert("RGB")
+            levels = [img]
+            while levels[-1].height > 3000:
+                levels.append(levels[-1].reduce(2))
+            while len(_PYR) >= PYR_KEEP:
+                _PYR.pop(next(iter(_PYR)))
+            _PYR[key] = levels
+        return _PYR[key]
 
 
 def limits(key, size):
     """(min_h, max_h) window heights in px of the full image: the deepest sharp zoom and the widest view inside `safe`."""
     W, H = size
-    x0, y0, x1, y1 = IMAGES[key]["safe"]
+    x0, y0, x1, y1 = info(key)["safe"]
     sw, sh = (x1 - x0) * W, (y1 - y0) * H
     return OH / MAX_UPSCALE, min(sh, sw / ASPECT)
 
@@ -101,7 +139,7 @@ def clamp_window(key, size, cx, cy, h):
     lo, hi = limits(key, size)
     h = min(max(h, lo), hi)
     w = h * ASPECT
-    x0, y0, x1, y1 = IMAGES[key]["safe"]
+    x0, y0, x1, y1 = info(key)["safe"]
     cx = min(max(cx, x0 * W + w / 2), x1 * W - w / 2)
     cy = min(max(cy, y0 * H + h / 2), y1 * H - h / 2)
     return cx, cy, h
@@ -163,7 +201,7 @@ def frame(key, cx, cy, h):
 def signature(s):
     r = s["roman"]
     blob = dict(img=r["img"], moves=r["moves"], L=round(s["len"], 3), v=VERSION, wh=[OW, OH, FPS], up=MAX_UPSCALE,
-                safe=IMAGES[r["img"]]["safe"])
+                safe=info(r["img"])["safe"])
     return hashlib.md5(json.dumps(blob, sort_keys=True).encode()).hexdigest()[:12]
 
 
@@ -215,3 +253,28 @@ def moves_for(key, rng):
     return [dict(a=[p1[0], p1[1], 0.0], b=[p1[0] + jit(), p1[1] + jit(), rng.uniform(0.35, 0.5)]),
             dict(a=[p2[0], p2[1], mid * 1.2], b=[p3[0], p3[1], mid]),
             dict(a=[0.5, 0.5, 1.0], b=[p3[0] + jit(), p3[1] + jit(), rng.uniform(0.0, 0.06)])]
+
+
+# ------------------------------------------------------------------ montage --
+# z: 0 = deepest sharp zoom, 1 = the widest view (as in moves_for)
+
+def opener_move(key, rng):
+    """Home: start close on Earth and pull back until it hangs small in the dark (the hook reads over the black above it)."""
+    o = OPENERS[key]
+    (fx, fy), (wx, wy) = o["focus"], o["wide"]
+    return [dict(a=[fx, fy, rng.uniform(0.15, 0.3)], b=[wx, wy, 1.0])]
+
+
+def cut_move(key, rng):
+    """One quick insert: a detail of the image, drifting in or out a little (fast enough to feel alive in under a second)."""
+    p = rng.choice(IMAGES[key]["poi"])
+    z = rng.uniform(0.04, 0.4)
+    dz = rng.uniform(0.1, 0.18) * (1 if rng.random() < 0.5 else -1)
+    jit = lambda: rng.uniform(-0.03, 0.03)
+    return [dict(a=[p[0] + jit(), p[1] + jit(), z], b=[p[0] + jit(), p[1] + jit(), min(1.0, max(0.0, z + dz))])]
+
+
+def reveal_move(key, rng):
+    """The payoff: from a detail all the way out to the whole image, slowly."""
+    p = rng.choice(IMAGES[key]["poi"])
+    return [dict(a=[p[0], p[1], rng.uniform(0.0, 0.12)], b=[0.5, 0.5, 1.0])]
