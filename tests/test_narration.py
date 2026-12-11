@@ -130,6 +130,7 @@ class Script(unittest.TestCase):
         self.assertTrue(all(compose.plan(s, t)["narrate"] for s in (400, 401) for t in ALL))
         self.assertFalse(any("talking" in h.lower() for hooks in facts.FORMAT_HOOKS.values() for h in hooks))
 
+    @mock.patch.object(compose, "ROMAN_SHARE", 0)   # Roman edits are music only, so they would skew the share
     def test_draw_is_a_share_and_never_moves_a_plan(self):
         with mock.patch.object(compose, "NARRATION_SHARE", 0.5):
             arms = [compose.plan(s)["narrate"] for s in range(200, 260)]

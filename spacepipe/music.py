@@ -42,6 +42,7 @@ def analyze(path):
 def pool(refresh=False):
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     files = sorted((ROOT / "music/pool").glob("*.mp3")) + [ROOT / "music/Epic_Unease.mp3", ROOT / "music/Heroic_Age.mp3"]
+    files += sorted((ROOT / "music/ethereal").glob("eth_*.mp3"))   # slowed + reverb edits (spacepipe/ethereal.py)
     for f in files:
         if not f.exists():
             continue
@@ -53,11 +54,24 @@ def pool(refresh=False):
     return cache
 
 
-def usable(cache):
-    """beat tracks (grid trustworthy, R>=0.6) lock cuts to the music; ambient tracks get a fixed 0.5 s rhythm instead."""
+def is_ethereal(v):
+    return v["file"].startswith("music/ethereal/")
+
+
+def usable(cache, ethereal=False):
+    """beat tracks (grid trustworthy, R>=0.6) lock cuts to the music; ambient tracks get a fixed 0.5 s rhythm instead.
+    ethereal=True returns only the slowed + reverb edits (always ambient, credited as edits); the default leaves them out."""
     out = []
     for k, v in cache.items():
         if v["title"] in BAD_TRACKS:
+            continue
+        if is_ethereal(v) != ethereal:
+            continue
+        if ethereal:
+            t = v["title"].removeprefix("eth ")
+            if v["dur"] > 60:
+                out.append(dict(v, title=t, mode="ambient", P=0.5, T0=0.6, ethereal=True,
+                                credit=CREDIT.format(t=t) + " (slowed + reverb edit)"))
             continue
         if k == "Epic_Unease":
             v = dict(v, T0=1.02, P=0.4875, R=1.0)

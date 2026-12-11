@@ -5,6 +5,8 @@ import os
 import random
 import re
 import statistics
+import textwrap
+from datetime import date, datetime, timezone
 
 from . import facts, music
 from .lib import history, load_assets
@@ -69,8 +71,27 @@ TOP7_SHARE = float(os.environ.get("TOP7_SHARE", "0.5"))
 # (spacepipe/sizes.py) that starts on something everyone knows (a football pitch, London, Earth) and climbs. Drawn first, with
 # its own rng; the gate refuses two edits of one family in a row, so 0.9 gives close to every other post. Adopt if average
 # watch reaches 5 s (vs 3.4 s) and 2 of 14 pass 2,100 views. SIZES_SHARE=0 stops it.
-SIZES_SHARE = float(os.environ.get("SIZES_SHARE", "0.9"))
+# off until Max OKs the size-ladder samples (Max, 2026-12-11); set SIZES_SHARE to switch it on
+SIZES_SHARE = float(os.environ.get("SIZES_SHARE", "0"))
 SIZES_SECONDS = 30
+# Roman (2026-12-11, Max: "modernise the account with the new telescope's pictures, audio like the sublime space edits"):
+# slow deep zooms rendered from the Nancy Grace Roman Space Telescope's first images (released 2026-12-07, spacepipe/roman.py),
+# music only, over a slowed + reverb edit (spacepipe/ethereal.py). Drawn first with its own rng. Launch fortnight: most posts
+# (the gate lets two Roman edits follow each other when the image differs); from ROMAN_TAPER on, about a third.
+# ROMAN_SHARE=0 stops it; set it to a number to override the dates.
+ROMAN_TAPER = date(2026, 12, 19)
+ROMAN_SECONDS = 25
+ROMAN_SHARE = None   # a number here (tests) or in the ROMAN_SHARE env var overrides the dates
+
+
+def roman_share(today=None):
+    if ROMAN_SHARE is not None:
+        return ROMAN_SHARE
+    if os.environ.get("ROMAN_SHARE"):
+        return float(os.environ["ROMAN_SHARE"])
+    return 0.7 if (today or datetime.now(timezone.utc).date()) < ROMAN_TAPER else 0.34
+
+
 # Nebulae were the weakest auto zoom (report, 6 Dec): left out of the random pick, still there for --template nebulae.
 AUTO_ZOOM = [t for t in TEMPLATES if t != "nebulae"]
 TOP7_SECONDS = 62.5
@@ -88,7 +109,7 @@ TARGET_NAMES = {   # the name people know, where the clip's own ESA page gives i
     **dict.fromkeys(["potm2303a", "potm2303b"], "THE COSMIC SEAHORSE"),
 }
 _CATALOG_NAME = re.compile(r"\b(NGC \d+|Messier \d+|M\d{1,3}|Arp \d+|Abell \w+|MACS ?\w+|Terzan \d+|Westerlund \d+|Pismis \d+|Lynds \d+)\b")
-FAMILY = {**{t: "zoom" for t in TEMPLATES}, **{f: f for f in FORMATS}, "target": "target", "flash": "flash", "top7": "top7", "sizes": "sizes"}
+FAMILY = {**{t: "zoom" for t in TEMPLATES}, **{f: f for f in FORMATS}, "target": "target", "flash": "flash", "top7": "top7", "sizes": "sizes", "roman": "roman"}
 FAMILIES = ["zoom", *FORMATS]
 STYLE = {   # grade (render_shot) and the cut between shots (xfade); "zoom" keeps render.GRADE
     "zoom":        dict(grade=None, tin=["fade", 0.25]),
@@ -182,10 +203,11 @@ def reel_window(a, need, rng):
     return rng.choice(cands)
 
 
-def _track(rng, track):
-    tracks = music.usable(music.pool())
+def _track(rng, track, ethereal=False):
+    tracks = music.usable(music.pool(), ethereal=ethereal)
     pick = rng.choice(tracks)   # always drawn so a seed gives the same shots with or without --track
-    tr = next((t for t in tracks if t["title"].lower() == track.lower()), None) if track else pick
+    # an explicit --track may come from the other pool (a Roman edit with a normal track, say)
+    tr = next((t for t in tracks + music.usable(music.pool(), ethereal=not ethereal) if t["title"].lower() == track.lower()), None) if track else pick
     if tr is None:
         raise ValueError(f"unknown or unusable track {track!r}; usable: {[t['title'] for t in tracks]}")
     return tr
@@ -193,7 +215,8 @@ def _track(rng, track):
 
 def plan(seed, template=None, track=None):
     p = _plan(seed, template, track)
-    p["narrate"] = random.Random(f"{seed}/narrate").random() < NARRATION_SHARE
+    # a Roman edit is music only (Max, 2026-12-11); the draw still happens so other seeds keep their plans
+    p["narrate"] = random.Random(f"{seed}/narrate").random() < NARRATION_SHARE and p["template"] != "roman"
     p["clean"] = random.Random(f"{seed}/clean").random() < CLEAN_SHARE
     return p
 
@@ -204,6 +227,8 @@ def _plan(seed, template=None, track=None):
     usage = history()["usage"]
     if template:
         tname = template
+    elif random.Random(f"{seed}/roman").random() < roman_share():
+        tname = "roman"
     elif SIZES_SHARE and random.Random(f"{seed}/sizes").random() < SIZES_SHARE:
         tname = "sizes"
     elif FLASH_SHARE and random.Random(f"{seed}/flash").random() < FLASH_SHARE:
@@ -215,6 +240,8 @@ def _plan(seed, template=None, track=None):
     else:
         fam = rng.choice(FAMILIES)
         tname = rng.choice(AUTO_ZOOM) if fam == "zoom" else fam
+    if tname == "roman":
+        return plan_roman(seed, track, rng, usage)
     if tname == "sizes":
         return plan_sizes(seed, track, rng)
     if tname == "target":
@@ -402,6 +429,51 @@ def plan_sizes(seed, track, rng):
     tr = dict(tr, start=music.pick_start(tr, T0 + total * P, T0 + ks[-2] * P, random.Random(f"{seed}/music")))
     return dict(seed=seed, template="sizes", loop=False, music=tr, shots=[shot], texts=texts, total_beats=total,
                 hook=rng.choice(lad["hooks"]), hashtags=list(lad["tags"]), P=P, T0=T0)
+
+
+def plan_roman(seed, track, rng, usage):
+    """One of Roman's first images as a slow rendered camera move (dive, drift, pull back), music only: its name from frame 0,
+    then the distance and how old the light is, then one fact from its release page, then the closer."""
+    from . import roman
+    tr = _track(rng, track, ethereal=True)
+    P, T0 = tr["P"], tr["T0"]
+    total = round((ROMAN_SECONDS - T0) / P)
+    keys = sorted(roman.IMAGES)
+    low = min(usage.get(f"roman_{k}", 0) for k in keys)
+    key = rng.choice([k for k in keys if usage.get(f"roman_{k}", 0) == low])   # the least-shown image next
+    im = roman.IMAGES[key]
+    L = total * P + 0.6 + T0
+    shot = dict(slot="roman", asset=f"roman_{key}", beats=total, tier="rendered", title=f"Roman Space Telescope: {im['name'].title()}",
+                credit=roman.CREDIT, src="rendered", path="", url=None, kind="rendered", len=L, speed=1.0, mode="crop",
+                z=[1.0, 1.0], fx=0.5, dur=L, dist_ly=im["dist"], src_in=0.0, tin=["fade", 0.25], grade=None,
+                roman=dict(img=key, moves=roman.moves_for(key, rng)))
+    body = total - CLOSER_BEATS
+    k1, k2 = round(body * 0.38), round(body * 0.72)
+    d = facts.ly_text(im["dist"]) + " LIGHT-YEARS AWAY"
+    texts = [dict(text=im["name"], k0=0, k1=k1, size=_size(im["name"], 84), y=1330, font="impact"),
+             dict(text="NASA'S ROMAN TELESCOPE · FIRST IMAGES", k0=0, k1=k1, size=40, y=1440, font="arial"),
+             dict(text=d, k0=k1, k1=k2, size=_size(d, 84), y=1330, font="impact", color=GOLD),
+             dict(text="THIS LIGHT LEFT " + facts.era_line(im["ly"]), k0=k1, k1=k2, size=40, y=1440, font="arial"),
+             dict(text=im["fact"], k0=k2, k1=body, size=56 if len(im["fact"]) <= 30 else 46, y=1330, font="impact", color=GOLD)]
+    closer = rng.choice(ROMAN_CLOSERS)
+    texts.append(dict(text=closer, k0=body, k1=total, size=60 if len(closer) <= 30 else 48, y=560, font="impact"))
+    hooks = [re.sub(r"(^|\. )([a-z])", lambda m: m.group(1) + m.group(2).upper(), h.format(name=im["hook"])) for h in ROMAN_HOOKS]
+    # the hook band holds two lines of 20 characters (render.HOOK_WRAP), and the lint allows 7 words
+    hooks = [h for h in hooks if len(h.split()) <= 7 and len(textwrap.wrap(h.upper(), 20)) <= 2]
+    tr = dict(tr, start=music.pick_start(tr, T0 + total * P, T0 + k2 * P, random.Random(f"{seed}/music")))
+    return dict(seed=seed, template="roman", loop=False, music=tr, shots=[shot], texts=texts, total_beats=total,
+                hook=rng.choice(hooks), hashtags=list(rng.choice(ROMAN_HASHTAGS)), P=P, T0=T0)
+
+
+ROMAN_HOOKS = ["NASA's new telescope just saw {name}", "{name}, like nobody has seen it", "Roman's first look at {name}",
+               "This is {name}. Brand new image.", "{name} through NASA's newest telescope", "Nobody had seen {name} like this",
+               "NASA just released this. {name}.", "{name}, from Roman's first week",
+               # short ones, so the long names (our galaxy's centre, the Magellanic Cloud) fit the two-line hook band too
+               "NASA's new look at {name}", "Roman just saw {name}", "{name}, never seen like this", "Brand new: {name}"]
+ROMAN_CLOSERS = ["ROMAN IS ONLY GETTING STARTED", "AND THIS IS JUST WEEK ONE", "WHAT SHOULD ROMAN LOOK AT NEXT?",
+                 "SAVE THIS. IT'S HISTORY.", "THE UNIVERSE JUST GOT SHARPER"]
+ROMAN_HASHTAGS = [["#space", "#nasa", "#romanspacetelescope", "#astronomy"], ["#universe", "#nasa", "#roman", "#cosmos"],
+                  ["#space", "#telescope", "#nasa", "#galaxy"]]
 
 
 def plan_format(seed, tname, track, rng, assets, usage):

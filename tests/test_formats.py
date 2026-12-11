@@ -21,6 +21,7 @@ def plan(seed, template=None):
 
 class Formats(unittest.TestCase):
     @mock.patch.object(compose, "SIZES_SHARE", 0)   # the sizes test (space-sizes) has its own tests
+    @mock.patch.object(compose, "ROMAN_SHARE", 0)   # the Roman format has its own tests
     def test_seeds_spread_over_every_format(self):
         # the rotation among the older formats; the target cut (TARGET_SHARE) has its own tests
         with mock.patch.object(compose, "TARGET_SHARE", 0), mock.patch.object(compose, "FLASH_SHARE", 0),                 mock.patch.object(compose, "TOP7_SHARE", 0):

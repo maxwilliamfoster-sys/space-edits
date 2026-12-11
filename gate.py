@@ -34,6 +34,7 @@ NO_REPEAT_WINDOW_S = 20    # same NASA reel: new windows must start this far fro
 NO_REPEAT_REELS = 9        # ... looking back this many edits (3 days)
 NO_REPEAT_COMBO = 9        # template+music (3 days)
 NO_REPEAT_TEXT = 6         # hook+closer (2 days; only 25 pairs until the text pools grow)
+NO_REPEAT_ROMAN = 3        # a Roman image (6 of them, each a fresh camera path every time) may not repeat within 3 edits
 NO_REPEAT_HOOK = 20        # the opening line alone: never the same one within 20 posts (view-cap research, 2026-11-10)
 HASH_FRAMES = 6
 HASH_NEAR = 8              # max hamming distance (of 64 bits) for two frames to count as "the same picture"
@@ -61,6 +62,18 @@ SIZES_PROMPT = (
     "semi-transparent black box listing credits. Reject (ok=false) ONLY for clear problems: text cut off by the frame edge or "
     "overlapping other text; a glitch, tearing or solid black/green frame in the middle; heavy blur or compression blocks; a logo "
     "or watermark. When unsure, accept. Answer ONLY JSON: {\"ok\": true|false, \"problems\": [\"short reason\", ...]}.")
+
+# the 'roman' format: one real Roman Space Telescope still per edit, filmed by a slow rendered camera move (zoom/pan), so
+# neighbouring frames can look alike and fine star fields are expected
+ROMAN_PROMPT = (
+    "You are the quality gate for a TikTok space edit made from ONE real telescope image (NASA's Roman Space Telescope) with a "
+    "slow camera zoom and pan across it, so the 12 frames (time order) can look alike. Expected and fine: dense star fields, "
+    "nebula clouds or galaxies, a bold white hook line near the top in the first frames, a white or gold name and a small subline "
+    "near the bottom, a closing line near the top at the end, and in the LAST frame a small semi-transparent black box listing "
+    "credits. Reject (ok=false) ONLY for clear problems: text cut off by the frame edge or overlapping other text; a glitch, "
+    "tearing, a hard black edge or empty black area where the image runs out, or a solid black/green frame in the middle; heavy "
+    "blockiness; a logo or watermark. When unsure, accept. Answer ONLY JSON: {\"ok\": true|false, \"problems\": [\"short reason\", ...]}.")
+PROMPTS = {"sizes": SIZES_PROMPT, "roman": ROMAN_PROMPT}
 
 
 def _frames(video, times, w, h, gray=True):
@@ -187,7 +200,7 @@ def ai_review(video, dur, template=None):
                     "-i", "-", "-q:v", "4", str(tmp)], input=sheet.tobytes(), check=True)
     b64 = base64.b64encode(tmp.read_bytes()).decode()
     body = {"model": GROQ_MODEL, "temperature": 0, "reasoning_effort": "none", "max_tokens": 400,
-            "messages": [{"role": "user", "content": [{"type": "text", "text": SIZES_PROMPT if template == "sizes" else AI_PROMPT},
+            "messages": [{"role": "user", "content": [{"type": "text", "text": PROMPTS.get(template, AI_PROMPT)},
                                                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}]}]}
     v = _ask_ai(body, key)
     if v is None:               # a gate that cannot run must not wave things through when it is required
@@ -221,8 +234,9 @@ def novelty(plan, hashes, log):
     reasons = []
     e = entry_for(plan, hashes, "")
     for a in e["assets"]:
-        if any(a in p["assets"] for p in log[-NO_REPEAT_CLIPS:]):
-            reasons.append(f"clip {a} was used in one of the last {NO_REPEAT_CLIPS} edits")
+        n = NO_REPEAT_ROMAN if a.startswith("roman_") else NO_REPEAT_CLIPS
+        if any(a in p["assets"] for p in log[-n:]):
+            reasons.append(f"clip {a} was used in one of the last {n} edits")
     for asset, t in e["windows"]:
         for p in log[-NO_REPEAT_REELS:]:
             if any(a == asset and abs(t - t2) < NO_REPEAT_WINDOW_S for a, t2 in p["windows"]):
@@ -230,7 +244,9 @@ def novelty(plan, hashes, log):
                 break
     # Max, 2026-10-28: posts all told the same zoom-out story. Back-to-back edits must be different formats.
     from spacepipe.compose import FAMILY
-    if log and FAMILY.get(log[-1]["template"], log[-1]["template"]) == FAMILY.get(e["template"], e["template"]):
+    # Roman's launch fortnight (compose.roman_share): two Roman edits may follow each other if they show different images
+    roman_ok = e["template"] == "roman" and not set(e["assets"]) & set(log[-1]["assets"] if log else [])
+    if log and not roman_ok and FAMILY.get(log[-1]["template"], log[-1]["template"]) == FAMILY.get(e["template"], e["template"]):
         reasons.append(f"same format ({FAMILY.get(e['template'], e['template'])}) as the previous edit")
     if any(p["template"] == e["template"] and p["music"] == e["music"] for p in log[-NO_REPEAT_COMBO:]):
         reasons.append(f"template+music ({e['template']} / {e['music']}) used in the last {NO_REPEAT_COMBO} edits")

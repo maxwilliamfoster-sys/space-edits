@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import narrate, sizes
+from . import narrate, roman, sizes
 from .lib import FFMPEG, ROOT, ensure_local
 
 try:
@@ -302,22 +302,31 @@ def assemble(p, final):
     script.write_text(";\n".join(graph), encoding="utf-8")
     run([*inputs, *src, "-filter_complex_script", script, "-map", "[v]", *amap,
          "-t", f"{t_end:.2f}", "-c:v", "libx264", "-profile:v", "high", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
+         # dense star fields (the Roman images) ran to 25 Mbps at crf 16: cap the rate so a file stays under ~85 MB
+         # (GitHub refuses files over 100 MB; TikTok re-encodes to a few Mbps anyway)
+         "-maxrate", f"{min(20.0, 680 / max(t_end, 1)):.1f}M", "-bufsize", f"{2 * min(20.0, 680 / max(t_end, 1)):.1f}M",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
     normalize_audio(final, silent=bool(p.get("silent")))
     return t_end
+
+
+def _render_one(s):
+    if s["src"] != "rendered":
+        return render_shot(s)
+    return roman.render_shot(s) if s.get("roman") else sizes.render_shot(s)
 
 
 def render(p, final):
     CACHE.mkdir(parents=True, exist_ok=True)
     for s in p["shots"]:
         if s["src"] == "rendered":
-            continue   # drawn by spacepipe/sizes.py, no source clip
+            continue   # drawn by spacepipe/sizes.py or filmed from a Roman still by spacepipe/roman.py: no source clip
         if s["src"] != "nasa":
             s["path"] = str(ensure_local(dict(path=s["path"], src=s["src"], url=s["url"], id=s["asset"])))
         elif not Path(s["path"]).exists():
             s["path"] = s["url"]   # no local copy (CI): ffmpeg seeks straight into the NASA reel over HTTP
     with ThreadPoolExecutor(3) as ex:
-        list(ex.map(lambda s: sizes.render_shot(s) if s["src"] == "rendered" else render_shot(s), p["shots"]))
+        list(ex.map(_render_one, p["shots"]))
     if p.get("narrate"):
         tmp = ROOT / "out/pipe_tmp"
         tmp.mkdir(parents=True, exist_ok=True)

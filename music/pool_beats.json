@@ -178,5 +178,149 @@
   "T0": 0.645,
   "R": 0.399,
   "dur": 214.8
+ },
+ "eth_Bathed_in_the_Light": {
+  "file": "music/ethereal/eth_Bathed_in_the_Light.mp3",
+  "title": "eth Bathed in the Light",
+  "bpm": 107.7,
+  "P": 0.5573,
+  "T0": 0.744,
+  "R": 0.255,
+  "dur": 176.5
+ },
+ "eth_Clean_Soul": {
+  "file": "music/ethereal/eth_Clean_Soul.mp3",
+  "title": "eth Clean Soul",
+  "bpm": 136.0,
+  "P": 0.4412,
+  "T0": 1.032,
+  "R": 0.233,
+  "dur": 176.5
+ },
+ "eth_Dreamer": {
+  "file": "music/ethereal/eth_Dreamer.mp3",
+  "title": "eth Dreamer",
+  "bpm": 86.1,
+  "P": 0.6966,
+  "T0": 0.892,
+  "R": 0.069,
+  "dur": 176.5
+ },
+ "eth_Dreams_Become_Real": {
+  "file": "music/ethereal/eth_Dreams_Become_Real.mp3",
+  "title": "eth Dreams Become Real",
+  "bpm": 129.2,
+  "P": 0.4644,
+  "T0": 1.048,
+  "R": 0.238,
+  "dur": 176.5
+ },
+ "eth_Dreamy_Flashback": {
+  "file": "music/ethereal/eth_Dreamy_Flashback.mp3",
+  "title": "eth Dreamy Flashback",
+  "bpm": 92.3,
+  "P": 0.6502,
+  "T0": 0.808,
+  "R": 0.006,
+  "dur": 149.0
+ },
+ "eth_Echoes_of_Time_v2": {
+  "file": "music/ethereal/eth_Echoes_of_Time_v2.mp3",
+  "title": "eth Echoes of Time v2",
+  "bpm": 129.2,
+  "P": 0.4644,
+  "T0": 0.717,
+  "R": 0.13,
+  "dur": 176.5
+ },
+ "eth_Eternal_Hope": {
+  "file": "music/ethereal/eth_Eternal_Hope.mp3",
+  "title": "eth Eternal Hope",
+  "bpm": 89.1,
+  "P": 0.6734,
+  "T0": 0.881,
+  "R": 0.07,
+  "dur": 176.5
+ },
+ "eth_Ethereal_Relaxation": {
+  "file": "music/ethereal/eth_Ethereal_Relaxation.mp3",
+  "title": "eth Ethereal Relaxation",
+  "bpm": 132.5,
+  "P": 0.4528,
+  "T0": 0.711,
+  "R": 0.3,
+  "dur": 176.5
+ },
+ "eth_Floating_Cities": {
+  "file": "music/ethereal/eth_Floating_Cities.mp3",
+  "title": "eth Floating Cities",
+  "bpm": 103.4,
+  "P": 0.5805,
+  "T0": 0.927,
+  "R": 0.014,
+  "dur": 176.5
+ },
+ "eth_Fluidscape": {
+  "file": "music/ethereal/eth_Fluidscape.mp3",
+  "title": "eth Fluidscape",
+  "bpm": 95.7,
+  "P": 0.6269,
+  "T0": 0.913,
+  "R": 0.385,
+  "dur": 176.5
+ },
+ "eth_Frozen_Star": {
+  "file": "music/ethereal/eth_Frozen_Star.mp3",
+  "title": "eth Frozen Star",
+  "bpm": 152.0,
+  "P": 0.3947,
+  "T0": 0.975,
+  "R": 0.044,
+  "dur": 176.5
+ },
+ "eth_Healing": {
+  "file": "music/ethereal/eth_Healing.mp3",
+  "title": "eth Healing",
+  "bpm": 129.2,
+  "P": 0.4644,
+  "T0": 0.711,
+  "R": 0.212,
+  "dur": 176.5
+ },
+ "eth_Infinite_Perspective": {
+  "file": "music/ethereal/eth_Infinite_Perspective.mp3",
+  "title": "eth Infinite Perspective",
+  "bpm": 103.4,
+  "P": 0.5805,
+  "T0": 1.032,
+  "R": 0.245,
+  "dur": 176.5
+ },
+ "eth_Meditation_Impromptu_02": {
+  "file": "music/ethereal/eth_Meditation_Impromptu_02.mp3",
+  "title": "eth Meditation Impromptu 02",
+  "bpm": 89.1,
+  "P": 0.6734,
+  "T0": 1.217,
+  "R": 0.118,
+  "dur": 176.5
+ },
+ "eth_Peace_of_Mind": {
+  "file": "music/ethereal/eth_Peace_of_Mind.mp3",
+  "title": "eth Peace of Mind",
+  "bpm": 92.3,
+  "P": 0.6502,
+  "T0": 0.86,
+  "R": 0.05,
+  "dur": 176.5
+ },
+ "eth_Windswept": {
+  "file": "music/ethereal/eth_Windswept.mp3",
+  "title": "eth Windswept",
+  "bpm": 136.0,
+  "P": 0.4412,
+  "T0": 0.94,
+  "R": 0.026,
+  "dur": 176.5
  }
 }
