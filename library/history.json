@@ -3935,6 +3935,27 @@
    "assets": [
     "roman_orion"
    ]
+  },
+  {
+   "id": "20261211_1658",
+   "seed": 1658,
+   "template": "roman",
+   "music": "Peace of Mind",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_abell",
+    "roman_carina",
+    "roman_abell",
+    "roman_lmc",
+    "roman_carina",
+    "roman_abell",
+    "roman_lmc",
+    "roman_abell",
+    "roman_lmc",
+    "roman_carina",
+    "roman_galcen"
+   ]
   }
  ],
  "usage": {
@@ -4259,7 +4280,11 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 1,
-  "roman_orion": 1
+  "roman_abell": 5,
+  "roman_orion": 1,
+  "earth_rise": 1,
+  "roman_carina": 3,
+  "roman_lmc": 3,
+  "roman_galcen": 1
  }
 }
