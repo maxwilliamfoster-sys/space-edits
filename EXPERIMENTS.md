@@ -36,3 +36,11 @@ One main test at a time. Write the test here before it starts; judge it only by 
 ## Queued after that
 - Mission edits (rockets, astronauts, Moon landings) from NASA public-domain footage on a third of posts
   (@nsn.astro, @astro_asteria). Needs a footage source checked as free to use first.
+
+## Running: space-roman (Roman telescope format, since 2026-12-11, 0dfb3cc)
+- What: deep zooms through the 6 first-light images of NASA's Roman Space Telescope (released 2026-12-07),
+  music only, 16 CC BY Kevin MacLeod tracks re-processed slowed + reverb (music/ethereal). Max's call, 2026-12-11.
+- Share: 0.7 of edits until 2026-12-19 (launch week), then 0.34 (`ROMAN_SHARE` overrides). Sizes stays off (SIZES_SHARE 0).
+- Read: template 'roman' in 'Which video format wins' (median views at 72 h vs the other formats); it also changes the
+  narrator share (roman edits have no narrator), so read the narrator question with roman edits left out.
+- Wins on median views +20% over the mix with 10+ videos past 72 h; if it loses after launch week, drop the share to 0.15.

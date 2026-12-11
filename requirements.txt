@@ -1,3 +1,4 @@
 numpy
 requests
 kokoro-onnx==0.6.1    # narrator voice (spacepipe/narrate.py); model files come from the workflow, not pip
+Pillow>=10      # Roman zooms + Sizes drawings (spacepipe/roman.py, sizes.py)
