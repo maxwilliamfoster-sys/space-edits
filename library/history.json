@@ -3956,6 +3956,27 @@
     "roman_carina",
     "roman_galcen"
    ]
+  },
+  {
+   "id": "20261211_1660",
+   "seed": 1660,
+   "template": "roman",
+   "music": "Dreams Become Real",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_lmc",
+    "roman_orion",
+    "roman_lmc",
+    "roman_carina",
+    "roman_galcen",
+    "roman_orion",
+    "roman_lmc",
+    "roman_orion",
+    "roman_carina",
+    "roman_galcen",
+    "roman_fornax"
+   ]
   }
  ],
  "usage": {
@@ -4281,10 +4302,12 @@
   "potm2512b": 1,
   "potm2402a": 1,
   "roman_abell": 5,
-  "roman_orion": 1,
+  "roman_orion": 4,
   "earth_rise": 1,
-  "roman_carina": 3,
-  "roman_lmc": 3,
-  "roman_galcen": 1
+  "roman_carina": 5,
+  "roman_lmc": 6,
+  "roman_galcen": 3,
+  "earth_marble": 1,
+  "roman_fornax": 1
  }
 }
