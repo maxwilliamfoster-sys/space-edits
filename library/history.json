@@ -3925,6 +3925,16 @@
    "assets": [
     "roman_abell"
    ]
+  },
+  {
+   "id": "20261211_1656",
+   "seed": 1656,
+   "template": "roman",
+   "music": "Windswept",
+   "qc": true,
+   "assets": [
+    "roman_orion"
+   ]
   }
  ],
  "usage": {
@@ -4249,6 +4259,7 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 1
+  "roman_abell": 1,
+  "roman_orion": 1
  }
 }
