@@ -1524,20 +1524,26 @@
   "due": "2026-12-12T12:00:00Z",
   "file": "space_20261210_1645.mp4",
   "mode": "own",
-  "status": "scheduled"
+  "status": "sent",
+  "sent_at": "2026-12-12T12:04:26.240Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7718386818277854497"
  },
  "20261210_1651": {
   "post": "6b1b3565fb84a69829f136d3",
   "due": "2026-12-12T17:00:00Z",
   "file": "space_20261210_1651.mp4",
   "mode": "own",
-  "status": "scheduled"
+  "status": "sent",
+  "sent_at": "2026-12-12T17:05:45.018Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7718464624470854945"
  },
  "20261211_1660": {
   "post": "6b1c8c5fbc9ba00e3237bfe3",
   "due": "2026-12-12T22:00:00Z",
   "file": "space_20261211_1660.mp4",
   "mode": "own",
-  "status": "scheduled"
+  "status": "sent",
+  "sent_at": "2026-12-12T22:02:36.351Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7718541114101320993"
  }
 }
