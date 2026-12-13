@@ -13,8 +13,9 @@ import gate  # noqa: E402
 from spacepipe import compose, music, render, roman  # noqa: E402
 
 
-def plan(seed, usage=None):
-    with mock.patch.object(compose, "history", return_value={"usage": usage or {}, "edits": []}):
+def plan(seed, usage=None, log=()):
+    with mock.patch.object(compose, "history", return_value={"usage": usage or {}, "edits": []}), \
+            mock.patch.object(compose, "_gate_log", return_value=list(log)):
         return compose.plan(seed, template="roman")
 
 
@@ -40,6 +41,26 @@ class Plan(unittest.TestCase):
         usage = {f"roman_{k}": 5 for k in roman.IMAGES}
         usage["roman_lmc"] = 0
         self.assertEqual(plan(7200, usage)["shots"][-1]["asset"], "roman_lmc")
+
+    def test_recent_reveal_is_skipped_even_when_least_used(self):
+        # 12 Dec 2026: Fornax was the least-shown image AND the last reveal, so every seed picked it and the gate (no image
+        # back within NO_REPEAT_ROMAN edits) refused all 20 - no upload that evening
+        usage = {f"roman_{k}": 5 for k in roman.IMAGES}
+        usage["roman_fornax"] = 1
+        usage["roman_lmc"] = 2
+        log = [{"template": "roman", "assets": ["roman_fornax"], "music": "-", "hook": "-", "closer": "-", "windows": []}]
+        for seed in range(7600, 7620):
+            p = plan(seed, usage, log)
+            with self.subTest(seed=seed):
+                self.assertEqual(p["shots"][-1]["asset"], "roman_lmc")
+                self.assertFalse([r for r in gate.novelty(p, [], log) if r.startswith("clip") or "same format" in r])
+
+    def test_all_images_recent_falls_back_to_least_used(self):
+        log = [{"template": "roman", "assets": [f"roman_{k}"]} for k in roman.IMAGES]
+        usage = {f"roman_{k}": 5 for k in roman.IMAGES}
+        usage["roman_orion"] = 0
+        with mock.patch.object(gate, "NO_REPEAT_ROMAN", 6):
+            self.assertEqual(plan(7700, usage, log)["shots"][-1]["asset"], "roman_orion")
 
     def test_montage_shape(self):
         for seed in range(7500, 7520):

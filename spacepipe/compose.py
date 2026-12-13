@@ -9,7 +9,7 @@ import textwrap
 from datetime import date, datetime, timezone
 
 from . import facts, music
-from .lib import history, load_assets
+from .lib import LIB, history, load_assets
 
 # (slot, beats). Totals must be 60 beats. Slots only ever get bigger (SCALE_RANK): the caption promises "zoom out", so no
 # Jupiter after the Sun and no other galaxy before our own. mw -> galaxy_zoom stay adjacent (one all-sky zoom serves both).
@@ -437,6 +437,24 @@ def _shot_roman(asset, key, moves, beats, L, credit, title, tin, insert):
                 dist_ly="", src_in=0.0, tin=tin, grade=None, insert=insert, roman=dict(img=key, moves=moves))
 
 
+def _gate_log():
+    p = LIB / "gate_log.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    except (OSError, ValueError):
+        return []
+
+
+def _recent_reveals():
+    """Roman images in the gate log's last NO_REPEAT_ROMAN entries: gate.novelty refuses those as the reveal."""
+    try:
+        import gate   # top-level module; imported late because gate imports compose
+        n = gate.NO_REPEAT_ROMAN
+    except ImportError:
+        n = 3
+    return {a for e in _gate_log()[-n:] for a in e.get("assets", []) if a.startswith("roman_")}
+
+
 def plan_roman(seed, track, rng, usage):
     """The Roman montage (Max, 2026-12-11, from two reference edits: "evoke emotion"). Home first: a NASA photo of Earth
     pulling back under an emotional hook. Then out into Roman's first images: cuts on the beat (~1 s, then a burst of ~0.5 s
@@ -448,8 +466,12 @@ def plan_roman(seed, track, rng, usage):
     P, T0 = tr["P"], tr["T0"]
     total = round((ROMAN_SECONDS - T0) / P)
     keys = sorted(roman.IMAGES)
-    low = min(usage.get(f"roman_{k}", 0) for k in keys)
-    key = rng.choice([k for k in keys if usage.get(f"roman_{k}", 0) == low])   # the least-shown image is the reveal
+    # the least-shown image is the reveal, but never one the gate would refuse: on 12 Dec 2026 the least-shown image was
+    # also the last reveal, so every seed drew it and gate.novelty refused all 20 (no upload that evening)
+    recent = _recent_reveals()
+    fresh = [k for k in keys if f"roman_{k}" not in recent] or keys
+    low = min(usage.get(f"roman_{k}", 0) for k in fresh)
+    key = rng.choice([k for k in fresh if usage.get(f"roman_{k}", 0) == low])
     im = roman.IMAGES[key]
     beats = lambda sec: max(1, round(sec / P))
     ob, cb, bb = max(4, beats(ROMAN_OPENER_S)), beats(1.0), beats(0.5)
