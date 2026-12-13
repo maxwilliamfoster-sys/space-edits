@@ -500,9 +500,12 @@ def plan_roman(seed, track, rng, usage):
     body = total - closer_b
     line = rng.choice(ROMAN_REVEALS)
     texts = [dict(text=line, k0=k_rev, k1=body, size=_size(line, 72), y=1330, font="impact"),
-             dict(text=f"{im['name']} · NASA'S ROMAN TELESCOPE", k0=k_rev, k1=body, size=34, y=1430, font="arial", color=GOLD)]
+             # a long name wraps to two lines: a comma reads right there, a '·' would start line 2 (sample 2026-12-13)
+             dict(text=f"{im['name']}{' ·' if len(im['name']) <= 18 else ','} NASA'S ROMAN TELESCOPE", k0=k_rev, k1=body,
+                  size=34, y=1430, font="arial", color=GOLD)]
     closer = rng.choice(ROMAN_CLOSERS)
-    texts.append(dict(text=closer, k0=body, k1=total, size=60 if len(closer) <= 30 else 48, y=560, font="impact"))
+    # the payoff line: hook-sized in the hook's band (review 2026-12-13: 48 px was hard to read and sat on the credit card)
+    texts.append(dict(text=closer, k0=body, k1=total, size=ROMAN_CLOSER_SIZE, y=ROMAN_CLOSER_Y, font="impact"))
     hooks = [h for h in op["hooks"] if len(h.split()) <= 7 and len(textwrap.wrap(h.upper(), 20)) <= 2]
     tr = dict(tr, start=music.pick_start(tr, T0 + total * P, T0 + k_rev * P, random.Random(f"{seed}/music")))
     return dict(seed=seed, template="roman", loop=False, music=tr, shots=shots, texts=texts, total_beats=total,
@@ -511,7 +514,9 @@ def plan_roman(seed, track, rng, usage):
 
 
 ROMAN_OPENER_S = 2.8   # home, under the hook
-ROMAN_CUT_IMAGES = 4   # other Roman images in the cuts (with the reveal and Earth: 6 stills in memory at once)
+ROMAN_CLOSER_SIZE = 72   # wraps to two lines (render.fit_lines) when long
+ROMAN_CLOSER_Y = 440     # top of the closer: two lines end ~600, clear of the credit card at y 700
+ROMAN_CUT_IMAGES = 4  # other Roman images in the cuts (with the reveal and Earth: 6 stills in memory at once)
 # warmer and denser, like the slowed edits of the niche: a little more low end, gently compressed (slow attack, so nothing
 # turns sharp), the top softened. The linear two-pass loudnorm runs after.
 ROMAN_MUSIC_FX = "bass=g=4:f=90:w=0.8,acompressor=threshold=-20dB:ratio=2.5:attack=40:release=600:makeup=1.5,lowpass=f=11000"

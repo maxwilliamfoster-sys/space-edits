@@ -62,6 +62,27 @@ class Plan(unittest.TestCase):
         with mock.patch.object(gate, "NO_REPEAT_ROMAN", 6):
             self.assertEqual(plan(7700, usage, log)["shots"][-1]["asset"], "roman_orion")
 
+    def test_closer_is_big_and_clear_of_the_credit_card(self):
+        # autopilot review 2026-12-13: the payoff line was 48 px (a third of the hook) and sat right on the credit card
+        for seed in range(7800, 7830):
+            p = plan(seed)
+            total = p["total_beats"]
+            closer = next(t for t in p["texts"] if t["k1"] == total)
+            layers = [L for L in render.text_layers(p) if not L["hook"] and L["text"] in render.fit_lines(
+                closer["text"], closer["size"], closer["font"])]
+            self.assertTrue(layers, closer)
+            for L in layers:
+                self.assertGreaterEqual(L["size"], 64, L)
+                self.assertGreaterEqual(L["y"], 380, L)
+                self.assertLessEqual(L["y"] + L["size"] + 10, 700 - 20, L)   # credit card box starts at y 700
+                self.assertLessEqual(render.text_width(L["text"], L["size"], L["font"]), render.MAX_TEXT_W, L)
+
+    def test_no_line_starts_with_a_dot(self):
+        for k in roman.IMAGES:
+            p = plan(7900, {f"roman_{j}": (0 if j == k else 9) for j in roman.IMAGES})
+            for L in render.text_layers(p):
+                self.assertFalse(L["text"].lstrip().startswith("·"), L)
+
     def test_montage_shape(self):
         for seed in range(7500, 7520):
             p = plan(seed)
