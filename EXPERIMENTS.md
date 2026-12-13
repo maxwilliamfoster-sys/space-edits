@@ -2,13 +2,16 @@
 
 One main test at a time. Write the test here before it starts; judge it only by its own rule.
 
-## Running: space-clean (clean screen, since 2026-11-19)
+## Done: space-clean (clean screen, 2026-11-19; judged: no difference, see TRACKER)
 - Variable: CLEAN_SHARE=0.5 in spacepipe/compose.py. Clean edits drop the top hook and the small lines.
 - Control: full-text edits. Primary metric: views at 72 h (support: average watch seconds).
 - Min 10 videos per arm past 72 h, max 30. Arm = gate_log/analytics `clean`.
 - 2026-11-28 check: 8 clean and 7 full-text videos past 72 h. Not judged yet.
 
-## Queued next (stage 3 new format, autopilot review 2026-11-28): space-top7, a 61-second ranked list
+## Stopped, not judged: space-top7, a 61-second ranked list (registered 2026-11-28)
+- 2026-12-13: stopped early, not judged. Max switched every upload to the Roman montage on 11 Dec, so the
+  top7 arm ended with only 3 videos past 72 h (589, 568, 630 views; median 589 vs 652 for the 14-day mix).
+  Too few to call either way.
 - Why: views have sat at 555-890 (median ~700) for 4 weeks with 4 tests in a row and no winner (stage 3).
   Viewers watch about 3 s of 10-30 s edits. Competitor evidence (2026-11-28):
   - @astronomy_hq: its best recent post (394K views, 17 Oct 2026, account median ~14.5K) is a 61 s numbered
@@ -37,10 +40,30 @@ One main test at a time. Write the test here before it starts; judge it only by 
 - Mission edits (rockets, astronauts, Moon landings) from NASA public-domain footage on a third of posts
   (@nsn.astro, @astro_asteria). Needs a footage source checked as free to use first.
 
-## Running: space-roman (Roman telescope format, since 2026-12-11, 0dfb3cc)
+## Running: space-roman (Roman telescope format, since 2026-12-11, 0dfb3cc; judged from 2026-12-14)
 - What: deep zooms through the 6 first-light images of NASA's Roman Space Telescope (released 2026-12-07),
   music only, 16 CC BY Kevin MacLeod tracks re-processed slowed + reverb (music/ethereal). Max's call, 2026-12-11.
-- Share: 0.7 of edits until 2026-12-19 (launch week), then 0.34 (`ROMAN_SHARE` overrides). Sizes stays off (SIZES_SHARE 0).
+- Share: was 0.7 then 0.34; Max made it 1.0 (every upload) on 2026-12-11 (211e59d). Sizes stays off (SIZES_SHARE 0).
 - Read: template 'roman' in 'Which video format wins' (median views at 72 h vs the other formats); it also changes the
   narrator share (roman edits have no narrator), so read the narrator question with roman edits left out.
-- Wins on median views +20% over the mix with 10+ videos past 72 h; if it loses after launch week, drop the share to 0.15.
+- 2026-12-13 re-registration (every upload is Roman now, so there is no same-dates control):
+  before/after. Arm = Roman posts sent from 2026-12-14 (after 6596cc7 unstuck the reveal picker and f9eb1d0
+  fixed the small closer, so the arm is uniform). Baseline = the pre-Roman 14-day median, 652 views (n=42,
+  range 347-762). Metric: views at 72 h+. Min 10 Roman videos past 72 h, max 30.
+- Win rule: Roman median at least 20% above 652 (so 783+). Under 652 = didn't work; in between = no difference.
+  Whatever the result, the format stays Max's call: the review only reports it.
+
+## Queued next: space-60fps (autopilot review 2026-12-13; starts only after space-roman is judged)
+- Why: the fastest-growing space account found today, @astromaroo (1.1M followers, +561K in weeks), posts
+  ultra-smooth "120/360 FPS" space edits of 7-19 s; its "360 FPS" posts got 101.9M and 141.7M views.
+  Our renders are 30 fps.
+- Variable: frame rate. Half of Roman edits render at 60 fps (FPS in render.py/roman.py) with a
+  smoothness tag in the caption; the other half stay 30 fps. Arm decided by seed, logged in gate_log.
+- First check after one 60 fps post: `yt-dlp -F` the posted video to confirm TikTok kept 60 fps. If it
+  re-encodes to 30, cancel the test (nothing to measure).
+- Metric: views at 72 h. Min 10 per arm, max 30. Win: 60 fps median +20% over the 30 fps median.
+- Not copied: no rival footage, music or captions; only the frame-rate idea is borrowed.
+
+## Backlog (after that)
+- Two-beat contrast premise hook ("X WITH ... :" then "X WITH ... :"), seen on @_astroouniverse_ (167K).
+- Extreme-object subjects (black holes, pulsars) from NASA public footage, seen on @_astroouniverse_ (3.5M).
