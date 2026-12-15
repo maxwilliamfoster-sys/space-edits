@@ -1545,5 +1545,12 @@
   "status": "sent",
   "sent_at": "2026-12-12T22:02:36.351Z",
   "link": "https://tiktok.com/@mcfiddler.bob/video/7718541114101320993"
+ },
+ "20261215_1664": {
+  "post": "6b20a3fd48a3319c5510c49a",
+  "due": "2026-12-15T12:00:00Z",
+  "file": "space_20261215_1664.mp4",
+  "mode": "own",
+  "status": "scheduled"
  }
 }

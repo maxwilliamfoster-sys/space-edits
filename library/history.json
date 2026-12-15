@@ -3998,6 +3998,27 @@
     "roman_lmc",
     "roman_galcen"
    ]
+  },
+  {
+   "id": "20261215_1664",
+   "seed": 1664,
+   "template": "roman",
+   "music": "Infinite Perspective",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_orion",
+    "roman_carina",
+    "roman_lmc",
+    "roman_orion",
+    "roman_carina",
+    "roman_orion",
+    "roman_carina",
+    "roman_lmc",
+    "roman_carina",
+    "roman_orion",
+    "roman_galcen"
+   ]
   }
  ],
  "usage": {
@@ -4323,12 +4344,12 @@
   "potm2512b": 1,
   "potm2402a": 1,
   "roman_abell": 8,
-  "roman_orion": 8,
+  "roman_orion": 12,
   "earth_rise": 1,
-  "roman_carina": 6,
-  "roman_lmc": 8,
-  "roman_galcen": 4,
-  "earth_marble": 2,
+  "roman_carina": 10,
+  "roman_lmc": 10,
+  "roman_galcen": 5,
+  "earth_marble": 3,
   "roman_fornax": 1
  }
 }
