@@ -4523,5 +4523,49 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261216_1670",
+  "t": "2026-12-16T17:34:09+00:00",
+  "template": "roman",
+  "music": "Meditation Impromptu 02",
+  "hook": "Apollo 17 saw the whole Earth",
+  "closer": "AND WE'VE ONLY JUST STARTED LOOKING",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   29396957079273472,
+   18374667516366829568,
+   11094883153687345136,
+   13903963231990638822,
+   16326285170993581276,
+   9865250921845921456
+  ],
+  "narrated": false,
+  "clean": false
+ },
+ {
+  "id": "20261216_1671",
+  "t": "2026-12-16T17:36:38+00:00",
+  "template": "roman",
+  "music": "Fluidscape",
+  "hook": "Every memory you have is on Earth",
+  "closer": "LOOK UP TONIGHT",
+  "assets": [
+   "roman_orion"
+  ],
+  "windows": [],
+  "hashes": [
+   22641557638217728,
+   871658570366225538,
+   17063978450397950460,
+   16050546191223013584,
+   18229723551232475376,
+   18444765472383754904
+  ],
+  "narrated": false,
+  "clean": false
  }
 ]
