@@ -4589,5 +4589,27 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261217_1676",
+  "t": "2026-12-17T20:44:32+00:00",
+  "template": "roman",
+  "music": "Bathed in the Light",
+  "hook": "Earth is the only home we have",
+  "closer": "TELL SOMEONE YOU LOVE THEM",
+  "assets": [
+   "roman_galcen"
+  ],
+  "windows": [],
+  "hashes": [
+   29387747056681184,
+   3463415042408710212,
+   13893697796489372364,
+   16778994561120079783,
+   17364928427503958168,
+   18225195193246691576
+  ],
+  "narrated": false,
+  "clean": false
  }
 ]

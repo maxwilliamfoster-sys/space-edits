@@ -4103,6 +4103,27 @@
     "roman_abell",
     "roman_fornax"
    ]
+  },
+  {
+   "id": "20261217_1676",
+   "seed": 1676,
+   "template": "roman",
+   "music": "Bathed in the Light",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_fornax",
+    "roman_abell",
+    "roman_orion",
+    "roman_abell",
+    "roman_orion",
+    "roman_abell",
+    "roman_lmc",
+    "roman_orion",
+    "roman_fornax",
+    "roman_orion",
+    "roman_galcen"
+   ]
   }
  ],
  "usage": {
@@ -4427,13 +4448,13 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 16,
-  "roman_orion": 15,
-  "earth_rise": 2,
+  "roman_abell": 19,
+  "roman_orion": 19,
+  "earth_rise": 3,
   "roman_carina": 18,
-  "roman_lmc": 15,
-  "roman_galcen": 15,
+  "roman_lmc": 16,
+  "roman_galcen": 16,
   "earth_marble": 6,
-  "roman_fornax": 11
+  "roman_fornax": 13
  }
 }
