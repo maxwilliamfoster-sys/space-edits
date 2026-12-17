@@ -4567,5 +4567,27 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261217_1674",
+  "t": "2026-12-17T13:36:02+00:00",
+  "template": "roman",
+  "music": "Healing",
+  "hook": "All of history happened on Earth",
+  "closer": "SEND THIS TO SOMEONE YOU'D LOOK UP WITH",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   33891346684051680,
+   16197364943564219504,
+   7813800395839628492,
+   38492529854808449,
+   16208507904462979200,
+   16784005698051670032
+  ],
+  "narrated": false,
+  "clean": false
  }
 ]

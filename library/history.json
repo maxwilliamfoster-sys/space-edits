@@ -4082,6 +4082,27 @@
     "roman_fornax",
     "roman_orion"
    ]
+  },
+  {
+   "id": "20261217_1674",
+   "seed": 1674,
+   "template": "roman",
+   "music": "Healing",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_orion",
+    "roman_galcen",
+    "roman_orion",
+    "roman_lmc",
+    "roman_galcen",
+    "roman_abell",
+    "roman_galcen",
+    "roman_abell",
+    "roman_lmc",
+    "roman_abell",
+    "roman_fornax"
+   ]
   }
  ],
  "usage": {
@@ -4406,13 +4427,13 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 13,
-  "roman_orion": 13,
-  "earth_rise": 1,
+  "roman_abell": 16,
+  "roman_orion": 15,
+  "earth_rise": 2,
   "roman_carina": 18,
-  "roman_lmc": 13,
-  "roman_galcen": 12,
+  "roman_lmc": 15,
+  "roman_galcen": 15,
   "earth_marble": 6,
-  "roman_fornax": 10
+  "roman_fornax": 11
  }
 }
