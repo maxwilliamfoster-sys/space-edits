@@ -4611,5 +4611,27 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261218_1679",
+  "t": "2026-12-18T13:09:57+00:00",
+  "template": "roman",
+  "music": "Dreamer",
+  "hook": "Earth from space looks so fragile",
+  "closer": "ALL OF THIS, AND WE FOUND EACH OTHER",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   33891346684575968,
+   6756233214328864,
+   8159599073016463906,
+   13903963236302121446,
+   16326267441502275800,
+   9869754521470670512
+  ],
+  "narrated": false,
+  "clean": false
  }
 ]
