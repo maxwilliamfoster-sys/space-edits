@@ -4633,5 +4633,49 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261218_1681",
+  "t": "2026-12-18T20:47:31+00:00",
+  "template": "roman",
+  "music": "Floating Cities",
+  "hook": "Everyone who ever lived was on Earth",
+  "closer": "WE ARE SO SMALL. AND IT'S BEAUTIFUL.",
+  "assets": [
+   "roman_carina"
+  ],
+  "windows": [],
+  "hashes": [
+   30522856986116096,
+   16781752365778137232,
+   10422499901639409804,
+   13860420416934831019,
+   4038607364449732532,
+   2323687378288673
+  ],
+  "narrated": false,
+  "clean": false
+ },
+ {
+  "id": "20261218_1685",
+  "t": "2026-12-18T20:50:20+00:00",
+  "template": "roman",
+  "music": "Dreamy Flashback",
+  "hook": "Your whole story is set on Earth",
+  "closer": "HOLD ON TO THE PEOPLE YOU LOVE",
+  "assets": [
+   "roman_orion"
+  ],
+  "windows": [],
+  "hashes": [
+   29396957079273472,
+   6764891864203816,
+   10997395086758699408,
+   18364833449740124400,
+   18229719138156724472,
+   18445891372292694680
+  ],
+  "narrated": false,
+  "clean": false
  }
 ]

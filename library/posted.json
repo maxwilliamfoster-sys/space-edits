@@ -1605,6 +1605,22 @@
   "due": "2026-12-18T17:00:00Z",
   "file": "space_20261218_1679.mp4",
   "mode": "own",
+  "status": "sent",
+  "sent_at": "2026-12-18T17:02:23.530Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7720690306705804577"
+ },
+ "20261218_1681": {
+  "post": "6b259be3025ce1998cb6bb4f",
+  "due": "2026-12-18T22:00:00Z",
+  "file": "space_20261218_1681.mp4",
+  "mode": "own",
+  "status": "scheduled"
+ },
+ "20261218_1685": {
+  "post": "6b259c8c54df89886e60a90b",
+  "due": "2026-12-19T12:00:00Z",
+  "file": "space_20261218_1685.mp4",
+  "mode": "own",
   "status": "scheduled"
  }
 }

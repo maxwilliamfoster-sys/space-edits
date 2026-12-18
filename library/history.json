@@ -4145,6 +4145,48 @@
     "roman_galcen",
     "roman_lmc"
    ]
+  },
+  {
+   "id": "20261218_1681",
+   "seed": 1681,
+   "template": "roman",
+   "music": "Floating Cities",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_abell",
+    "roman_lmc",
+    "roman_abell",
+    "roman_galcen",
+    "roman_abell",
+    "roman_galcen",
+    "roman_lmc",
+    "roman_orion",
+    "roman_galcen",
+    "roman_abell",
+    "roman_carina"
+   ]
+  },
+  {
+   "id": "20261218_1685",
+   "seed": 1685,
+   "template": "roman",
+   "music": "Dreamy Flashback",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_fornax",
+    "roman_abell",
+    "roman_carina",
+    "roman_galcen",
+    "roman_abell",
+    "roman_galcen",
+    "roman_carina",
+    "roman_galcen",
+    "roman_carina",
+    "roman_abell",
+    "roman_orion"
+   ]
   }
  ],
  "usage": {
@@ -4469,13 +4511,13 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 23,
-  "roman_orion": 20,
+  "roman_abell": 30,
+  "roman_orion": 22,
   "earth_rise": 4,
-  "roman_carina": 20,
-  "roman_lmc": 17,
-  "roman_galcen": 19,
-  "earth_marble": 6,
-  "roman_fornax": 13
+  "roman_carina": 24,
+  "roman_lmc": 19,
+  "roman_galcen": 25,
+  "earth_marble": 8,
+  "roman_fornax": 14
  }
 }
