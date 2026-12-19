@@ -1614,12 +1614,23 @@
   "due": "2026-12-18T22:00:00Z",
   "file": "space_20261218_1681.mp4",
   "mode": "own",
-  "status": "scheduled"
+  "status": "sent",
+  "sent_at": "2026-12-18T22:02:13.425Z",
+  "link": "https://www.tiktok.com/@mcfiddler.bob/video/7720767383429795105?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
  },
  "20261218_1685": {
   "post": "6b259c8c54df89886e60a90b",
   "due": "2026-12-19T12:00:00Z",
   "file": "space_20261218_1685.mp4",
+  "mode": "own",
+  "status": "sent",
+  "sent_at": "2026-12-19T12:04:34.951Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7720984386153254177"
+ },
+ "20261219_1692": {
+  "post": "6b267b35d0c4ec9f2a5e694d",
+  "due": "2026-12-19T17:00:00Z",
+  "file": "space_20261219_1692.mp4",
   "mode": "own",
   "status": "scheduled"
  }

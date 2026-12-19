@@ -4187,6 +4187,27 @@
     "roman_abell",
     "roman_orion"
    ]
+  },
+  {
+   "id": "20261219_1692",
+   "seed": 1692,
+   "template": "roman",
+   "music": "Echoes of Time v2",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_abell",
+    "roman_orion",
+    "roman_lmc",
+    "roman_carina",
+    "roman_lmc",
+    "roman_abell",
+    "roman_lmc",
+    "roman_abell",
+    "roman_lmc",
+    "roman_orion",
+    "roman_fornax"
+   ]
   }
  ],
  "usage": {
@@ -4511,13 +4532,13 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 30,
-  "roman_orion": 22,
-  "earth_rise": 4,
-  "roman_carina": 24,
-  "roman_lmc": 19,
+  "roman_abell": 33,
+  "roman_orion": 24,
+  "earth_rise": 5,
+  "roman_carina": 25,
+  "roman_lmc": 23,
   "roman_galcen": 25,
   "earth_marble": 8,
-  "roman_fornax": 14
+  "roman_fornax": 15
  }
 }
