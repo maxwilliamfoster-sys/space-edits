@@ -4699,5 +4699,27 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261219_1694",
+  "t": "2026-12-19T20:00:11+00:00",
+  "template": "roman",
+  "music": "Clean Soul",
+  "hook": "8 billion of us on one planet",
+  "closer": "HOLD ON TO THE PEOPLE YOU LOVE",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   27074788521410560,
+   18000317038060339184,
+   17365443600854352128,
+   14480423984310839526,
+   16328519241181744348,
+   9865250921843824304
+  ],
+  "narrated": false,
+  "clean": false
  }
 ]

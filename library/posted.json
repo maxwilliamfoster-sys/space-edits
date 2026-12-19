@@ -1632,6 +1632,15 @@
   "due": "2026-12-19T17:00:00Z",
   "file": "space_20261219_1692.mp4",
   "mode": "own",
+  "status": "sent",
+  "sent_at": "2026-12-19T17:03:06.955Z",
+  "link": "https://tiktok.com/@mcfiddler.bob/video/7721061289795128615"
+ },
+ "20261219_1694": {
+  "post": "6b26e248cdca2b4c2a35c1ae",
+  "due": "2026-12-19T22:00:00Z",
+  "file": "space_20261219_1694.mp4",
+  "mode": "own",
   "status": "scheduled"
  }
 }
