@@ -4721,5 +4721,27 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261220_1703",
+  "t": "2026-12-20T12:45:45+00:00",
+  "template": "roman",
+  "music": "Infinite Perspective",
+  "hook": "Every goodbye ever said, on Earth",
+  "closer": "HOLD ON TO THE PEOPLE YOU LOVE",
+  "assets": [
+   "roman_carina"
+  ],
+  "windows": [],
+  "hashes": [
+   31648756892958720,
+   17921824668300116096,
+   13762148309549572576,
+   13855916817240351659,
+   4038607364449732540,
+   11366071005118497
+  ],
+  "narrated": false,
+  "clean": false
  }
 ]
