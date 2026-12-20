@@ -4250,6 +4250,48 @@
     "roman_abell",
     "roman_carina"
    ]
+  },
+  {
+   "id": "20261220_1705",
+   "seed": 1705,
+   "template": "roman",
+   "music": "Dreams Become Real",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_abell",
+    "roman_fornax",
+    "roman_carina",
+    "roman_abell",
+    "roman_fornax",
+    "roman_abell",
+    "roman_fornax",
+    "roman_abell",
+    "roman_lmc",
+    "roman_abell",
+    "roman_orion"
+   ]
+  },
+  {
+   "id": "20261220_1708",
+   "seed": 1708,
+   "template": "roman",
+   "music": "Frozen Star",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_carina",
+    "roman_orion",
+    "roman_carina",
+    "roman_orion",
+    "roman_carina",
+    "roman_abell",
+    "roman_fornax",
+    "roman_abell",
+    "roman_fornax",
+    "roman_orion",
+    "roman_galcen"
+   ]
   }
  ],
  "usage": {
@@ -4574,13 +4616,13 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 38,
-  "roman_orion": 30,
+  "roman_abell": 45,
+  "roman_orion": 34,
   "earth_rise": 5,
-  "roman_carina": 26,
-  "roman_lmc": 25,
-  "roman_galcen": 31,
-  "earth_marble": 10,
-  "roman_fornax": 17
+  "roman_carina": 30,
+  "roman_lmc": 26,
+  "roman_galcen": 32,
+  "earth_marble": 12,
+  "roman_fornax": 22
  }
 }
