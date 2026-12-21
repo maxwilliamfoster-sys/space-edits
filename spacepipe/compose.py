@@ -474,13 +474,13 @@ def plan_roman(seed, track, rng, usage):
     key = rng.choice([k for k in fresh if usage.get(f"roman_{k}", 0) == low])
     im = roman.IMAGES[key]
     beats = lambda sec: max(1, round(sec / P))
-    ob, cb, bb = max(4, beats(ROMAN_OPENER_S)), beats(1.0), beats(0.5)
+    ob, cb, bb = max(3, beats(ROMAN_OPENER_S)), beats(1.0), beats(0.5)
     if bb * P < 0.4:
         bb = 2 * bb
     others = [k for k in keys if k != key]
     rng.shuffle(others)
     others = others[:ROMAN_CUT_IMAGES]
-    cuts = [cb] * 4 + [bb] * 6
+    cuts = [cb] * 6 + [bb] * 6
     hb = total - ob - sum(cuts)
     closer_b = beats(3.5)
     assert hb >= closer_b + beats(3.0), (P, total, hb)
@@ -509,11 +509,13 @@ def plan_roman(seed, track, rng, usage):
     hooks = [h for h in op["hooks"] if len(h.split()) <= 7 and len(textwrap.wrap(h.upper(), 20)) <= 2]
     tr = dict(tr, start=music.pick_start(tr, T0 + total * P, T0 + k_rev * P, random.Random(f"{seed}/music")))
     return dict(seed=seed, template="roman", loop=False, music=tr, shots=shots, texts=texts, total_beats=total,
-                hook=rng.choice(hooks), hook_beats=ob, music_fx=ROMAN_MUSIC_FX, hashtags=list(rng.choice(ROMAN_HASHTAGS)),
+                hook=rng.choice(hooks), hook_beats=ob + cb, music_fx=ROMAN_MUSIC_FX, hashtags=list(rng.choice(ROMAN_HASHTAGS)),
                 P=P, T0=T0)
 
 
-ROMAN_OPENER_S = 2.8   # home, under the hook
+# Home, under the hook. 2.8 s until 2026-12-21: people leave at about 3.9 s, and over 79 edits the ones with more cuts were
+# watched longer (rho +0.56), so the first cut now comes at 2 s, two more follow, and the hook stays over the first of them.
+ROMAN_OPENER_S = 2.0
 ROMAN_CLOSER_SIZE = 72   # wraps to two lines (render.fit_lines) when long
 ROMAN_CLOSER_Y = 440     # top of the closer: two lines end ~600, clear of the credit card at y 700
 ROMAN_CUT_IMAGES = 4  # other Roman images in the cuts (with the reveal and Earth: 6 stills in memory at once)

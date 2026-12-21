@@ -96,7 +96,9 @@ class Plan(unittest.TestCase):
             self.assertGreaterEqual(sh[-1]["beats"] * P, 6.0)            # the reveal breathes
             self.assertTrue(20 <= p["total_beats"] * P + p["T0"] <= 22.5, p["total_beats"] * P)
             self.assertEqual(sum(s["beats"] for s in sh), p["total_beats"])
-            self.assertEqual(p["hook_beats"], sh[0]["beats"])            # the hook leaves with Earth
+            self.assertEqual(p["hook_beats"], sh[0]["beats"] + sh[1]["beats"])   # the hook stays over the first cut
+            self.assertGreaterEqual(p["hook_beats"] * P, 2.6)            # long enough to read
+            self.assertLessEqual(sh[0]["beats"] * P, 2.5)                # the first cut comes early
             self.assertTrue(p["music_fx"])
             for a, b in zip(sh[1:-1], sh[2:-1]):
                 self.assertNotEqual(a["asset"], b["asset"])             # a cut always changes image

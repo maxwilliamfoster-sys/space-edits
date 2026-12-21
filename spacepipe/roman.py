@@ -63,25 +63,27 @@ IMAGES = {
 # hosted with the Roman stills. focus: where Earth is (fractions of the canvas); the opener starts close on it and pulls back.
 # Every upload is a montage now (Max, 2026-12-11), and a hook may not come back within gate.NO_REPEAT_HOOK (20) posts,
 # so the pool has to stay well above 20. Lines fit either photo; each opener adds a few of its own.
+# 2026-12-21: hooks about the viewer's own people ("All 8 billion of us live here" 8.1 s, "Everyone you love lives on Earth"
+# 6.1 s, "Every first kiss happened on Earth" 5.4 s) held longer than facts about Earth or Apollo (median 4.1 v 3.4 s, p=0.09,
+# 19 posts: a lean, not proof). The facts went out, more people came in. Keep well over gate.NO_REPEAT_HOOK (20) of them.
 EARTH_HOOKS = [
     "Everyone you love lives on Earth", "Every love story happened on Earth", "Look how small Earth really is",
-    "Earth is the only home we have", "All of history happened on Earth", "Everything you know is on Earth",
-    "Every sunrise you've seen was on Earth", "Every song ever sung was on Earth", "Every goodbye ever said, on Earth",
-    "Every person you'll meet is on Earth", "Everyone who ever lived was on Earth", "Every first kiss happened on Earth",
-    "Every memory you have is on Earth", "Every dream you've had began on Earth", "Your whole story is set on Earth",
-    "Earth is all we've ever known", "Earth is smaller than you think", "Earth is floating in nothing",
-    "Earth from space looks so fragile", "This is Earth. This is home.", "We only get 1 Earth",
-    "All 8 billion of us live here", "Earth made every one of us", "Your mum, your mates: all on Earth",
-    "Every war, every hug, all on Earth",
+    "Every goodbye ever said, on Earth", "Every person you'll meet is on Earth", "Everyone who ever lived was on Earth",
+    "Every first kiss happened on Earth", "Every memory you have is on Earth", "Every dream you've had began on Earth",
+    "Your whole story is set on Earth", "All 8 billion of us live here", "Your mum, your mates: all on Earth",
+    "Every war, every hug, all on Earth", "8 billion of us on one planet", "Someone on Earth is missing you",
+    "Your best friend is on this Earth", "Your first love is still on Earth", "Your soulmate is somewhere on Earth",
+    "Everyone who loves you is on Earth", "Someone on Earth loves you", "8 billion people. 1 tiny home.",
+    "Every birthday you've had, on Earth", "Everyone you love, on 1 tiny dot", "Everyone you miss is on Earth",
+    "You grew up on 1 tiny dot", "Every friend you've made is on Earth", "Every hug you've had was on Earth",
+    "Everyone you'll ever love is on Earth",
 ]
 OPENERS = {
     "earth_rise": dict(credit="Earthrise: NASA (Apollo 8, 1968)", safe=(0.0, 0.0, 1.0, 1.0), focus=(0.57, 0.72), wide=(0.5, 0.5),
-                       hooks=EARTH_HOOKS + ["Apollo 8 looked back and saw home", "1968: humans saw Earth rise",
-                                            "Christmas Eve 1968: Earth rises"]),
+                       hooks=EARTH_HOOKS),
     "earth_marble": dict(credit="The Blue Marble: NASA (Apollo 17, 1972)", safe=(0.0, 0.0, 1.0, 1.0), focus=(0.5, 0.52),
                          wide=(0.5, 0.5),
-                         hooks=EARTH_HOOKS + ["8 billion of us on one planet", "Earth. Everyone you have ever known.",
-                                              "Apollo 17 saw the whole Earth"]),
+                         hooks=EARTH_HOOKS + ["Earth. Everyone you have ever known."]),
 }
 
 
