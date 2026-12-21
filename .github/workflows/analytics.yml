@@ -21,6 +21,7 @@ jobs:
       - env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}   # TikTok sounds (zernio.py); without it everything goes through Buffer
         run: python analytics.py
       - name: Commit the numbers
         run: |

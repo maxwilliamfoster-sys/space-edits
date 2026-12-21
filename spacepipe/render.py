@@ -103,7 +103,8 @@ def credit_items(p):
             items.append(s["credit"])
     if any(s["src"] not in ("nasa", "rendered") for s in p["shots"]):
         items.append("ESA/Webb and ESA/Hubble material: CC BY 4.0. Cropped to vertical, zooms sped up.")
-    items.append("Music: " + p["music"]["credit"])
+    if p["music"]["credit"]:      # TikTok names an attached sound itself
+        items.append("Music: " + p["music"]["credit"])
     return items
 
 

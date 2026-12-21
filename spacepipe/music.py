@@ -127,6 +127,9 @@ def _best(file, t_end, climax):
 def pick_start(tr, t_end, climax, rng, env=None):
     """Start offset (s) into the track so its build lands on the climax (start of the last deep shot) and the first seconds are
     already audible. Beat tracks snap to whole beats so the cuts stay on the beat. 0.0 if no section fits."""
+    if env is None and tr.get("sound_id"):      # a TikTok sound is not in the pool's envelope cache
+        import sound_sync
+        env = sound_sync.envelope(tr["file"])
     if env is not None:
         import sound_sync
         best = sound_sync.best_starts(np.asarray(env, float), t_end, climax, top=START_CHOICES)

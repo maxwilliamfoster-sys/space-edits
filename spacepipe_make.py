@@ -21,13 +21,19 @@ class PlanRejected(Exception):
     """The plan breaks a novelty rule, so it is not worth rendering."""
 
 
-def make_one(seed, template, track, silent=False, precheck=None):
+def make_one(seed, template, track, silent=False, precheck=None, sounds=None):
     """Plan, render and QC one edit. Returns (edit id, plan, qc result, folder).
-    precheck(plan) -> list of reasons; a non-empty list skips the (minutes-long) render with PlanRejected."""
+    precheck(plan) -> list of reasons; a non-empty list skips the (minutes-long) render with PlanRejected.
+    sounds(p, replan) -> the same edit cut to a TikTok sound, or p itself when none fits (ci_run.sound_chooser)."""
     p = compose.plan(seed, template, track)
     reasons = precheck(p) if precheck else []
     if reasons:
         raise PlanRejected("; ".join(reasons))
+    if sounds:
+        p = sounds(p, lambda sound: compose.plan(seed, p["template"], sound))
+        reasons = precheck(p) if precheck else []
+        if reasons:
+            raise PlanRejected("; ".join(reasons))
     p["silent"] = silent   # silent: audio track is silence (a TikTok sound is added in the app); beats still set the cuts
     eid = f"{datetime.date.today():%Y%m%d}_{seed:04d}"
     tmp = ROOT / "out/work" / eid
@@ -43,7 +49,7 @@ def make_one(seed, template, track, silent=False, precheck=None):
     return eid, p, res, tmp
 
 
-def run_batch(n, template=None, track=None, base=None, silent=False, precheck=None):
+def run_batch(n, template=None, track=None, base=None, silent=False, precheck=None, sounds=None):
     """Make n edits. Passing ones go to out/queue/, QC failures to out/rejected/ (not counted as clip usage); a crash skips that
     seed only. Returns [(edit id, plan, folder)] for the edits that passed."""
     if base is None:
@@ -52,7 +58,7 @@ def run_batch(n, template=None, track=None, base=None, silent=False, precheck=No
     for i in range(n):
         seed = base + i
         try:
-            eid, p, res, tmp = make_one(seed, template, track, silent, precheck)
+            eid, p, res, tmp = make_one(seed, template, track, silent, precheck, sounds)
         except PlanRejected as e:
             print(f"   seed {seed} skipped before rendering: {e}", flush=True)
             continue

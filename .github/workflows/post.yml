@@ -71,6 +71,7 @@ jobs:
           EDITS_PER_RUN: ${{ github.event.inputs.count || vars.EDITS_PER_RUN || '3' }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}   # TikTok sounds (zernio.py); without it everything goes through Buffer
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -99,6 +100,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A library/history.json library/posted.json library/gate_log.json library/alerts.json 2>/dev/null || git add library/history.json
+          for f in library/tiktok_sounds.json library/bad_sounds.json; do if [ -f "$f" ]; then git add "$f"; fi; done   # git add stops at a missing file
           git diff --staged --quiet && exit 0
           git commit -m "state: $(date -u +%Y-%m-%dT%H:%M)"
           for i in 1 2 3; do

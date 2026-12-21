@@ -23,6 +23,7 @@ def rows(sent, posted, gate_log, now=None):
     template = {e["id"]: e.get("template") for e in gate_log}
     hook = {e["id"]: e.get("hook") for e in gate_log}
     voice = {e["id"]: e.get("narrated") for e in gate_log}   # narration A/B arm (gate.narrated)
+    sound = {e["id"]: e.get("sound") for e in gate_log}      # the attached TikTok sound (tiktok_sounds.py), None = our own music
     clean = {e["id"]: e.get("clean") for e in gate_log}      # clean-screen A/B arm (compose.CLEAN_SHARE)
     out = []
     for p in sent:
@@ -32,7 +33,8 @@ def rows(sent, posted, gate_log, now=None):
         m = p.get("metrics") or {}
         eid = by_post.get(p["id"])
         out.append(dict(id=eid, post=p["id"], sent=when, age_h=round(_age_h(when, now), 1), template=template.get(eid),
-                        hook=hook.get(eid), narrated=voice.get(eid), clean=clean.get(eid), views=m.get("views"), likes=m.get("likes"), comments=m.get("comments"),
+                        hook=hook.get(eid), narrated=voice.get(eid), clean=clean.get(eid),
+                        tiktok_sound=sound.get(eid), views=m.get("views"), likes=m.get("likes"), comments=m.get("comments"),
                         shares=m.get("shares"), saves=m.get("saves"), avg_watch_s=m.get("averageTimeWatched"),
                         link=p.get("externalLink")))
     return out
@@ -55,10 +57,18 @@ def summary(table):
 def main():
     import buffer_client
     import publish
+    import zernio
     org, chan = publish.tiktok_channel()
     sent = buffer_client.BufferClient().sent_posts(org, chan, first=100, max_pages=3)
     read = lambda name: json.loads((LIB / name).read_text(encoding="utf-8")) if (LIB / name).exists() else None
-    table = rows(sent, read("posted.json") or {}, read("gate_log.json") or [])
+    try:                       # edits with a TikTok sound go out through Zernio, so Buffer has no numbers for them
+        account = zernio.target_account() if zernio.on() else None
+        sent += zernio.sent_posts(account) if account else []
+    except zernio.ZernioError as e:
+        print(f"[zernio] numbers skipped: {e}")
+    known = {v["post"] for v in (read("posted.json") or {}).values() if v.get("via") == "zernio"}
+    old = [r for r in (read("analytics.json") or {}).get("posts", []) if r["post"] in known and r["post"] not in {p["id"] for p in sent}]
+    table = sorted(rows(sent, read("posted.json") or {}, read("gate_log.json") or []) + old, key=lambda r: r["sent"], reverse=True)
     summ = summary(table)
     OUT.write_text(json.dumps(dict(at=datetime.now(timezone.utc).isoformat(timespec="minutes"), summary=summ, posts=table), indent=1),
                    encoding="utf-8")

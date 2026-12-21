@@ -207,6 +207,8 @@ def reel_window(a, need, rng):
 def _track(rng, track, ethereal=False):
     tracks = music.usable(music.pool(), ethereal=ethereal)
     pick = rng.choice(tracks)   # always drawn so a seed gives the same shots with or without --track
+    if isinstance(track, dict):  # a TikTok sound chosen for this edit (tiktok_sounds.pick): the cuts follow its beat
+        return track
     # an explicit --track may come from the other pool (a Roman edit with a normal track, say)
     tr = next((t for t in tracks + music.usable(music.pool(), ethereal=not ethereal) if t["title"].lower() == track.lower()), None) if track else pick
     if tr is None:
@@ -510,7 +512,9 @@ def plan_roman(seed, track, rng, usage):
     hooks = [h for h in op["hooks"] if len(h.split()) <= 7 and len(textwrap.wrap(h.upper(), 20)) <= 2]
     tr = dict(tr, start=music.pick_start(tr, T0 + total * P, T0 + k_rev * P, random.Random(f"{seed}/music")))
     return dict(seed=seed, template="roman", loop=False, music=tr, shots=shots, texts=texts, total_beats=total,
-                hook=rng.choice(hooks), hook_beats=ob + cb, music_fx=ROMAN_MUSIC_FX, hashtags=list(rng.choice(ROMAN_HASHTAGS)),
+                hook=rng.choice(hooks), hook_beats=ob + cb,
+                music_fx=None if tr.get("sound_id") else ROMAN_MUSIC_FX,   # TikTok plays its own copy of a sound, so nothing can be added to it
+                hashtags=list(rng.choice(ROMAN_HASHTAGS)),
                 P=P, T0=T0)
 
 

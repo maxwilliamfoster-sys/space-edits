@@ -2,7 +2,9 @@
 pass on Telegram and, only when AUTO_POST=true, hosts them and schedules them on Buffer (mcfiddler.bob).
 With AUTO_POST off nothing is ever posted: it renders, gates and previews.
 
-SOUND_MODE=own     (default) our own music is mixed in and Buffer publishes automatically.
+SOUND_MODE=own     (default) our own music is mixed in and Buffer publishes automatically. Once @mcfiddler.bob is connected on
+                   Zernio, music-only edits get a real TikTok sound instead (tiktok_sounds.py) and go out through Zernio;
+                   narrated ones, and any edit no sound fits, still use our own music and Buffer. TIKTOK_SOUNDS=0 stops it.
 SOUND_MODE=tiktok  the edit is rendered with a silent audio track and scheduled as a Buffer "notification": at the slot time
                    Buffer pings the phone and you add a TikTok sound in the TikTok app (the API cannot attach TikTok sounds)."""
 import json
@@ -19,6 +21,8 @@ import app_events
 import gate
 import publish
 import spacepipe_make
+import tiktok_sounds
+import zernio
 from spacepipe.lib import FFMPEG, LIB, ROOT, history
 
 AUTO_POST = os.environ.get("AUTO_POST", "").strip().lower() == "true"
@@ -76,8 +80,77 @@ def save_posted(posted):
     POSTED.write_text(json.dumps(posted, indent=1), encoding="utf-8")
 
 
-def posted_entry(post, due, fname):
-    return dict(post=post["id"], due=due.isoformat().replace("+00:00", "Z"), file=fname, mode=SOUND_MODE, status="scheduled")
+def posted_entry(post, due, fname, via="buffer", sound=None):
+    e = dict(post=post["id"], due=due.isoformat().replace("+00:00", "Z"), file=fname, mode=SOUND_MODE, status="scheduled")
+    return dict(e, via=via, sound=sound) if via != "buffer" else e
+
+
+def sounds_account(posted):
+    """Zernio's id for this TikTok when edits can carry real TikTok sounds, else None (then everything stays as it was:
+    our own music through Buffer). Off by itself if two of the last three sound posts failed."""
+    if os.environ.get("TIKTOK_SOUNDS", "1") == "0" or not zernio.on():
+        return None
+    last = [v for v in sorted(posted.values(), key=lambda v: v["due"]) if v.get("via") == "zernio" and v.get("status") in FINAL][-3:]
+    if sum(v["status"] == "error" for v in last) >= 2:
+        print("[sound] off: two of the last three posts with a TikTok sound failed")
+        return None
+    try:
+        acc = zernio.target_account()
+    except zernio.ZernioError as e:
+        print(f"[sound] Zernio not reachable, using our own music: {e}")
+        return None
+    if not acc:
+        print(f"[sound] @{zernio.USERNAME} is not connected on Zernio: using our own music")
+    return acc
+
+
+def zernio_pending(posted, account, now=None):
+    """Posts waiting on Zernio. When it cannot be asked, our own record counts, so an outage never opens a 4th slot in a day."""
+    now = now or datetime.now(timezone.utc)
+    if account:
+        try:
+            return zernio.pending_posts(account, now)
+        except zernio.ZernioError as e:
+            print(f"[zernio] queue not readable, counting our own record: {e}")
+    return [{"id": v["post"], "dueAt": v["due"], "text": ""} for v in posted.values()
+            if v.get("via") == "zernio" and v.get("status") not in FINAL and datetime.fromisoformat(v["due"].replace("Z", "+00:00")) > now]
+
+
+def sound_chooser(account, batch_log):
+    """sounds(plan, replan) for spacepipe_make: the edit cut to a fitting TikTok sound, or the plan unchanged. Whatever goes
+    wrong with the sounds, the edit is still made: a new sound is never worth a missed post."""
+    try:
+        sounds = tiktok_sounds.refresh(zernio.chart(account))
+    except Exception as e:
+        print(f"[sound] off for this run: {type(e).__name__}: {e}")
+        return None
+
+    def choose(plan, replan):
+        if plan["template"] != "roman":       # the others are narrated: their music sits under a voice in the same file
+            return plan
+        try:
+            return tiktok_sounds.pick(plan, replan, sounds, ROOT / "out/sounds", skip=tiktok_sounds.recent_ids(gate.load_log() + batch_log))
+        except tiktok_sounds.NoSound as e:
+            print(f"[sound] own music instead: {e}")
+            return plan
+        except Exception as e:
+            print(f"[sound] own music instead, choosing failed: {type(e).__name__}: {e}")
+            return plan
+    return choose
+
+
+def statuses(due):
+    """What happened to these posted entries, from whichever service each one went through."""
+    got, ids = {}, [v["post"] for _, v in due if v.get("via") != "zernio"]
+    if ids:
+        got.update(publish.post_statuses(ids))
+    ids = [v["post"] for _, v in due if v.get("via") == "zernio"]
+    if ids:
+        try:
+            got.update(zernio.post_statuses(ids))
+        except zernio.ZernioError as e:       # those wait for the next run; Buffer's answers still count
+            print(f"[zernio] status check skipped: {e}")
+    return got
 
 
 def reconcile(posted, now=None, emit=None):
@@ -95,7 +168,7 @@ def reconcile(posted, now=None, emit=None):
     if not due:
         return False
     try:
-        got = publish.post_statuses([v["post"] for _, v in due])
+        got = statuses(due)
     except Exception as e:   # BufferRateLimited, network, ...: try again next run
         print(f"[buffer] status check skipped: {type(e).__name__}: {str(e)[:200]}")
         return False
@@ -117,7 +190,9 @@ def reconcile(posted, now=None, emit=None):
                  data={"edit": eid, "post": v["post"], "link": node.get("externalLink")})
         elif status == "error":
             v["error"] = ((node.get("error") or {}).get("message") or "unknown error")[:300]
-            emit("post_failed", "error", f"Space: Buffer failed to post {eid}", f"Due {v['due']}: {v['error']}",
+            if v.get("sound"):
+                tiktok_sounds.mark_bad(v["sound"], f"post failed: {v['error']}")
+            emit("post_failed", "error", f"Space: {'Zernio' if v.get('via') == 'zernio' else 'Buffer'} failed to post {eid}", f"Due {v['due']}: {v['error']}",
                  data={"edit": eid, "post": v["post"], "due": v["due"]})
         elif status == "missing":
             emit("post_failed", "warning", f"Space: Buffer post for {eid} no longer exists",
@@ -166,19 +241,21 @@ def telegram_preview(eid, folder, note):
 
 
 def main():
-    org = chan = None
+    org = chan = account = None
     if AUTO_POST:
         org, chan = publish.tiktok_channel()
         posted = load_posted()
         if reconcile(posted):   # sent / error for past-due posts, so a failed post is seen instead of silently refilled
             save_posted(posted)
         pending = publish.pending_posts(org, chan)
+        account = sounds_account(posted)
+        pending += zernio_pending(posted, account)   # both queues share the 3 slots a day
         low = publish.client().quota_low()
         if alert_once("buffer_quota_low", ",".join(sorted(low)) or None):
             emit("buffer_quota_low", "warning", "Space: Buffer API quota is running low",
                  f"Under 15% left in: {', '.join(low)} (the key may be shared with other bots)", data=publish.client().remaining())
         need = min(EDITS_PER_RUN, QUEUE_TARGET - len(pending))
-        print(f"[buffer] {len(pending)} post(s) waiting, making {max(need, 0)}")
+        print(f"[queue] {len(pending)} post(s) waiting, making {max(need, 0)}")
         if need <= 0:
             return
     else:
@@ -192,11 +269,13 @@ def main():
             skipped.append(reasons)
         return reasons
 
+    sounds = sound_chooser(account, batch_log) if account else None
     started, ai_down = time.monotonic(), False
     while (len(good) < need and plans - len(skipped) < MAX_TRIES and plans < MAX_PLANS
            and time.monotonic() - started < RUN_BUDGET_S):
         plans += 1
-        for eid, plan, folder in spacepipe_make.run_batch(1, base=base + plans, silent=(SOUND_MODE == "tiktok"), precheck=precheck):
+        for eid, plan, folder in spacepipe_make.run_batch(1, base=base + plans, silent=(SOUND_MODE == "tiktok"), precheck=precheck,
+                                                           **({"sounds": sounds} if sounds else {})):
             res = gate.check(folder, plan, eid, extra_log=batch_log)
             if res["ok"]:
                 good.append((eid, plan, folder))
@@ -230,7 +309,7 @@ def main():
     posted = load_posted()
     now = datetime.now(timezone.utc)
     taken = [datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")) for p in pending]
-    protect = [v["file"] for v in posted.values() if datetime.fromisoformat(v["due"].replace("Z", "+00:00")) > now]
+    protect = [v["file"] for v in posted.values() if v.get("via") != "zernio" and datetime.fromisoformat(v["due"].replace("Z", "+00:00")) > now]
     for eid, plan, folder in good:
         voice = narration_note(plan)
         if not AUTO_POST:
@@ -242,14 +321,30 @@ def main():
             caption = caption[:2190].rsplit(" ", 1)[0] + "..."
         due = datetime.now(timezone.utc) if os.environ.get("POST_NOW") == "true" else next_slot(taken)   # POST_NOW: publish immediately
         fname = f"space_{eid}.mp4"
-        url = publish.host_video(folder / "video.mp4", fname, protect)
-        post = publish.schedule_tiktok(chan, url, caption, due, notify=(SOUND_MODE == "tiktok"))   # no AI label: see publish.schedule_tiktok
+        track = plan["music"]
+        if track.get("sound_id"):
+            length, _ = tiktok_sounds.timing(plan)
+            try:
+                quiet = tiktok_sounds.silent_copy(folder / "video.mp4", folder / fname)
+                post = zernio.schedule(account, quiet, caption, max(due, datetime.now(timezone.utc) + timedelta(minutes=2)),
+                                       tiktok_sounds.settings(track, length))
+            except (zernio.ZernioError, subprocess.SubprocessError, OSError, requests.RequestException) as e:
+                # nothing was scheduled: the slot stays free for the next run, and two of these in a row switch sounds off
+                posted[eid] = dict(posted_entry({"id": None}, due, fname, "zernio", track["sound_id"]), status="error", error=str(e)[:300])
+                save_posted(posted)
+                emit("post_failed", "error", f"Space: could not schedule {eid} with its TikTok sound", str(e)[:500], data={"edit": eid})
+                continue
+            posted[eid] = posted_entry(post, due, fname, "zernio", track["sound_id"])
+        else:
+            url = publish.host_video(folder / "video.mp4", fname, protect)
+            post = publish.schedule_tiktok(chan, url, caption, due, notify=(SOUND_MODE == "tiktok"))   # no AI label: see publish.schedule_tiktok
+            protect.append(fname)
+            posted[eid] = posted_entry(post, due, fname)
         taken.append(due)
-        protect.append(fname)
-        posted[eid] = posted_entry(post, due, fname)
         save_posted(posted)
         gate.record(plan, folder, eid)
-        what = "notification (add a TikTok sound in the app)" if SOUND_MODE == "tiktok" else "auto-post"
+        what = "notification (add a TikTok sound in the app)" if SOUND_MODE == "tiktok" else \
+            f"TikTok sound: {track['title']}" if track.get("sound_id") else "auto-post"
         emit("scheduled", "info", f"Space: {eid} scheduled", f"{due:%a %d %b %H:%M} UTC on mcfiddler.bob, {what}",
              data={"edit": eid, "due": due.isoformat(), "mode": SOUND_MODE})
         telegram_preview(eid, folder, f"SCHEDULED {due:%a %d %b %H:%M} UTC on mcfiddler.bob ({what}){voice}")

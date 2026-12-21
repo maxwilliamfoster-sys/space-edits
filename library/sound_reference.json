@@ -1,0 +1,26 @@
+{
+ "bright": {
+  "mid": 8.055,
+  "spread": 1.208
+ },
+ "bass": {
+  "mid": 0.351,
+  "spread": 0.261
+ },
+ "sharp": {
+  "mid": -4.795,
+  "spread": 0.719
+ },
+ "busy": {
+  "mid": 0.114,
+  "spread": 0.024
+ },
+ "punch": {
+  "mid": 4.19,
+  "spread": 3.121
+ },
+ "move": {
+  "mid": 0.15,
+  "spread": 0.033
+ }
+}
