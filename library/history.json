@@ -4313,6 +4313,69 @@
     "roman_lmc",
     "roman_fornax"
    ]
+  },
+  {
+   "id": "20261221_1713",
+   "seed": 1713,
+   "template": "sizes",
+   "music": "Long Time Coming",
+   "qc": true,
+   "assets": [
+    "sizes_planets"
+   ]
+  },
+  {
+   "id": "20261221_1714",
+   "seed": 1714,
+   "template": "roman",
+   "music": "Meditation Impromptu 02",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_galcen",
+    "roman_fornax",
+    "roman_carina",
+    "roman_abell",
+    "roman_carina",
+    "roman_galcen",
+    "roman_carina",
+    "roman_abell",
+    "roman_fornax",
+    "roman_abell",
+    "roman_fornax",
+    "roman_carina",
+    "roman_lmc"
+   ]
+  },
+  {
+   "id": "20261221_1716",
+   "seed": 1716,
+   "template": "sizes",
+   "music": "Call to Adventure",
+   "qc": true,
+   "assets": [
+    "sizes_giants"
+   ]
+  },
+  {
+   "id": "20261221_1718",
+   "seed": 1718,
+   "template": "sizes",
+   "music": "Rite of Passage",
+   "qc": true,
+   "assets": [
+    "sizes_home"
+   ]
+  },
+  {
+   "id": "20261221_1721",
+   "seed": 1721,
+   "template": "sizes",
+   "music": "Echoes of Time v2",
+   "qc": true,
+   "assets": [
+    "sizes_stars"
+   ]
   }
  ],
  "usage": {
@@ -4637,13 +4700,17 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 48,
+  "roman_abell": 51,
   "roman_orion": 34,
-  "earth_rise": 6,
-  "roman_carina": 31,
-  "roman_lmc": 29,
-  "roman_galcen": 35,
+  "earth_rise": 7,
+  "roman_carina": 35,
+  "roman_lmc": 30,
+  "roman_galcen": 37,
   "earth_marble": 12,
-  "roman_fornax": 23
+  "roman_fornax": 26,
+  "sizes_planets": 1,
+  "sizes_giants": 1,
+  "sizes_home": 1,
+  "sizes_stars": 1
  }
 }

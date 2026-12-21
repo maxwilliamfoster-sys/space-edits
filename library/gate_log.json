@@ -4809,5 +4809,74 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261221_1713",
+  "t": "2026-12-21T23:22:08+00:00",
+  "template": "sizes",
+  "music": "Long Time Coming",
+  "hook": "How many Earths wide is Jupiter?",
+  "closer": "1,300 EARTHS FIT INSIDE JUPITER",
+  "assets": [
+   "sizes_planets"
+  ],
+  "windows": [],
+  "hashes": [
+   502277121002975232,
+   1010710140312096768,
+   866489537632669696,
+   434141903197310976,
+   433297495480602624,
+   145206757336023040
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": null
+ },
+ {
+  "id": "20261221_1714",
+  "t": "2026-12-21T23:25:50+00:00",
+  "template": "roman",
+  "music": "Meditation Impromptu 02",
+  "hook": "Everyone you'll ever love is on Earth",
+  "closer": "SEND THIS TO SOMEONE YOU'D LOOK UP WITH",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   28261847150362848,
+   13518674574857978872,
+   13893667094328307904,
+   16196853906418231488,
+   16497988226696667336,
+   1207229072021660772
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": null
+ },
+ {
+  "id": "20261221_1721",
+  "t": "2026-12-21T23:27:35+00:00",
+  "template": "sizes",
+  "music": "Echoes of Time v2",
+  "hook": "Antares would swallow Mars's orbit",
+  "closer": "OUR SUN IS A DOT NEXT TO ANTARES",
+  "assets": [
+   "sizes_stars"
+  ],
+  "windows": [],
+  "hashes": [
+   245710579626422272,
+   217141387172261888,
+   72401710981578768,
+   72119960053231616,
+   72119961127485448,
+   72181774162067464
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": null
  }
 ]
