@@ -96,8 +96,13 @@ def post_statuses(ids):
 def upload(path):
     path = Path(path)
     pre = call("POST", "/media/presign", json={"filename": path.name, "contentType": "video/mp4", "size": path.stat().st_size})
-    with open(path, "rb") as fh:
-        r = requests.put(pre["uploadUrl"], data=fh, headers={"Content-Type": "video/mp4"}, timeout=300)
+    if not (pre.get("uploadUrl") and pre.get("publicUrl")):
+        raise ZernioError("presign returned no upload link")
+    try:
+        with open(path, "rb") as fh:
+            r = requests.put(pre["uploadUrl"], data=fh, headers={"Content-Type": "video/mp4"}, timeout=300)
+    except requests.RequestException as e:      # its text holds the signed upload link, and errors end up in this public repo
+        raise ZernioError(f"upload: {type(e).__name__}") from None
     if not r.ok:
         raise ZernioError(f"upload -> {r.status_code}")
     return pre["publicUrl"]

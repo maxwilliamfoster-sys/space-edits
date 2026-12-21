@@ -330,9 +330,10 @@ def main():
                                        tiktok_sounds.settings(track, length))
             except (zernio.ZernioError, subprocess.SubprocessError, OSError, requests.RequestException) as e:
                 # nothing was scheduled: the slot stays free for the next run, and two of these in a row switch sounds off
-                posted[eid] = dict(posted_entry({"id": None}, due, fname, "zernio", track["sound_id"]), status="error", error=str(e)[:300])
+                why = str(e)[:300] if isinstance(e, zernio.ZernioError) else type(e).__name__     # posted.json is public
+                posted[eid] = dict(posted_entry({"id": None}, due, fname, "zernio", track["sound_id"]), status="error", error=why)
                 save_posted(posted)
-                emit("post_failed", "error", f"Space: could not schedule {eid} with its TikTok sound", str(e)[:500], data={"edit": eid})
+                emit("post_failed", "error", f"Space: could not schedule {eid} with its TikTok sound", why, data={"edit": eid})
                 continue
             posted[eid] = posted_entry(post, due, fname, "zernio", track["sound_id"])
         else:

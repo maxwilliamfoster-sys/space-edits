@@ -174,6 +174,14 @@ class Posting(unittest.TestCase):
             roman = dict(template="roman")
             self.assertIs(ci_run.sound_chooser("me", [])(roman, None), roman)
 
+    def test_a_failed_upload_never_shows_its_signed_link(self):
+        pre = dict(uploadUrl="https://store.example/v?signature=SECRET", publicUrl="https://p")
+        err = zernio.requests.ConnectionError("Max retries: https://store.example/v?signature=SECRET")
+        with mock.patch.object(zernio, "call", return_value=pre), mock.patch.object(zernio.requests, "put", side_effect=err):
+            with self.assertRaises(zernio.ZernioError) as got:
+                zernio.upload(__file__)
+        self.assertEqual(str(got.exception), "upload: ConnectionError")
+
     def test_a_zernio_outage_still_counts_its_queue(self):
         posted = {"a": dict(post="z1", via="zernio", status="scheduled", due="2026-12-22T17:00:00Z"),
                   "b": dict(post="z0", via="zernio", status="sent", due="2026-12-22T17:00:00Z"),
