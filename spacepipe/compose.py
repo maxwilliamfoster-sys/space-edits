@@ -71,8 +71,9 @@ TOP7_SHARE = float(os.environ.get("TOP7_SHARE", "0.5"))
 # (spacepipe/sizes.py) that starts on something everyone knows (a football pitch, London, Earth) and climbs. Drawn first, with
 # its own rng; the gate refuses two edits of one family in a row, so 0.9 gives close to every other post. Adopt if average
 # watch reaches 5 s (vs 3.4 s) and 2 of 14 pass 2,100 views. SIZES_SHARE=0 stops it.
-# off until Max OKs the size-ladder samples (Max, 2026-12-11); set SIZES_SHARE to switch it on
-SIZES_SHARE = float(os.environ.get("SIZES_SHARE", "0"))
+# On for some posts since 2026-12-21 (Max said yes to the sample); the rest stay Roman montages. 0.25 comes
+# out as about 1 post in 4, never two in a row (simulated through the gate: tests/test_sizes.py Mix).
+SIZES_SHARE = float(os.environ.get("SIZES_SHARE", "0.25"))
 SIZES_SECONDS = 30
 # Roman (2026-12-11, Max: "modernise the account with the new telescope's pictures, audio like the sublime space edits"):
 # slow deep zooms rendered from the Nancy Grace Roman Space Telescope's first images (released 2026-12-07, spacepipe/roman.py),
@@ -227,10 +228,10 @@ def _plan(seed, template=None, track=None):
     usage = history()["usage"]
     if template:
         tname = template
-    elif random.Random(f"{seed}/roman").random() < roman_share():
-        tname = "roman"
     elif SIZES_SHARE and random.Random(f"{seed}/sizes").random() < SIZES_SHARE:
         tname = "sizes"
+    elif random.Random(f"{seed}/roman").random() < roman_share():
+        tname = "roman"
     elif FLASH_SHARE and random.Random(f"{seed}/flash").random() < FLASH_SHARE:
         tname = "flash"
     elif TOP7_SHARE and random.Random(f"{seed}/top7").random() < TOP7_SHARE:

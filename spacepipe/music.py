@@ -41,6 +41,7 @@ def analyze(path):
 
 def pool(refresh=False):
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    changed = False
     files = sorted((ROOT / "music/pool").glob("*.mp3")) + [ROOT / "music/Epic_Unease.mp3", ROOT / "music/Heroic_Age.mp3"]
     files += sorted((ROOT / "music/ethereal").glob("eth_*.mp3"))   # slowed + reverb edits (spacepipe/ethereal.py)
     for f in files:
@@ -49,8 +50,10 @@ def pool(refresh=False):
         if f.stem in cache and not refresh:
             continue
         cache[f.stem] = analyze(f)
+        changed = True
         print("analysed", f.stem, cache[f.stem], flush=True)
-    CACHE.write_text(json.dumps(cache, indent=1))
+    if changed:       # rewriting it every time made anything running alongside read a half-written file
+        CACHE.write_text(json.dumps(cache, indent=1))
     return cache
 
 

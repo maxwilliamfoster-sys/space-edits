@@ -101,5 +101,28 @@ class Render(unittest.TestCase):
             self.assertEqual(frames, math.ceil(0.5 * sizes.FPS))
 
 
+class Mix(unittest.TestCase):
+    def test_about_a_quarter_of_posts_are_size_ladders_and_never_two_in_a_row(self):
+        import gate
+        log, usage, seed = [], {}, 1000
+        with mock.patch.object(compose, "history", side_effect=lambda: {"usage": usage, "edits": []}), \
+                mock.patch.object(compose, "SIZES_SHARE", 0.25), mock.patch.object(compose, "ROMAN_SHARE", 1.0), \
+                mock.patch.object(compose, "_gate_log", side_effect=lambda: log):
+            while len(log) < 60:                          # 20 days
+                seed += 1
+                p = compose.plan(seed)
+                if gate.novelty(p, [], log):
+                    self.assertLess(seed, 3000)
+                    continue
+                for s in p["shots"]:
+                    if not s.get("insert"):
+                        usage[s["asset"]] = usage.get(s["asset"], 0) + 1
+                log.append(gate.entry_for(p, [], str(seed)))
+        kinds = [e["template"] for e in log]
+        self.assertEqual(set(kinds), {"sizes", "roman"})
+        self.assertTrue(0.15 <= kinds.count("sizes") / 60 <= 0.4, kinds.count("sizes"))
+        self.assertNotIn(("sizes", "sizes"), list(zip(kinds, kinds[1:])))
+
+
 if __name__ == "__main__":
     unittest.main()
