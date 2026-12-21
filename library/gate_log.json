@@ -4787,5 +4787,27 @@
   ],
   "narrated": false,
   "clean": false
+ },
+ {
+  "id": "20261221_1711",
+  "t": "2026-12-21T15:56:23+00:00",
+  "template": "roman",
+  "music": "Windswept",
+  "hook": "Every war, every hug, all on Earth",
+  "closer": "ALL OF THIS, AND WE FOUND EACH OTHER",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   31621954684322016,
+   17354755791750689910,
+   580964447281170434,
+   15920472042552488164,
+   17974957862933285056,
+   17617062915410526344
+  ],
+  "narrated": false,
+  "clean": false
  }
 ]
