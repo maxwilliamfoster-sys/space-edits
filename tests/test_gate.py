@@ -304,7 +304,10 @@ class Capacity(unittest.TestCase):
                 made, tried = [], 0
                 while len(made) < per_day and tried < ci_run.MAX_PLANS:
                     seed, tried = seed + 1, tried + 1
-                    p = compose.plan(seed)
+                    # the planner reads the log to pick a fresh reveal: give it this simulated one, as a real run has. With the
+                    # repo's real log it kept to the same 3 images and day 2 failed whatever the code did (21 Dec 2026).
+                    with mock.patch.object(compose, "_gate_log", return_value=log + made):
+                        p = compose.plan(seed)
                     if not gate.novelty(p, [], log + made):
                         made.append(gate.entry_for(p, [], f"s{seed}"))
                 self.assertEqual(len(made), per_day, f"day {day + 1}: only {len(made)} edits possible in {tried} plans")

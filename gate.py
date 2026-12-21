@@ -148,12 +148,13 @@ AI_TRIES = 5            # the free tier allows 8,000 tokens a minute, shared wit
 AI_WAIT_CAP_S = 75
 
 
-def _ask_ai(body, key, post=None, sleep=time.sleep):
+def _ask_ai(body, key, post=None, sleep=None):
     """The model's JSON verdict, or None when the review could not run. A busy minute (429), a server error,
     a dropped connection or an unreadable reply is asked again, waiting as long as Groq says ("retry-after").
     A used-up DAILY quota is not retried: no wait inside one run fixes it. Until 2026-11-10 one 429 after
     65 s of waiting, or any reply without "choices", failed the whole run with a bare "KeyError"."""
     post = post or requests.post
+    sleep = sleep or time.sleep     # looked up here, so a test that patches it is not left waiting for real
     why = "no reply"
     for attempt in range(AI_TRIES):
         wait = 20
