@@ -36,6 +36,7 @@ HOOK_BEATS, HOOK_FADE = 5, 0.3   # held until beat 5 (~2.5-3 s), then faded out
 NET = ["-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "5"]   # for http inputs (NASA reels in CI)
 WIN = 9 / 16 / (16 / 9)  # width fraction of a 16:9 frame that a 9:16 window covers
 LOUDNESS_TARGET = -14    # LUFS, two-pass linear (audio_norm); qc.py accepts -17..-11
+DEESS = "deesser=i=0.6:m=0.5:f=0.5"   # the narrator's de-esser, see narration_mix()
 # Narrated edits (narrate.py): music stays unless NARRATION_MUSIC=0 (then the voice plays over silence)
 NARRATION_MUSIC = os.environ.get("NARRATION_MUSIC", "1") not in ("0", "false", "no")
 
@@ -224,8 +225,9 @@ def narration_mix(p, music_in, voice_in, t_end):
     removed all of them in a test with no change in voice level (Max's rule: no sharp or harsh sounds)."""
     spans = [(c["t0"], c["t1"]) for c in p["narration"]["cues"]]
     music = audio_filter(p, t_end) if not p.get("silent") and p.get("music_on", True) else "aresample=48000"
-    return (f"[{music_in}:a]{music},volume='{narrate.duck_expr(spans)}':eval=frame,aformat=channel_layouts=stereo[mus];"
-            f"[{voice_in}:a]aresample=48000,deesser=i=0.6:m=0.5:f=0.5,aformat=channel_layouts=stereo,apad[voi];"
+    level = f"{p['sound_gain']:.4f}" if p.get("sound_gain") else narrate.duck_expr(spans)   # TikTok plays its sound at one steady level
+    return (f"[{music_in}:a]{music},volume='{level}':eval=frame,aformat=channel_layouts=stereo[mus];"
+            f"[{voice_in}:a]aresample=48000,{DEESS},aformat=channel_layouts=stereo,apad[voi];"
             f"[mus][voi]amix=inputs=2:duration=first:normalize=0,aresample=48000[a]")
 
 
@@ -288,6 +290,9 @@ def assemble(p, final):
     voiced = bool((p.get("narration") or {}).get("cues"))
     if voiced:
         p["music_on"] = NARRATION_MUSIC
+        if p["music"].get("sound_id"):
+            import tiktok_sounds
+            p["sound_gain"] = tiktok_sounds.under_gain(p)
     inputs = [x for s in shots for x in ("-i", s["file"])]
     if p.get("silent") or (voiced and not p["music_on"]):
         src = ["-f", "lavfi", "-t", f"{t_end:.2f}", "-i", "anullsrc=r=48000:cl=stereo"]

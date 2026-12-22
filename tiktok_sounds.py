@@ -1,4 +1,4 @@
-"""Real TikTok sounds for the music-only edits, chosen to fit each video (Max, 21 Dec 2026: "chose from tiktok sounds
+"""Real TikTok sounds for the Roman montages and the narrated size ladders, chosen to fit each video (Max, 21 Dec 2026: "chose from tiktok sounds
 ... using the method that we use for the giftok account ... create logic to pick an audio that will fit the video").
 
 The only approved way for an app to attach a TikTok sound is Zernio's musicSoundInfo, and it only takes tracks from TikTok's
@@ -14,6 +14,10 @@ How a sound is chosen (score):
   6. trend       of the sounds that fit, the ones highest on the charts now win, UK and US charts first
   7. words       Whisper listens to the exact section: rude words are out, and so are vocals it cannot check
 The edit is then cut to the chosen sound's beat (compose.plan(..., sound=)).
+
+Under a narrator (size ladders) the sound must also be instrumental and never swell over the voice: TikTok plays it at one
+steady level, so it cannot dip for each line as our own mix does. The upload then carries the narrator alone, and TikTok
+adds the sound UNDER_DB below them.
 
 Measurements are kept in library/tiktok_sounds.json, so a run only measures sounds that are new on the charts.
 """
@@ -47,6 +51,11 @@ RECENT_GAP = 30           # a sound never repeats within this many posts (10 day
 MAX_CHECKS = 8            # sounds listened to per edit
 MAX_LIKENESS = 1.4        # calibrated on 1,322 chart sounds, 21 Dec 2026: ~80 pass; past this come funk, war drums and quirky stock. Further than this from the reference is another kind of music: the bot's own track is better
 MIN_CLIP_S = 24
+UNDER_DB = -10.0          # a sound's level against the narrator: our own mix sat 8 to 12 dB under each spoken line (measured 22 Dec 2026)
+VOLUME = (3, 60)          # TikTok's 0-100 slider under a narrator, taken as a plain multiplier
+VOICE_LUFS, VOICE_PEAK = -15, -4.5       # the uploaded narrator: room for the sound TikTok adds on top (at -14/-1.5 the two together clipped)
+MAX_SWELL_DB = 7.0        # under a narrator: the loudest moment against the average of the part that plays
+MAX_WORDS = 6             # under a narrator: more heard than this is singing (Whisper mishears a word or two in plain instrumentals)
 TREND_W = 1.5             # chart position against fit, among sounds that passed MAX_LIKENESS (22 Dec 2026: lifts the top picks from 0.10 to 0.43)
 STEADY = 0.12             # beat() steadiness from which cuts follow the sound's own beat (tests/test_tiktok_sounds.py)
 SR = 22050
@@ -273,10 +282,19 @@ def mood(plan):
 
 
 def timing(plan):
-    """(length, moment of the reveal) of the edit in seconds: the reveal is where its last, longest shot starts."""
+    """(length, moment of the reveal) of the edit in seconds: the reveal is where its last, longest shot starts, or the beat
+    the plan names (a size ladder is one shot whose last stage is the reveal)."""
     P, T0 = plan["P"], plan["T0"]
     end = plan["total_beats"]
-    return T0 + end * P, T0 + (end - plan["shots"][-1]["beats"]) * P
+    return T0 + end * P, T0 + plan.get("reveal_k", end - plan["shots"][-1]["beats"]) * P
+
+
+def part_level(m, start, length):
+    """(RMS dB, how far its loudest half second is above that) of the part of a sound that plays."""
+    env = np.asarray(m["env"], float)
+    part = env[int(start * 2):int(math.ceil((start + length) * 2))]
+    rms = lambda x: math.sqrt(float(np.mean(x ** 2))) + 1e-9
+    return m["loud"] + 20 * math.log10(rms(part) / rms(env)), 20 * math.log10((float(part.max()) + 1e-9) / rms(part))
 
 
 def build(m, length, reveal):
@@ -373,7 +391,8 @@ def pick(plan, replan, sounds, workdir, skip=(), ref=None, log=print, listen=Non
         raise NoSound("no sound_reference.json")
     order = ranked(sounds, plan, ref, skip, now)
     log(f"[sound] {len(order)} of {len(sounds)} sounds fit this edit (mood {mood(plan):+.1f})")
-    top = order[:MAX_CHECKS]
+    narrated = bool(plan.get("narrate"))
+    top = order[:MAX_CHECKS * (2 if narrated else 1)]      # many are songs, and a narrated edit needs an instrumental
     # near-equal fits take turns, so one chart topper is not on every edit the day it arrives
     rng = random.Random(f"{plan['seed']}/sound")
     top.sort(key=lambda x: -(x[0] + rng.uniform(0, 0.25)))
@@ -385,15 +404,23 @@ def pick(plan, replan, sounds, workdir, skip=(), ref=None, log=print, listen=Non
             fetch(s["url"], raw)
             new = replan(as_track(s, raw))
             tr, (length, _) = new["music"], timing(new)
+            new["sound_db"], swell = part_level(s["m"], tr["start"], length)
+            if narrated and swell > MAX_SWELL_DB:
+                log(f"[sound] skip {name}: swells {swell:.0f} dB, over the narrator")
+                continue
             subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-ss", f"{tr['start']:.3f}", "-t", f"{length:.2f}", "-i", str(raw), "-vn",
                             "-ac", "1", "-ar", "16000", "-b:a", "48k", str(cut)], check=True, capture_output=True, timeout=60)
         except (requests.RequestException, subprocess.SubprocessError, OSError, AssertionError, ValueError) as e:
             log(f"[sound] skip {name}: {type(e).__name__}")
             continue
-        why = word_problem(*(listen or words)(cut))
+        text, language = (listen or words)(cut)
+        why = word_problem(text, language)
         if why:
             log(f"[sound] skip {name}: {why}")
             mark_bad(s["id"], f"{name}: {why}")
+            continue
+        if narrated and len(re.findall(r"\w+", text)) > MAX_WORDS:
+            log(f"[sound] skip {name}: singing under the narrator")        # still fine for a montage, so not marked bad
             continue
         log(f"[sound] {name} (fit {v:.2f}, {tr['mode']}, from {tr['start']:.1f}s, charts {','.join(s['countries'][:5])})")
         return new
@@ -407,6 +434,52 @@ def silent_copy(video, out):
                     "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", str(out)],
                    check=True, capture_output=True, timeout=180)
     return Path(out)
+
+
+def spoken(plan):
+    """[(start, end)] of the narrator's lines, empty when the edit has no voice."""
+    return [(c["t0"], c["t1"]) for c in (plan.get("narration") or {}).get("cues") or []]
+
+
+def voice_db(path, spans):
+    """RMS of the spoken parts only: the pauses would make the narrator look quieter than they are."""
+    y = decode(path)
+    return float(20 * np.log10(np.sqrt(np.mean(np.concatenate([y[int(a * SR):int(b * SR)] for a, b in spans]) ** 2)) + 1e-9))
+
+
+def under_gain(plan):
+    """What to multiply the sound by in our own mix so it sits UNDER_DB below the narrator: the gate then hears what viewers will."""
+    return 10 ** ((voice_db(plan["narration"]["file"], spoken(plan)) + UNDER_DB - plan["sound_db"]) / 20)
+
+
+def voice_copy(video, plan, out):
+    """The approved pictures with the narrator alone: what gets uploaded. Same de-esser as narration_mix()."""
+    import audio_norm
+    from spacepipe import render
+    from spacepipe.lib import FFMPEG
+    raw = Path(out).with_suffix(".voice.mp4")
+    subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-i", str(video), "-i", plan["narration"]["file"], "-map", "0:v", "-map", "1:a",
+                    "-af", f"aresample=48000,{render.DEESS},apad", "-ac", "2", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-t", f"{timing(plan)[0]:.2f}", str(raw)], check=True, capture_output=True, timeout=180)
+    try:
+        audio_norm.normalize(str(raw), str(out), target=VOICE_LUFS, tp=VOICE_PEAK, keep_video=True, ffmpeg=FFMPEG, log=print)
+    finally:
+        raw.unlink(missing_ok=True)
+    return Path(out)
+
+
+def upload_copy(video, plan, out):
+    """(file to upload, tiktokSettings) of a finished edit: the narrator alone with the sound under them, or silence with the
+    sound on its own."""
+    length, _ = timing(plan)
+    if not spoken(plan):
+        return silent_copy(video, out), settings(plan["music"], length)
+    copy = voice_copy(video, plan, out)
+    vol = 100 * 10 ** ((voice_db(copy, spoken(plan)) + UNDER_DB - plan["sound_db"]) / 20)
+    vol = int(round(min(VOLUME[1], max(VOLUME[0], vol))))
+    s = settings(plan["music"], length)
+    s["musicSoundInfo"]["musicSoundVolume"] = vol
+    return copy, dict(s, videoOriginalSoundVolume=100)
 
 
 def settings(track, seconds):

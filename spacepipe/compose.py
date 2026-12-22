@@ -430,7 +430,7 @@ def plan_sizes(seed, track, rng):
     closer = lad["closer"]
     texts.append(dict(text=closer, k0=body, k1=total, size=60 if len(closer) <= 30 else 48, y=560, font="impact", color=GOLD))
     tr = dict(tr, start=music.pick_start(tr, T0 + total * P, T0 + ks[-2] * P, random.Random(f"{seed}/music")))
-    return dict(seed=seed, template="sizes", loop=False, music=tr, shots=[shot], texts=texts, total_beats=total,
+    return dict(seed=seed, template="sizes", loop=False, music=tr, shots=[shot], texts=texts, total_beats=total, reveal_k=ks[-2],
                 hook=rng.choice(lad["hooks"]), hashtags=list(lad["tags"]), P=P, T0=T0)
 
 

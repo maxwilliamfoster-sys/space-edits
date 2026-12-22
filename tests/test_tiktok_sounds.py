@@ -21,7 +21,7 @@ REF = {k: dict(mid=1.0, spread=0.1) for k in ts.FEATURES}
 def sound(i, name="slow sky", far=0.0, countries=("GB",), seen=NOW, dur=60.0, **m):
     base = {k: 1.0 + 0.1 * far for k in ts.FEATURES}
     return dict(id=str(i), name=name, artist="someone", genres=[], url="http://x/" + str(i), countries=list(countries),
-                seen=seen.isoformat(), m=dict(base, dur=dur, env=[0.3] * 40 + [1.0] * 80, P=0.5, T0=0.7, R=0.4, **m))
+                seen=seen.isoformat(), m=dict(base, dur=dur, env=[0.3] * 40 + [1.0] * 80, P=0.5, T0=0.7, R=0.4, loud=-12.0, **m))
 
 
 def chart_track(name="Slow Sky", secs=60, clip="1"):
@@ -157,6 +157,62 @@ class Choice(unittest.TestCase):
                                                 "musicSoundEnd": 33540}, "videoOriginalSoundVolume": 0})
 
 
+class UnderTheNarrator(Choice):
+    """Size ladders: the same choice, but instrumental, even, and under a voice that is uploaded on its own."""
+    def setUp(self):
+        super().setUp()
+        self.plan = compose.plan(5, "sizes")
+
+    def replan(self, track):
+        with mock.patch("sound_sync.envelope", return_value=np.array([0.6] * 80 + [1.0] * 160)):
+            return compose.plan(5, "sizes", track)
+
+    def test_the_edit_keeps_its_story_and_follows_the_new_beat(self):
+        got = self.pick({"1": dict(sound(1), m=dict(sound(1)["m"], P=0.6, T0=0.9))})
+        self.assertEqual((got["P"], got["T0"]), (0.6, 0.9))
+        self.assertEqual(got["shots"][0]["sizes"]["ladder"], self.plan["shots"][0]["sizes"]["ladder"])
+        self.assertEqual(got["hook"], self.plan["hook"])
+        length, reveal = ts.timing(got)
+        self.assertAlmostEqual(reveal, got["shots"][0]["sizes"]["stages"][-1][1], delta=0.01)      # the last, biggest object
+        self.assertTrue(28 <= length <= 32, length)
+
+    def test_singing_is_skipped_but_stays_good_for_montages(self):
+        heard = iter([("hold me close under the stars tonight", "english"), ("", "")])
+        got = self.pick({"1": sound(1), "2": sound(2, far=1.2)}, listen=lambda p: next(heard))
+        self.assertEqual(got["music"]["sound_id"], "2")
+        self.assertFalse(ts.BAD.exists())
+
+    def test_a_sound_that_swells_over_the_voice_is_skipped(self):
+        loud = dict(sound(1), m=dict(sound(1)["m"], env=[0.1] * 119 + [1.0]))
+        with mock.patch.object(ts, "part_level", side_effect=[(-12.0, 12.0), (-12.0, 2.0)]):
+            self.assertEqual(self.pick({"1": loud, "2": sound(2, far=1.2)})["music"]["sound_id"], "2")
+
+    def test_the_level_of_the_part_that_plays(self):
+        m = dict(loud=-12.0, env=[0.5] * 40 + [1.0] * 40)
+        quiet, loud = ts.part_level(m, 0, 20), ts.part_level(m, 20, 20)
+        self.assertAlmostEqual(loud[0] - quiet[0], 6.0, delta=0.1)
+        self.assertAlmostEqual(quiet[1], 0, delta=0.01)
+        self.assertGreater(ts.part_level(m, 10, 20)[1], 1.5)
+
+    def test_the_sound_plays_under_the_voice_and_the_voice_is_heard(self):
+        plan = dict(self.plan, music=dict(sound_id="7", start=3.0), sound_db=-12.0,
+                    narration=dict(file="n.wav", cues=[dict(t0=0.3, t1=2.0, text="Earth.")]))
+        with mock.patch.object(ts, "voice_copy", return_value="v.mp4"), mock.patch.object(ts, "voice_db", return_value=-14.0):
+            f, s = ts.upload_copy("video.mp4", plan, "out.mp4")
+            self.assertAlmostEqual(ts.under_gain(plan), 10 ** (-12 / 20), delta=1e-6)
+        self.assertEqual((f, s["videoOriginalSoundVolume"], s["musicSoundInfo"]["musicSoundVolume"]), ("v.mp4", 100, 25))
+        with mock.patch.object(ts, "silent_copy", return_value="q.mp4"):           # the voice failed: the sound plays on its own
+            f, s = ts.upload_copy("video.mp4", dict(plan, narration=dict(file=None, cues=[])), "out.mp4")
+        self.assertEqual((f, s["videoOriginalSoundVolume"], s["musicSoundInfo"]["musicSoundVolume"]), ("q.mp4", 0, 100))
+
+    def test_our_own_mix_is_steady_under_a_tiktok_sound_and_dips_under_our_own_music(self):
+        p = dict(music=dict(start=3.0), narration=dict(cues=[dict(t0=1.0, t1=2.0, text="x")]))
+        self.assertIn("clip(", render.narration_mix(p, 1, 2, 10.0))
+        self.assertIn("volume='0.2500'", render.narration_mix(dict(p, sound_gain=0.25), 1, 2, 10.0))
+
+    test_every_beat_length_makes_a_valid_edit = None      # montage lengths, covered above
+
+
 class Posting(unittest.TestCase):
     def test_nothing_changes_until_the_account_is_connected(self):
         with mock.patch.object(zernio, "on", return_value=False):
@@ -176,13 +232,15 @@ class Posting(unittest.TestCase):
             posted["2"]["status"] = "sent"
             self.assertEqual(ci_run.sounds_account(posted), "me")
 
-    def test_only_music_only_edits_get_a_sound(self):
+    def test_only_montages_and_size_ladders_get_a_sound(self):
         with mock.patch.object(ts, "refresh", return_value={}), mock.patch.object(ts, "pick", side_effect=ts.NoSound("none")) as pick:
             choose = ci_run.sound_chooser("me", [])
-            sizes, roman = dict(template="sizes"), dict(template="roman")
-            self.assertIs(choose(sizes, None), sizes)
+            other = dict(template="top7")
+            self.assertIs(choose(other, None), other)
             pick.assert_not_called()
-            self.assertIs(choose(roman, None), roman)       # no fitting sound: the bot's own music
+            for plan in (dict(template="roman"), dict(template="sizes")):
+                self.assertIs(choose(plan, None), plan)       # no fitting sound: the bot's own music
+            self.assertEqual(pick.call_count, 2)
 
     def test_trouble_with_sounds_never_stops_the_run(self):
         with mock.patch.object(ts, "refresh", side_effect=RuntimeError("charts down")):

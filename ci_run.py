@@ -3,8 +3,8 @@ pass on Telegram and, only when AUTO_POST=true, hosts them and schedules them on
 With AUTO_POST off nothing is ever posted: it renders, gates and previews.
 
 SOUND_MODE=own     (default) our own music is mixed in and Buffer publishes automatically. Once @mcfiddler.bob is connected on
-                   Zernio, music-only edits get a real TikTok sound instead (tiktok_sounds.py) and go out through Zernio;
-                   narrated ones, and any edit no sound fits, still use our own music and Buffer. TIKTOK_SOUNDS=0 stops it.
+                   Zernio, Roman montages and size ladders get a real TikTok sound instead (tiktok_sounds.py) and go out
+                   through Zernio; other formats, and any edit no sound fits, use our own music and Buffer. TIKTOK_SOUNDS=0 stops it.
 SOUND_MODE=tiktok  the edit is rendered with a silent audio track and scheduled as a Buffer "notification": at the slot time
                    Buffer pings the phone and you add a TikTok sound in the TikTok app (the API cannot attach TikTok sounds)."""
 import json
@@ -126,7 +126,7 @@ def sound_chooser(account, batch_log):
         return None
 
     def choose(plan, replan):
-        if plan["template"] != "roman":       # the others are narrated: their music sits under a voice in the same file
+        if plan["template"] not in ("roman", "sizes"):
             return plan
         try:
             return tiktok_sounds.pick(plan, replan, sounds, ROOT / "out/sounds", skip=tiktok_sounds.recent_ids(gate.load_log() + batch_log))
@@ -323,12 +323,11 @@ def main():
         fname = f"space_{eid}.mp4"
         track = plan["music"]
         if track.get("sound_id"):
-            length, _ = tiktok_sounds.timing(plan)
             try:
-                quiet = tiktok_sounds.silent_copy(folder / "video.mp4", folder / fname)
-                post = zernio.schedule(account, quiet, caption, max(due, datetime.now(timezone.utc) + timedelta(minutes=2)),
-                                       tiktok_sounds.settings(track, length))
-            except (zernio.ZernioError, subprocess.SubprocessError, OSError, requests.RequestException) as e:
+                copy, sound = tiktok_sounds.upload_copy(folder / "video.mp4", plan, folder / fname)
+                post = zernio.schedule(account, copy, caption, max(due, datetime.now(timezone.utc) + timedelta(minutes=2)),
+                                       sound)
+            except (zernio.ZernioError, subprocess.SubprocessError, OSError, RuntimeError, ValueError, requests.RequestException) as e:
                 # nothing was scheduled: the slot stays free for the next run, and two of these in a row switch sounds off
                 why = str(e)[:300] if isinstance(e, zernio.ZernioError) else type(e).__name__     # posted.json is public
                 posted[eid] = dict(posted_entry({"id": None}, due, fname, "zernio", track["sound_id"]), status="error", error=why)
