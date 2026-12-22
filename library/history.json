@@ -4409,6 +4409,39 @@
    "assets": [
     "sizes_rocks"
    ]
+  },
+  {
+   "id": "20261222_1745",
+   "seed": 1745,
+   "template": "roman",
+   "music": "Aghata Ashanti - In the Touch of Silence",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_carina",
+    "roman_galcen",
+    "roman_carina",
+    "roman_galcen",
+    "roman_carina",
+    "roman_galcen",
+    "roman_orion",
+    "roman_carina",
+    "roman_orion",
+    "roman_carina",
+    "roman_abell",
+    "roman_galcen",
+    "roman_lmc"
+   ]
+  },
+  {
+   "id": "20261222_1747",
+   "seed": 1747,
+   "template": "sizes",
+   "music": "ILOVEFLOWERS! - april",
+   "qc": true,
+   "assets": [
+    "sizes_small"
+   ]
   }
  ],
  "usage": {
@@ -4733,18 +4766,19 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 52,
-  "roman_orion": 38,
-  "earth_rise": 7,
-  "roman_carina": 38,
-  "roman_lmc": 30,
-  "roman_galcen": 41,
+  "roman_abell": 53,
+  "roman_orion": 40,
+  "earth_rise": 8,
+  "roman_carina": 43,
+  "roman_lmc": 31,
+  "roman_galcen": 45,
   "earth_marble": 13,
   "roman_fornax": 27,
   "sizes_planets": 1,
   "sizes_giants": 1,
   "sizes_home": 1,
   "sizes_stars": 1,
-  "sizes_rocks": 1
+  "sizes_rocks": 1,
+  "sizes_small": 1
  }
 }

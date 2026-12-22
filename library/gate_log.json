@@ -4924,5 +4924,51 @@
   "narrated": true,
   "clean": false,
   "sound": null
+ },
+ {
+  "id": "20261222_1745",
+  "t": "2026-12-22T21:40:30+00:00",
+  "template": "roman",
+  "music": "Aghata Ashanti - In the Touch of Silence",
+  "hook": "Your best friend is on this Earth",
+  "closer": "HOLD ON TO THE PEOPLE YOU LOVE",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   29387747056681184,
+   14445362455374248176,
+   18176241074165514272,
+   16484521334764005600,
+   16205258374085140680,
+   1216078903674676324
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7437199130570967057"
+ },
+ {
+  "id": "20261222_1747",
+  "t": "2026-12-22T21:40:44+00:00",
+  "template": "sizes",
+  "music": "ILOVEFLOWERS! - april",
+  "hook": "From Everest to the biggest asteroid",
+  "closer": "CERES IS 106 EVERESTS WIDE",
+  "assets": [
+   "sizes_small"
+  ],
+  "windows": [],
+  "hashes": [
+   239931240649078788,
+   1012749824914896900,
+   1012807193525225480,
+   868745881526482944,
+   1010552215938795528,
+   1011832751479325704
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7618290246107760657"
  }
 ]
