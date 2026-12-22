@@ -11,7 +11,8 @@ How a sound is chosen (score):
   3. likeness()  how close that is to REFERENCE, the dreamy slowed tracks Max chose for these edits
   4. build       the section whose rise lands on the video's big reveal (sound_sync), on this video's own timing
   5. mood        a tender closing line wants a calmer sound, an awe line a bigger one
-  6. words       Whisper listens to the exact section: rude words are out, and so are vocals it cannot check
+  6. trend       of the sounds that fit, the ones highest on the charts now win, UK and US charts first
+  7. words       Whisper listens to the exact section: rude words are out, and so are vocals it cannot check
 The edit is then cut to the chosen sound's beat (compose.plan(..., sound=)).
 
 Measurements are kept in library/tiktok_sounds.json, so a run only measures sounds that are new on the charts.
@@ -46,6 +47,7 @@ RECENT_GAP = 30           # a sound never repeats within this many posts (10 day
 MAX_CHECKS = 8            # sounds listened to per edit
 MAX_LIKENESS = 1.4        # calibrated on 1,322 chart sounds, 21 Dec 2026: ~80 pass; past this come funk, war drums and quirky stock. Further than this from the reference is another kind of music: the bot's own track is better
 MIN_CLIP_S = 24
+TREND_W = 1.5             # chart position against fit, among sounds that passed MAX_LIKENESS (22 Dec 2026: lifts the top picks from 0.10 to 0.43)
 STEADY = 0.12             # beat() steadiness from which cuts follow the sound's own beat (tests/test_tiktok_sounds.py)
 SR = 22050
 LAG_S = 0.065             # a hit shows up in describe() this long before it is heard (it enters the end of the analysis window first)
@@ -102,6 +104,15 @@ def allowed(t):
                 and not STOCK.search(name) and not RUDE.search(name))
 
 
+def trend(ranks, home=HOME, total=len(COUNTRIES)):
+    """0..1, how strongly a sound is trending now, from its place on each country's chart ({country: 1..100}): mostly its best
+    place where the audience is, then its best place anywhere and how many countries it charts in."""
+    if not ranks:
+        return 0.0
+    up = {c: (101 - min(100, max(1, r))) / 100 for c, r in ranks.items()}
+    return round(0.6 * max((v for c, v in up.items() if c in home), default=0) + 0.25 * max(up.values()) + 0.15 * len(up) / total, 3)
+
+
 def charts(get, countries=COUNTRIES, log=print):
     """{clip id: track + the countries it charts in}. get(country) -> that chart's tracks."""
     def one(cc):
@@ -115,9 +126,12 @@ def charts(get, countries=COUNTRIES, log=print):
             if isinstance(tracks, Exception):
                 failed.append(cc)
                 continue
-            for t in tracks:
+            for i, t in enumerate(tracks, 1):
                 key = str((t.get("clip") or {}).get("id") or t["id"])
-                out.setdefault(key, dict(t, countries=[]))["countries"].append(cc)
+                s = out.setdefault(key, dict(t, countries=[], ranks={}))
+                if cc not in s["ranks"]:
+                    s["countries"].append(cc)
+                    s["ranks"][cc] = t.get("rank") or i
     if failed:
         log(f"[sound] charts not read: {', '.join(failed)}")
     return out
@@ -202,7 +216,7 @@ def refresh(get, seconds=240, workers=None, log=print, now=None):
             for k, t in found.items():
                 if allowed(t):
                     sounds.setdefault(k, {}).update(id=k, name=t["name"], artist=t["artist"], genres=t.get("genres") or [],
-                                                    url=t["clip"]["previewUrl"], countries=t["countries"], seen=stamp)
+                                                    url=t["clip"]["previewUrl"], countries=t["countries"], trend=trend(t["ranks"]), seen=stamp)
             data["sounds"] = sounds = {k: s for k, s in sounds.items() if _age_days(s["seen"], now) <= KEEP_DAYS}
             if len({c for t in found.values() for c in t["countries"]}) >= len(COUNTRIES) / 2:   # mostly failed: ask again next run
                 data["at"] = stamp
@@ -288,7 +302,7 @@ def score(s, plan, ref):
         return None
     lively = (m["busy"] - ref["busy"]["mid"]) / ref["busy"]["spread"]
     return (-far + 1.2 * rise + 0.25 * mood(plan) * max(-2.0, min(2.0, lively))
-            + 0.3 * bool(set(s["countries"]) & set(HOME)) + 0.15 * bool(VIBE.search(f"{s['name']} {s['artist']}")))
+            + TREND_W * s.get("trend", 0) + 0.15 * bool(VIBE.search(f"{s['name']} {s['artist']}")))
 
 
 def ranked(sounds, plan, ref, skip=(), now=None):

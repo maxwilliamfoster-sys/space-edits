@@ -44,6 +44,23 @@ class Labels(unittest.TestCase):
         self.assertEqual(got["1"]["countries"], ["IE", "US"])
 
 
+class Trending(unittest.TestCase):
+    def test_home_chart_places_count_most_and_every_country_is_remembered_once(self):
+        top_uk, low_uk, top_far = ts.trend({"GB": 1}), ts.trend({"GB": 90}), ts.trend({"VN": 1})
+        self.assertGreater(top_uk, top_far)
+        self.assertGreater(top_far, low_uk)
+        self.assertEqual((ts.trend({}), ts.trend({c: 1 for c in ts.COUNTRIES})), (0.0, 1.0))
+        got = ts.charts(lambda cc: [{**chart_track(), "rank": 7}, {**chart_track(), "rank": 9}], ("GB", "US"), log=lambda *_: None)
+        self.assertEqual(got["1"]["ranks"], {"GB": 7, "US": 7})
+        self.assertEqual(got["1"]["countries"], ["GB", "US"])
+
+    def test_the_higher_charting_sound_wins_but_only_if_it_fits(self):
+        plan = {"P": 0.5, "T0": 0.6, "total_beats": 40, "shots": [{"beats": 30}, {"beats": 10}], "hook": "", "texts": []}
+        S = {"1": {**sound(1), "trend": 0.1}, "2": {**sound(2), "trend": 0.9}, "3": {**sound(3, far=5), "trend": 1.0}}
+        with mock.patch.object(ts, "_read", return_value={}):
+            self.assertEqual([s["id"] for _, s in ts.ranked(S, plan, REF, now=NOW)], ["2", "1"])
+
+
 class Listening(unittest.TestCase):
     def clicks(self, per, first, secs=40):
         rng = np.random.default_rng(1)
