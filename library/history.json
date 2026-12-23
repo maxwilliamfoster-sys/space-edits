@@ -4505,6 +4505,79 @@
    "assets": [
     "sizes_dwarfs"
    ]
+  },
+  {
+   "id": "20261223_1826",
+   "seed": 1826,
+   "template": "roman",
+   "music": "vozes da natureza & Sons da Natureza & Nature in the world & sublime vocal - Moment of Peace",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_galcen",
+    "roman_abell",
+    "roman_fornax",
+    "roman_abell",
+    "roman_carina",
+    "roman_fornax",
+    "roman_galcen",
+    "roman_fornax",
+    "roman_galcen",
+    "roman_fornax",
+    "roman_galcen",
+    "roman_carina",
+    "roman_lmc"
+   ]
+  },
+  {
+   "id": "20261223_1829",
+   "seed": 1829,
+   "template": "sizes",
+   "music": "Anna Dager & Hanna Ekstr\u00f6m - Hesitancy",
+   "qc": true,
+   "assets": [
+    "sizes_home"
+   ]
+  },
+  {
+   "id": "20261223_1836",
+   "seed": 1836,
+   "template": "sizes",
+   "music": "vozes da natureza & Paiakan Spirit - Extraordinary Flute",
+   "qc": true,
+   "assets": [
+    "sizes_home"
+   ]
+  },
+  {
+   "id": "20261223_1839",
+   "seed": 1839,
+   "template": "sizes",
+   "music": "Anna Dager & Hanna Ekstr\u00f6m - Hesitancy",
+   "qc": true,
+   "assets": [
+    "sizes_giants"
+   ]
+  },
+  {
+   "id": "20261223_1844",
+   "seed": 1844,
+   "template": "sizes",
+   "music": "Anna Dager & Hanna Ekstr\u00f6m - Hesitancy",
+   "qc": true,
+   "assets": [
+    "sizes_giants"
+   ]
+  },
+  {
+   "id": "20261223_1847",
+   "seed": 1847,
+   "template": "sizes",
+   "music": "Teesa - Open",
+   "qc": true,
+   "assets": [
+    "sizes_worlds"
+   ]
   }
  ],
  "usage": {
@@ -4829,20 +4902,21 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 57,
+  "roman_abell": 59,
   "roman_orion": 42,
   "earth_rise": 9,
-  "roman_carina": 47,
-  "roman_lmc": 31,
-  "roman_galcen": 47,
-  "earth_marble": 13,
-  "roman_fornax": 28,
+  "roman_carina": 49,
+  "roman_lmc": 32,
+  "roman_galcen": 51,
+  "earth_marble": 14,
+  "roman_fornax": 32,
   "sizes_planets": 1,
-  "sizes_giants": 2,
-  "sizes_home": 3,
+  "sizes_giants": 4,
+  "sizes_home": 5,
   "sizes_stars": 1,
   "sizes_rocks": 1,
   "sizes_small": 1,
-  "sizes_dwarfs": 1
+  "sizes_dwarfs": 1,
+  "sizes_worlds": 1
  }
 }

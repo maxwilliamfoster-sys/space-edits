@@ -5016,5 +5016,51 @@
   "narrated": true,
   "clean": false,
   "sound": "7576810513436428304"
+ },
+ {
+  "id": "20261223_1826",
+  "t": "2026-12-23T21:34:39+00:00",
+  "template": "roman",
+  "music": "vozes da natureza & Sons da Natureza & Nature in the world & sublime vocal - Moment of Peace",
+  "hook": "Earth. Everyone you have ever known.",
+  "closer": "AND WE'VE ONLY JUST STARTED LOOKING",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   24893357451902976,
+   612500790078865409,
+   15825642449596482545,
+   4387901302164684792,
+   14475361815880329412,
+   14330569814644934856
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7573330551328622609"
+ },
+ {
+  "id": "20261223_1847",
+  "t": "2026-12-23T21:34:57+00:00",
+  "template": "sizes",
+  "music": "Teesa - Open",
+  "hook": "The Moon is bigger than Pluto",
+  "closer": "13 CERES FIT ACROSS EARTH",
+  "assets": [
+   "sizes_worlds"
+  ],
+  "windows": [],
+  "hashes": [
+   29396956810842112,
+   106406844829696,
+   211984623611904,
+   211709876764672,
+   106260779237376,
+   247281735434240
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7657677538592294928"
  }
 ]
