@@ -52,8 +52,32 @@ One main test at a time. Write the test here before it starts; judge it only by 
   range 347-762). Metric: views at 72 h+. Min 10 Roman videos past 72 h, max 30.
 - Win rule: Roman median at least 20% above 652 (so 783+). Under 652 = didn't work; in between = no difference.
   Whatever the result, the format stays Max's call: the review only reports it.
+- 2026-12-23 (autopilot): not judged yet. Since the 15-17 Dec TikTok dip is left out, only 6 Roman posts from
+  18 Dec are past 72 h (median ~730 vs 652; needs 10). Confounds since then: the opener changed on 21 Dec
+  (8f1e5c0), size ladders took about 1 post in 4 from 21 Dec (d237759, so "Sizes stays off" above is out of
+  date), and TikTok sounds replaced our music on most Roman posts from 22 Dec (c622cdb). Judge it at the
+  next review on posts from 18 Dec with the 21-22 Dec changes marked.
 
-## Queued next: space-60fps (autopilot review 2026-12-13; starts only after space-roman is judged)
+## Queued first: space-skyview, "the sky from Earth" (autopilot review 2026-12-23; stage 4 rethink)
+- Why: stuck at stage 4 (6 weeks without a new high, 6 tests in a row with no winner, likes median 0).
+  Every test so far changed how we show a telescope picture. This one changes the promise: what YOU would
+  see from the ground. Fresh breakout @space.landingg (470K followers, active daily) posts 62 s videos of
+  a real night scene from the ground with a space event growing in the sky ("If the Milky Way's black hole
+  turned into a quasar" 65K; "April 13, 2029: Asteroid Apophis flies past Earth" 176K), with small
+  dated captions and ambient sound, no voice.
+- What (our own build, nothing of theirs): a real ground-level night-sky time-lapse from ESO's public
+  video archive (CC BY 4.0, credit on screen; no identifiable people, no ESO logo), with a real object
+  drawn into the sky at its true apparent size or brightness: Apophis on 13 Apr 2029, Andromeda as big as
+  it really is, Saturn at the Moon's distance, Betelgeuse going supernova. Facts from NASA/JPL/ESA only;
+  "what if" ones say so on screen. Kept from what we have: named real targets, sizes and distances, the
+  TikTok sound route. Length about 30-62 s (1 min+ reaches TikTok's payout length).
+- Variable: format. About 1 post in 3 is skyview, the rest the current default. Seeded arm, logged.
+- Metric: views at 72 h (average watch and likes as support). Min 10 per arm, max 30. Win: skyview
+  median 20% above the other formats posted on the same dates.
+- Starts only after space-roman and space-sizes are judged, so no third format joins two open ones.
+  Build on a side branch with a never-posted sample render and a kit check first.
+
+## Queued after space-skyview: space-60fps (autopilot review 2026-12-13)
 - Why: the fastest-growing space account found today, @astromaroo (1.1M followers, +561K in weeks), posts
   ultra-smooth "120/360 FPS" space edits of 7-19 s; its "360 FPS" posts got 101.9M and 141.7M views.
   Our renders are 30 fps.
