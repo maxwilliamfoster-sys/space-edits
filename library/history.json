@@ -4442,6 +4442,69 @@
    "assets": [
     "sizes_small"
    ]
+  },
+  {
+   "id": "20261223_1749",
+   "seed": 1749,
+   "template": "roman",
+   "music": "\u306e\u308b - under the snowy sky",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_carina",
+    "roman_orion",
+    "roman_abell",
+    "roman_carina",
+    "roman_abell",
+    "roman_orion",
+    "roman_abell",
+    "roman_carina",
+    "roman_abell",
+    "roman_galcen",
+    "roman_carina",
+    "roman_galcen",
+    "roman_fornax"
+   ]
+  },
+  {
+   "id": "20261223_1782",
+   "seed": 1782,
+   "template": "sizes",
+   "music": "Anna Dager & Hanna Ekstr\u00f6m - Hesitancy",
+   "qc": true,
+   "assets": [
+    "sizes_giants"
+   ]
+  },
+  {
+   "id": "20261223_1799",
+   "seed": 1799,
+   "template": "sizes",
+   "music": "Anna Dager & Hanna Ekstr\u00f6m - Hesitancy",
+   "qc": true,
+   "assets": [
+    "sizes_home"
+   ]
+  },
+  {
+   "id": "20261223_1815",
+   "seed": 1815,
+   "template": "sizes",
+   "music": "rexlity - my dark fantasy dream",
+   "qc": true,
+   "assets": [
+    "sizes_home"
+   ]
+  },
+  {
+   "id": "20261223_1824",
+   "seed": 1824,
+   "template": "sizes",
+   "music": "rexlity - my dark fantasy dream",
+   "qc": true,
+   "assets": [
+    "sizes_dwarfs"
+   ]
   }
  ],
  "usage": {
@@ -4766,19 +4829,20 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 53,
-  "roman_orion": 40,
-  "earth_rise": 8,
-  "roman_carina": 43,
+  "roman_abell": 57,
+  "roman_orion": 42,
+  "earth_rise": 9,
+  "roman_carina": 47,
   "roman_lmc": 31,
-  "roman_galcen": 45,
+  "roman_galcen": 47,
   "earth_marble": 13,
-  "roman_fornax": 27,
+  "roman_fornax": 28,
   "sizes_planets": 1,
-  "sizes_giants": 1,
-  "sizes_home": 1,
+  "sizes_giants": 2,
+  "sizes_home": 3,
   "sizes_stars": 1,
   "sizes_rocks": 1,
-  "sizes_small": 1
+  "sizes_small": 1,
+  "sizes_dwarfs": 1
  }
 }

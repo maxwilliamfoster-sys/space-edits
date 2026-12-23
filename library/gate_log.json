@@ -4970,5 +4970,51 @@
   "narrated": true,
   "clean": false,
   "sound": "7618290246107760657"
+ },
+ {
+  "id": "20261223_1749",
+  "t": "2026-12-23T14:17:31+00:00",
+  "template": "roman",
+  "music": "\u306e\u308b - under the snowy sky",
+  "hook": "Everyone who loves you is on Earth",
+  "closer": "TELL SOMEONE YOU LOVE THEM",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   27135947242995952,
+   2342499045156996632,
+   13521398350020708,
+   16486826084123803642,
+   12534017830309256900,
+   8281663906781382848
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7315740140126685185"
+ },
+ {
+  "id": "20261223_1824",
+  "t": "2026-12-23T14:17:47+00:00",
+  "template": "sizes",
+  "music": "rexlity - my dark fantasy dream",
+  "hook": "Start at London, end at Earth",
+  "closer": "EARTH IS 255 LONDONS WIDE",
+  "assets": [
+   "sizes_dwarfs"
+  ],
+  "windows": [],
+  "hashes": [
+   58670423381408013,
+   4629736567142887693,
+   4611792416645582108,
+   2306054995045267470,
+   2306054719090460174,
+   3458976473744934663
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7576810513436428304"
  }
 ]
