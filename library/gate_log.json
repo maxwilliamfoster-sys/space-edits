@@ -5062,5 +5062,51 @@
   "narrated": true,
   "clean": false,
   "sound": "7657677538592294928"
+ },
+ {
+  "id": "20261224_1850",
+  "t": "2026-12-24T14:11:22+00:00",
+  "template": "roman",
+  "music": "JJUNE - \ubcf4\uace0\uc2f6\ub2e4",
+  "hook": "Every memory you have is on Earth",
+  "closer": "TELL SOMEONE YOU LOVE THEM",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   31657139056410848,
+   14474675583339991072,
+   14740670479409236168,
+   18139367826766857202,
+   13762715327104869392,
+   15736404969628680360
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7417720346835093521"
+ },
+ {
+  "id": "20261224_1871",
+  "t": "2026-12-24T14:11:34+00:00",
+  "template": "sizes",
+  "music": "vozes da natureza & Paiakan Spirit - Extraordinary Flute",
+  "hook": "Earth vs the biggest things nearby",
+  "closer": "1.3 MILLION EARTHS FIT IN THE SUN",
+  "assets": [
+   "sizes_giants"
+  ],
+  "windows": [],
+  "hashes": [
+   281598639157030912,
+   72163983602233344,
+   963686445056,
+   655388317696,
+   124180128335872,
+   264917616689152
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7707690533858543668"
  }
 ]

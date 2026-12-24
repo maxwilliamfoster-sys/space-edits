@@ -4578,6 +4578,39 @@
    "assets": [
     "sizes_worlds"
    ]
+  },
+  {
+   "id": "20261224_1850",
+   "seed": 1850,
+   "template": "roman",
+   "music": "JJUNE - \ubcf4\uace0\uc2f6\ub2e4",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_abell",
+    "roman_carina",
+    "roman_lmc",
+    "roman_abell",
+    "roman_carina",
+    "roman_galcen",
+    "roman_lmc",
+    "roman_abell",
+    "roman_lmc",
+    "roman_abell",
+    "roman_carina",
+    "roman_lmc",
+    "roman_fornax"
+   ]
+  },
+  {
+   "id": "20261224_1871",
+   "seed": 1871,
+   "template": "sizes",
+   "music": "vozes da natureza & Paiakan Spirit - Extraordinary Flute",
+   "qc": true,
+   "assets": [
+    "sizes_giants"
+   ]
   }
  ],
  "usage": {
@@ -4902,16 +4935,16 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 59,
+  "roman_abell": 63,
   "roman_orion": 42,
-  "earth_rise": 9,
-  "roman_carina": 49,
-  "roman_lmc": 32,
-  "roman_galcen": 51,
+  "earth_rise": 10,
+  "roman_carina": 52,
+  "roman_lmc": 36,
+  "roman_galcen": 52,
   "earth_marble": 14,
-  "roman_fornax": 32,
+  "roman_fornax": 33,
   "sizes_planets": 1,
-  "sizes_giants": 4,
+  "sizes_giants": 5,
   "sizes_home": 5,
   "sizes_stars": 1,
   "sizes_rocks": 1,
