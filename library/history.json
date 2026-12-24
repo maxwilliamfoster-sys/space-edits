@@ -4611,6 +4611,29 @@
    "assets": [
     "sizes_giants"
    ]
+  },
+  {
+   "id": "20261224_1875",
+   "seed": 1875,
+   "template": "roman",
+   "music": "Jhonatan Rodrigues & Piano Sky & Dee Piano - Moment Of Reflection",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_orion",
+    "roman_abell",
+    "roman_orion",
+    "roman_galcen",
+    "roman_abell",
+    "roman_orion",
+    "roman_abell",
+    "roman_galcen",
+    "roman_carina",
+    "roman_galcen",
+    "roman_carina",
+    "roman_abell",
+    "roman_lmc"
+   ]
   }
  ],
  "usage": {
@@ -4935,13 +4958,13 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 63,
-  "roman_orion": 42,
+  "roman_abell": 67,
+  "roman_orion": 45,
   "earth_rise": 10,
-  "roman_carina": 52,
-  "roman_lmc": 36,
-  "roman_galcen": 52,
-  "earth_marble": 14,
+  "roman_carina": 54,
+  "roman_lmc": 37,
+  "roman_galcen": 55,
+  "earth_marble": 15,
   "roman_fornax": 33,
   "sizes_planets": 1,
   "sizes_giants": 5,

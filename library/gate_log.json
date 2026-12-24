@@ -1,39 +1,5 @@
 [
  {
-  "id": "20261020_0040",
-  "t": "2026-10-20T22:11:06+00:00",
-  "template": "nebulae",
-  "music": "Cut and Run",
-  "hook": "You are smaller than you think.",
-  "closer": "ALL OF HISTORY HAPPENED ON ONE SPECK",
-  "assets": [
-   "weic2620a",
-   "potm2604a",
-   "potm2407a",
-   "weic2615b",
-   "weic2615b",
-   "heic1711b"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    80
-   ],
-   [
-    "earth_exp65",
-    1962
-   ]
-  ],
-  "hashes": [
-   16168178814123769986,
-   17506051390071947440,
-   13889374895809818876,
-   141288323212532,
-   16208719976531556592,
-   1758373554574758032
-  ]
- },
- {
   "id": "20261021_0073",
   "t": "2026-10-21T18:58:19+00:00",
   "template": "deep",
@@ -5108,5 +5074,28 @@
   "narrated": true,
   "clean": false,
   "sound": "7707690533858543668"
+ },
+ {
+  "id": "20261224_1875",
+  "t": "2026-12-24T21:23:24+00:00",
+  "template": "roman",
+  "music": "Jhonatan Rodrigues & Piano Sky & Dee Piano - Moment Of Reflection",
+  "hook": "Every love story happened on Earth",
+  "closer": "LOOK UP TONIGHT",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   29397025798750208,
+   18084478051782550760,
+   9660468352867917920,
+   16483967178756114632,
+   16209757846283542724,
+   1218338537509758052
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7539149620821362689"
  }
 ]
