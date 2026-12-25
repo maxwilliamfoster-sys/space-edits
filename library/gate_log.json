@@ -1,72 +1,5 @@
 [
  {
-  "id": "20261021_0073",
-  "t": "2026-10-21T18:58:19+00:00",
-  "template": "deep",
-  "music": "Dreams Become Real",
-  "hook": "Earth is not the main character.",
-  "closer": "EVERYTHING YOU LOVE IS ON ONE SPECK",
-  "assets": [
-   "potw2502a",
-   "potm2608a",
-   "potm2607b",
-   "potm2607b",
-   "heic1711a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    1876
-   ],
-   [
-    "sdo_year6",
-    34
-   ]
-  ],
-  "hashes": [
-   13962226281667362817,
-   9150958982354209104,
-   16204172378981854460,
-   5322403715690055144,
-   8133712861126983680,
-   215504279044096
-  ]
- },
- {
-  "id": "20261021_0075",
-  "t": "2026-10-21T18:59:33+00:00",
-  "template": "nebulae",
-  "music": "Rite of Passage",
-  "hook": "You are smaller than you think.",
-  "closer": "EVERYTHING YOU LOVE IS ON ONE SPECK",
-  "assets": [
-   "heic2204c",
-   "potw2444a",
-   "potm2305a",
-   "heic2502b",
-   "heic2502b",
-   "heic1417a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    2344
-   ],
-   [
-    "earth_exp65",
-    2070
-   ]
-  ],
-  "hashes": [
-   36276052930129920,
-   27127358917968900,
-   17938101681394933976,
-   1610612736,
-   1073793986119336448,
-   224300372066304
-  ]
- },
- {
   "id": "20261021_0077",
   "t": "2026-10-21T19:01:17+00:00",
   "template": "deep",
@@ -5097,5 +5030,51 @@
   "narrated": false,
   "clean": false,
   "sound": "7539149620821362689"
+ },
+ {
+  "id": "20261225_1877",
+  "t": "2026-12-25T14:11:14+00:00",
+  "template": "roman",
+  "music": "\u00d8neheart - apathy",
+  "hook": "Your whole story is set on Earth",
+  "closer": "ALL OF THIS, AND WE FOUND EACH OTHER",
+  "assets": [
+   "roman_orion"
+  ],
+  "windows": [],
+  "hashes": [
+   29405339242725600,
+   14027754949409166316,
+   16781750049412792520,
+   17937405435329427584,
+   18343140386739896448,
+   18444624700370101956
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7154549010106173442"
+ },
+ {
+  "id": "20261225_1889",
+  "t": "2026-12-25T14:11:28+00:00",
+  "template": "sizes",
+  "music": "idylla - Incandescent",
+  "hook": "Mars is only half of Earth",
+  "closer": "1,300 EARTHS FIT INSIDE JUPITER",
+  "assets": [
+   "sizes_planets"
+  ],
+  "windows": [],
+  "hashes": [
+   22641557369792516,
+   27009844523084,
+   31562509873228,
+   53811379990732,
+   27147149277380,
+   132700262573766
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7240357388736792578"
  }
 ]

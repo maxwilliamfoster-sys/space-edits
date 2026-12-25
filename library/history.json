@@ -4634,6 +4634,39 @@
     "roman_abell",
     "roman_lmc"
    ]
+  },
+  {
+   "id": "20261225_1877",
+   "seed": 1877,
+   "template": "roman",
+   "music": "\u00d8neheart - apathy",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_galcen",
+    "roman_abell",
+    "roman_lmc",
+    "roman_galcen",
+    "roman_lmc",
+    "roman_galcen",
+    "roman_lmc",
+    "roman_galcen",
+    "roman_abell",
+    "roman_carina",
+    "roman_galcen",
+    "roman_carina",
+    "roman_orion"
+   ]
+  },
+  {
+   "id": "20261225_1889",
+   "seed": 1889,
+   "template": "sizes",
+   "music": "idylla - Incandescent",
+   "qc": true,
+   "assets": [
+    "sizes_planets"
+   ]
   }
  ],
  "usage": {
@@ -4958,15 +4991,15 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 67,
-  "roman_orion": 45,
-  "earth_rise": 10,
-  "roman_carina": 54,
-  "roman_lmc": 37,
-  "roman_galcen": 55,
+  "roman_abell": 69,
+  "roman_orion": 46,
+  "earth_rise": 11,
+  "roman_carina": 56,
+  "roman_lmc": 40,
+  "roman_galcen": 60,
   "earth_marble": 15,
   "roman_fornax": 33,
-  "sizes_planets": 1,
+  "sizes_planets": 2,
   "sizes_giants": 5,
   "sizes_home": 5,
   "sizes_stars": 1,
