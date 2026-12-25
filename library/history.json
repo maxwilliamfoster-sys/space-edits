@@ -4667,6 +4667,29 @@
    "assets": [
     "sizes_planets"
    ]
+  },
+  {
+   "id": "20261225_1891",
+   "seed": 1891,
+   "template": "roman",
+   "music": "\u9b4f\u4e1c\u660e - \u751f\u5982\u590f\u82b1",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_carina",
+    "roman_abell",
+    "roman_lmc",
+    "roman_carina",
+    "roman_abell",
+    "roman_galcen",
+    "roman_carina",
+    "roman_lmc",
+    "roman_abell",
+    "roman_lmc",
+    "roman_carina",
+    "roman_lmc",
+    "roman_fornax"
+   ]
   }
  ],
  "usage": {
@@ -4991,14 +5014,14 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 69,
+  "roman_abell": 72,
   "roman_orion": 46,
-  "earth_rise": 11,
-  "roman_carina": 56,
-  "roman_lmc": 40,
-  "roman_galcen": 60,
+  "earth_rise": 12,
+  "roman_carina": 60,
+  "roman_lmc": 44,
+  "roman_galcen": 61,
   "earth_marble": 15,
-  "roman_fornax": 33,
+  "roman_fornax": 34,
   "sizes_planets": 2,
   "sizes_giants": 5,
   "sizes_home": 5,

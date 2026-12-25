@@ -1,38 +1,5 @@
 [
  {
-  "id": "20261021_0077",
-  "t": "2026-10-21T19:01:17+00:00",
-  "template": "deep",
-  "music": "Impact Prelude",
-  "hook": "How small are you? Watch this.",
-  "closer": "EVERYTHING YOU LOVE IS ON ONE SPECK",
-  "assets": [
-   "heic1919b",
-   "potm2604b",
-   "heic1901b",
-   "heic1901b",
-   "potm2312a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    696
-   ],
-   [
-    "sdo_flare",
-    42
-   ]
-  ],
-  "hashes": [
-   16667203161497010181,
-   15916531289531937000,
-   16767733471093257456,
-   482917482496,
-   80103022337048,
-   883963849640509733
-  ]
- },
- {
   "id": "20261021_0079",
   "t": "2026-10-21T19:04:15+00:00",
   "template": "tour",
@@ -5076,5 +5043,28 @@
   "narrated": true,
   "clean": false,
   "sound": "7240357388736792578"
+ },
+ {
+  "id": "20261225_1891",
+  "t": "2026-12-25T21:25:55+00:00",
+  "template": "roman",
+  "music": "\u9b4f\u4e1c\u660e - \u751f\u5982\u590f\u82b1",
+  "hook": "Your first love is still on Earth",
+  "closer": "TELL SOMEONE YOU LOVE THEM",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   29387747056681200,
+   15042839361590781171,
+   8948763391686639809,
+   18446355424648919040,
+   4106434553031221257,
+   18043233072572842152
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7411128746125756417"
  }
 ]
