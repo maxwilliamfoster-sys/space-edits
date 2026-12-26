@@ -4690,6 +4690,49 @@
     "roman_lmc",
     "roman_fornax"
    ]
+  },
+  {
+   "id": "20261226_1894",
+   "seed": 1894,
+   "template": "roman",
+   "music": "Johannes Bornl\u00f6f - Luxe",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_fornax",
+    "roman_abell",
+    "roman_galcen",
+    "roman_abell",
+    "roman_orion",
+    "roman_fornax",
+    "roman_abell",
+    "roman_fornax",
+    "roman_galcen",
+    "roman_orion",
+    "roman_abell",
+    "roman_orion",
+    "roman_lmc"
+   ]
+  },
+  {
+   "id": "20261226_1902",
+   "seed": 1902,
+   "template": "sizes",
+   "music": "Adri\u00e1n Berenguer - Kaleidoscope",
+   "qc": true,
+   "assets": [
+    "sizes_dwarfs"
+   ]
+  },
+  {
+   "id": "20261226_1906",
+   "seed": 1906,
+   "template": "sizes",
+   "music": "Adri\u00e1n Berenguer - Kaleidoscope",
+   "qc": true,
+   "assets": [
+    "sizes_stars"
+   ]
   }
  ],
  "usage": {
@@ -5014,21 +5057,21 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 72,
-  "roman_orion": 46,
+  "roman_abell": 76,
+  "roman_orion": 49,
   "earth_rise": 12,
   "roman_carina": 60,
-  "roman_lmc": 44,
-  "roman_galcen": 61,
-  "earth_marble": 15,
-  "roman_fornax": 34,
+  "roman_lmc": 45,
+  "roman_galcen": 63,
+  "earth_marble": 16,
+  "roman_fornax": 37,
   "sizes_planets": 2,
   "sizes_giants": 5,
   "sizes_home": 5,
-  "sizes_stars": 1,
+  "sizes_stars": 2,
   "sizes_rocks": 1,
   "sizes_small": 1,
-  "sizes_dwarfs": 1,
+  "sizes_dwarfs": 2,
   "sizes_worlds": 1
  }
 }

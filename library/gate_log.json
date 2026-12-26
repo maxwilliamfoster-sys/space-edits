@@ -1,69 +1,5 @@
 [
  {
-  "id": "20261021_0079",
-  "t": "2026-10-21T19:04:15+00:00",
-  "template": "tour",
-  "music": "Windswept",
-  "hook": "This is how big the universe really is.",
-  "closer": "AND WE ARE ONE TINY ROCK",
-  "assets": [
-   "heic1914b",
-   "potm2401a",
-   "weic2407b",
-   "heic1811a",
-   "heic1811a",
-   "weic2305a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    616
-   ]
-  ],
-  "hashes": [
-   16157997306118464639,
-   331235441254099054,
-   247157263171584,
-   13717921134280704,
-   1978063780839425,
-   252318011209324552
-  ]
- },
- {
-  "id": "20261021_0093",
-  "t": "2026-10-21T19:06:12+00:00",
-  "template": "nebulae",
-  "music": "Long Time Coming",
-  "hook": "Earth is not the main character.",
-  "closer": "YOU ARE SMALLER THAN YOU THINK",
-  "assets": [
-   "potw2439a",
-   "heic1707b",
-   "heic2108b",
-   "weic2420c",
-   "weic2420c",
-   "weic2418a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    368
-   ],
-   [
-    "earth_exp65",
-    460
-   ]
-  ],
-  "hashes": [
-   17357111420473311308,
-   54307974370883825,
-   17361782147639822030,
-   1131338997308,
-   4606083989504,
-   5922463131238179601
-  ]
- },
- {
   "id": "20261021_0095",
   "t": "2026-10-21T19:09:26+00:00",
   "template": "tour",
@@ -5066,5 +5002,51 @@
   "narrated": false,
   "clean": false,
   "sound": "7411128746125756417"
+ },
+ {
+  "id": "20261226_1894",
+  "t": "2026-12-26T13:36:26+00:00",
+  "template": "roman",
+  "music": "Johannes Bornl\u00f6f - Luxe",
+  "hook": "Everyone who ever lived was on Earth",
+  "closer": "ALL OF THIS, AND WE FOUND EACH OTHER",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   30522925705592832,
+   6368214799981399268,
+   5059900716273393762,
+   14465790891332255968,
+   16492362705191213660,
+   2515367464360007888
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7613504369306044432"
+ },
+ {
+  "id": "20261226_1906",
+  "t": "2026-12-26T13:36:40+00:00",
+  "template": "sizes",
+  "music": "Adri\u00e1n Berenguer - Kaleidoscope",
+  "hook": "Our Sun next to the giant stars",
+  "closer": "OUR SUN IS A DOT NEXT TO ANTARES",
+  "assets": [
+   "sizes_stars"
+  ],
+  "windows": [],
+  "hashes": [
+   27145260210589696,
+   576584932431757312,
+   576523394270363648,
+   288292742167027712,
+   288292743241269248,
+   288354556275851264
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "6799249427404949505"
  }
 ]
