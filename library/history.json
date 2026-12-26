@@ -4733,6 +4733,29 @@
    "assets": [
     "sizes_stars"
    ]
+  },
+  {
+   "id": "20261226_1909",
+   "seed": 1909,
+   "template": "roman",
+   "music": "Table Etiquette - Just Say It",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_fornax",
+    "roman_lmc",
+    "roman_galcen",
+    "roman_abell",
+    "roman_galcen",
+    "roman_abell",
+    "roman_fornax",
+    "roman_galcen",
+    "roman_abell",
+    "roman_galcen",
+    "roman_abell",
+    "roman_lmc",
+    "roman_orion"
+   ]
   }
  ],
  "usage": {
@@ -5057,14 +5080,14 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 76,
-  "roman_orion": 49,
+  "roman_abell": 80,
+  "roman_orion": 50,
   "earth_rise": 12,
   "roman_carina": 60,
-  "roman_lmc": 45,
-  "roman_galcen": 63,
-  "earth_marble": 16,
-  "roman_fornax": 37,
+  "roman_lmc": 47,
+  "roman_galcen": 67,
+  "earth_marble": 17,
+  "roman_fornax": 39,
   "sizes_planets": 2,
   "sizes_giants": 5,
   "sizes_home": 5,
