@@ -1,69 +1,5 @@
 [
  {
-  "id": "20261021_0097",
-  "t": "2026-10-21T19:12:06+00:00",
-  "template": "tour",
-  "music": "Rite of Passage",
-  "hook": "How small are you? Watch this.",
-  "closer": "ALL OF HISTORY HAPPENED ON ONE SPECK",
-  "assets": [
-   "heic2312b",
-   "potm2303a",
-   "potm2311a",
-   "weic2608c",
-   "weic2608c",
-   "weic2429a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    1350
-   ]
-  ],
-  "hashes": [
-   7884408154731874291,
-   6764405726390016,
-   871508617569288320,
-   208037478400,
-   61036934598848516,
-   54535811324516376
-  ]
- },
- {
-  "id": "20261021_0106",
-  "t": "2026-10-21T19:15:36+00:00",
-  "template": "nebulae",
-  "music": "Call to Adventure",
-  "hook": "This is how big the universe really is.",
-  "closer": "ALL OF HISTORY HAPPENED ON ONE SPECK",
-  "assets": [
-   "weic2326a",
-   "heic1909b",
-   "heic1805a",
-   "weic2612b",
-   "weic2612b",
-   "potm2606b"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    1744
-   ],
-   [
-    "earth_exp65",
-    2448
-   ]
-  ],
-  "hashes": [
-   17361219844266033152,
-   18358754420639449312,
-   9278242550239490056,
-   1879181071,
-   1034818682880,
-   18137544650800188
-  ]
- },
- {
   "id": "20261021_0110",
   "t": "2026-10-21T19:18:24+00:00",
   "template": "nebulae",
@@ -5041,5 +4977,51 @@
   "narrated": false,
   "clean": false,
   "sound": "6773561679264352257"
+ },
+ {
+  "id": "20261227_1912",
+  "t": "2026-12-27T13:45:19+00:00",
+  "template": "roman",
+  "music": "Wijk - Divergence",
+  "hook": "Your mum, your mates: all on Earth",
+  "closer": "YOU ARE MADE OF THIS",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   27145225985064960,
+   15616286260673793124,
+   11299772755828448092,
+   8710226631453634802,
+   18010986659955403976,
+   17650840462371618952
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7129713969362634753"
+ },
+ {
+  "id": "20261227_1915",
+  "t": "2026-12-27T13:45:32+00:00",
+  "template": "sizes",
+  "music": "Slow Waters - Slow Atmosphere",
+  "hook": "Pluto is smaller than our Moon",
+  "closer": "EARTH IS 255 LONDONS WIDE",
+  "assets": [
+   "sizes_dwarfs"
+  ],
+  "windows": [],
+  "hashes": [
+   29388229710457089,
+   53192636305665,
+   107793678593,
+   211985831637763,
+   211984623735298,
+   211960461526534
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7603837807569799184"
  }
 ]
