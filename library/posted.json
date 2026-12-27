@@ -1854,9 +1854,11 @@
   "due": "2026-12-27T17:00:00Z",
   "file": "space_20261225_1891.mp4",
   "mode": "own",
-  "status": "scheduled",
+  "status": "sent",
   "via": "zernio",
-  "sound": "7411128746125756417"
+  "sound": "7411128746125756417",
+  "sent_at": "2026-12-27T17:02:34.575Z",
+  "link": "https://www.tiktok.com/@mcfiddler.bob/video/7724030198609480999"
  },
  "20261226_1894": {
   "post": "6b2fc2d770dc0c62a17afb1e",
@@ -1902,5 +1904,14 @@
   "status": "scheduled",
   "via": "zernio",
   "sound": "7603837807569799184"
+ },
+ "20261227_1917": {
+  "post": "6b317a30809b21cc6413ea63",
+  "due": "2026-12-29T17:00:00Z",
+  "file": "space_20261227_1917.mp4",
+  "mode": "own",
+  "status": "scheduled",
+  "via": "zernio",
+  "sound": "7192599522734786561"
  }
 }

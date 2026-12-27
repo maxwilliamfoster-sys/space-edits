@@ -1,39 +1,5 @@
 [
  {
-  "id": "20261021_0110",
-  "t": "2026-10-21T19:18:24+00:00",
-  "template": "nebulae",
-  "music": "Gathering Darkness",
-  "hook": "Earth is not the main character.",
-  "closer": "ALL OF HISTORY HAPPENED ON ONE SPECK",
-  "assets": [
-   "potw2503a",
-   "weic2407a",
-   "weic2420b",
-   "potm2301b",
-   "potm2301b",
-   "heic1816b"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    2282
-   ],
-   [
-    "earth_exp65",
-    272
-   ]
-  ],
-  "hashes": [
-   5667453056128650248,
-   14452194913367407734,
-   4656783831670685844,
-   1082163392,
-   139183783936,
-   9109362005362081792
-  ]
- },
- {
   "id": "20261021_0121",
   "t": "2026-10-21T19:21:37+00:00",
   "template": "classic",
@@ -5023,5 +4989,28 @@
   "narrated": true,
   "clean": false,
   "sound": "7603837807569799184"
+ },
+ {
+  "id": "20261227_1917",
+  "t": "2026-12-27T20:51:01+00:00",
+  "template": "roman",
+  "music": "Ihor Vitsinskyy - A Lonely Heart",
+  "hook": "Everyone you love lives on Earth",
+  "closer": "SEND THIS TO SOMEONE YOU'D LOOK UP WITH",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   29396957079273472,
+   17580927015030153440,
+   9260531270211936272,
+   16196845112467187904,
+   16493484352192176328,
+   1211732671649031268
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7192599522734786561"
  }
 ]
