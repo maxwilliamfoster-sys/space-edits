@@ -1,77 +1,5 @@
 [
  {
-  "id": "20261021_0121",
-  "t": "2026-10-21T19:21:37+00:00",
-  "template": "classic",
-  "music": "Evening of Chaos",
-  "hook": "Zoom out. Keep zooming out.",
-  "closer": "EVERYTHING YOU LOVE IS ON ONE SPECK",
-  "assets": [
-   "weic2606a",
-   "weic2427b",
-   "weic2427b",
-   "heic1615a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    1426
-   ],
-   [
-    "earth_exp65",
-    2422
-   ],
-   [
-    "mercury_transit",
-    36
-   ]
-  ],
-  "hashes": [
-   17363905413596053504,
-   1934721582946173297,
-   1620099324,
-   206963736576,
-   304338698240,
-   119907368574976
-  ]
- },
- {
-  "id": "20261022_0141",
-  "t": "2026-10-22T00:11:17+00:00",
-  "template": "classic",
-  "music": "Epic Unease",
-  "hook": "Zoom out. Keep zooming out.",
-  "closer": "ALL OF HISTORY HAPPENED ON ONE SPECK",
-  "assets": [
-   "weic2214b",
-   "heic1819b",
-   "heic1819b",
-   "potm2503a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    2234
-   ],
-   [
-    "earth_exp65",
-    2016
-   ],
-   [
-    "sdo_year6",
-    300
-   ]
-  ],
-  "hashes": [
-   9291138115606462464,
-   8125357904776240372,
-   27295315524638720,
-   8936493189120,
-   16181636290314563824,
-   9286634218504903136
-  ]
- },
- {
   "id": "20261022_0142",
   "t": "2026-10-22T00:15:17+00:00",
   "template": "nebulae",
@@ -5012,5 +4940,51 @@
   "narrated": false,
   "clean": false,
   "sound": "7192599522734786561"
+ },
+ {
+  "id": "20261228_1919",
+  "t": "2026-12-28T17:03:55+00:00",
+  "template": "roman",
+  "music": "Park Bird - Unshifted",
+  "hook": "Every first kiss happened on Earth",
+  "closer": "WE ARE SO SMALL. AND IT'S BEAUTIFUL.",
+  "assets": [
+   "roman_orion"
+  ],
+  "windows": [],
+  "hashes": [
+   29397025798750208,
+   17937974748042289118,
+   15766689260774643994,
+   16049418090147013328,
+   18229722726601638128,
+   18444766022139634330
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "6828854375641778177"
+ },
+ {
+  "id": "20261228_1945",
+  "t": "2026-12-28T17:04:09+00:00",
+  "template": "sizes",
+  "music": "Adri\u00e1n Berenguer - Farewell",
+  "hook": "NASA's asteroids at real size",
+  "closer": "PHOBOS IS 200+ PITCHES WIDE",
+  "assets": [
+   "sizes_rocks"
+  ],
+  "windows": [],
+  "hashes": [
+   466246620764201152,
+   1010144202273644736,
+   868069431752818880,
+   578712759893018752,
+   1736138311736524928,
+   1157496327240679424
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "6928039117293668353"
  }
 ]

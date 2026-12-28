@@ -4812,6 +4812,39 @@
     "roman_abell",
     "roman_lmc"
    ]
+  },
+  {
+   "id": "20261228_1919",
+   "seed": 1919,
+   "template": "roman",
+   "music": "Park Bird - Unshifted",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_carina",
+    "roman_abell",
+    "roman_fornax",
+    "roman_lmc",
+    "roman_abell",
+    "roman_fornax",
+    "roman_carina",
+    "roman_abell",
+    "roman_carina",
+    "roman_lmc",
+    "roman_fornax",
+    "roman_lmc",
+    "roman_orion"
+   ]
+  },
+  {
+   "id": "20261228_1945",
+   "seed": 1945,
+   "template": "sizes",
+   "music": "Adri\u00e1n Berenguer - Farewell",
+   "qc": true,
+   "assets": [
+    "sizes_rocks"
+   ]
   }
  ],
  "usage": {
@@ -5136,19 +5169,19 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 86,
-  "roman_orion": 54,
+  "roman_abell": 89,
+  "roman_orion": 55,
   "earth_rise": 12,
-  "roman_carina": 64,
-  "roman_lmc": 50,
+  "roman_carina": 67,
+  "roman_lmc": 53,
   "roman_galcen": 75,
-  "earth_marble": 19,
-  "roman_fornax": 40,
+  "earth_marble": 20,
+  "roman_fornax": 43,
   "sizes_planets": 2,
   "sizes_giants": 5,
   "sizes_home": 5,
   "sizes_stars": 2,
-  "sizes_rocks": 1,
+  "sizes_rocks": 2,
   "sizes_small": 1,
   "sizes_dwarfs": 3,
   "sizes_worlds": 1
