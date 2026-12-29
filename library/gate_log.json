@@ -1,72 +1,5 @@
 [
  {
-  "id": "20261022_0199",
-  "t": "2026-10-22T15:03:14+00:00",
-  "template": "deep",
-  "music": "Mesmerize",
-  "hook": "How small are you? Watch this.",
-  "closer": "EVERYTHING YOU LOVE IS ON ONE SPECK",
-  "assets": [
-   "potw2443a",
-   "heic2201b",
-   "potm2305c",
-   "potm2305c",
-   "potm2507b"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    2194
-   ],
-   [
-    "sdo_flare",
-    44
-   ]
-  ],
-  "hashes": [
-   14456771203402563584,
-   540428624545710080,
-   4028402525493191906,
-   671088640,
-   4954259861608342790,
-   2694498487179032064
-  ]
- },
- {
-  "id": "20261022_0204",
-  "t": "2026-10-22T15:11:06+00:00",
-  "template": "nebulae",
-  "music": "Dark Fog",
-  "hook": "How small are you? Watch this.",
-  "closer": "YOU ARE SMALLER THAN YOU THINK",
-  "assets": [
-   "potw2518a",
-   "potw2431a",
-   "potm2208c",
-   "heic1903a",
-   "heic1903a",
-   "potm2606a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    768
-   ],
-   [
-    "earth_exp65",
-    1198
-   ]
-  ],
-  "hashes": [
-   18229710343455821824,
-   8710209004841529569,
-   17219778092876210380,
-   18013834451175093248,
-   12949243803886424664,
-   184279212734595712
-  ]
- },
- {
   "id": "20261022_0210",
   "t": "2026-10-22T15:14:21+00:00",
   "template": "nebulae",
@@ -4964,5 +4897,51 @@
   "narrated": true,
   "clean": false,
   "sound": "7557010246070421520"
+ },
+ {
+  "id": "20261229_1986",
+  "t": "2026-12-29T22:21:35+00:00",
+  "template": "roman",
+  "music": "Claudio Constantini - Softly",
+  "hook": "8 billion people. 1 tiny home.",
+  "closer": "AND WE'VE ONLY JUST STARTED LOOKING",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   29326657054572544,
+   11749100270343436464,
+   18014114805297766624,
+   17341273817920104514,
+   13319621118952798456,
+   9577020269407033553
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7418359111711426577"
+ },
+ {
+  "id": "20261229_1999",
+  "t": "2026-12-29T22:21:50+00:00",
+  "template": "sizes",
+  "music": "SymphoCat - Long Whale Song (Slowed + Reverb)",
+  "hook": "Dinosaur asteroid vs Everest",
+  "closer": "CERES IS 106 EVERESTS WIDE",
+  "assets": [
+   "sizes_small"
+  ],
+  "windows": [],
+  "hashes": [
+   139664571708762240,
+   72058197898444928,
+   72339922706497664,
+   72339922746894336,
+   216507998942527488,
+   217233281546977280
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7154203830077523970"
  }
 ]

@@ -4888,6 +4888,39 @@
    "assets": [
     "sizes_worlds"
    ]
+  },
+  {
+   "id": "20261229_1986",
+   "seed": 1986,
+   "template": "roman",
+   "music": "Claudio Constantini - Softly",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_abell",
+    "roman_orion",
+    "roman_abell",
+    "roman_carina",
+    "roman_orion",
+    "roman_fornax",
+    "roman_orion",
+    "roman_abell",
+    "roman_fornax",
+    "roman_orion",
+    "roman_carina",
+    "roman_fornax",
+    "roman_lmc"
+   ]
+  },
+  {
+   "id": "20261229_1999",
+   "seed": 1999,
+   "template": "sizes",
+   "music": "SymphoCat - Long Whale Song (Slowed + Reverb)",
+   "qc": true,
+   "assets": [
+    "sizes_small"
+   ]
   }
  ],
  "usage": {
@@ -5212,20 +5245,20 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 92,
-  "roman_orion": 58,
+  "roman_abell": 95,
+  "roman_orion": 62,
   "earth_rise": 12,
-  "roman_carina": 71,
-  "roman_lmc": 53,
+  "roman_carina": 73,
+  "roman_lmc": 54,
   "roman_galcen": 77,
-  "earth_marble": 21,
-  "roman_fornax": 44,
+  "earth_marble": 22,
+  "roman_fornax": 47,
   "sizes_planets": 2,
   "sizes_giants": 6,
   "sizes_home": 5,
   "sizes_stars": 2,
   "sizes_rocks": 2,
-  "sizes_small": 1,
+  "sizes_small": 2,
   "sizes_dwarfs": 3,
   "sizes_worlds": 2
  }
