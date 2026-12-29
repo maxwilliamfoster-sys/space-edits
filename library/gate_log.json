@@ -1,73 +1,5 @@
 [
  {
-  "id": "20261022_0142",
-  "t": "2026-10-22T00:15:17+00:00",
-  "template": "nebulae",
-  "music": "Eternal Hope",
-  "hook": "Zoom out. Keep zooming out.",
-  "closer": "AND WE ARE ONE TINY ROCK",
-  "assets": [
-   "weic2621a",
-   "potm2607a",
-   "potm2411a",
-   "weic2615b",
-   "weic2615b",
-   "potm2609a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    1276
-   ],
-   [
-    "earth_exp65",
-    92
-   ]
-  ],
-  "hashes": [
-   15902918613217050624,
-   4503738821381120,
-   17938111063893516480,
-   141288860083444,
-   16208719976531556592,
-   18034719210436308667
-  ]
- },
- {
-  "id": "20261022_0171",
-  "t": "2026-10-22T06:15:54+00:00",
-  "template": "nebulae",
-  "music": "Rite of Passage",
-  "hook": "How small are you? Watch this.",
-  "closer": "AND WE ARE ONE TINY ROCK",
-  "assets": [
-   "heic2106b",
-   "weic2603a",
-   "potw2515a",
-   "heic1919a",
-   "heic1919a",
-   "potw2527a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    1908
-   ],
-   [
-    "earth_exp65",
-    2082
-   ]
-  ],
-  "hashes": [
-   4084985623351394304,
-   13318451283828319897,
-   16329191197574885536,
-   17870283323150958592,
-   103884523010,
-   7126036937346445536
-  ]
- },
- {
   "id": "20261022_0199",
   "t": "2026-10-22T15:03:14+00:00",
   "template": "deep",
@@ -4986,5 +4918,51 @@
   "narrated": true,
   "clean": false,
   "sound": "6928039117293668353"
+ },
+ {
+  "id": "20261229_1947",
+  "t": "2026-12-29T15:23:04+00:00",
+  "template": "roman",
+  "music": "Paul Alan Morris - Little Sparrow",
+  "hook": "All 8 billion of us live here",
+  "closer": "SEND THIS TO SOMEONE YOU'D LOOK UP WITH",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   31578456868257792,
+   17887798511378923520,
+   17941488729255928000,
+   8998457007605346546,
+   15705143650740661448,
+   17653092262185828488
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7296811377686841345"
+ },
+ {
+  "id": "20261229_1984",
+  "t": "2026-12-29T15:23:22+00:00",
+  "template": "sizes",
+  "music": "NyKuo - Lost in the Clouds",
+  "hook": "From Ceres to Earth in 30 seconds",
+  "closer": "13 CERES FIT ACROSS EARTH",
+  "assets": [
+   "sizes_worlds"
+  ],
+  "windows": [],
+  "hashes": [
+   9277679529104651011,
+   9223399218498179587,
+   13849527923202,
+   154587016271362,
+   18911596839427,
+   9259537846417556225
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7557010246070421520"
  }
 ]

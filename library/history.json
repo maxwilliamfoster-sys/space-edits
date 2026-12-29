@@ -4845,6 +4845,49 @@
    "assets": [
     "sizes_rocks"
    ]
+  },
+  {
+   "id": "20261229_1947",
+   "seed": 1947,
+   "template": "roman",
+   "music": "Paul Alan Morris - Little Sparrow",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_galcen",
+    "roman_carina",
+    "roman_orion",
+    "roman_carina",
+    "roman_orion",
+    "roman_abell",
+    "roman_orion",
+    "roman_carina",
+    "roman_abell",
+    "roman_carina",
+    "roman_galcen",
+    "roman_abell",
+    "roman_fornax"
+   ]
+  },
+  {
+   "id": "20261229_1956",
+   "seed": 1956,
+   "template": "sizes",
+   "music": "NyKuo - Lost in the Clouds",
+   "qc": true,
+   "assets": [
+    "sizes_giants"
+   ]
+  },
+  {
+   "id": "20261229_1984",
+   "seed": 1984,
+   "template": "sizes",
+   "music": "NyKuo - Lost in the Clouds",
+   "qc": true,
+   "assets": [
+    "sizes_worlds"
+   ]
   }
  ],
  "usage": {
@@ -5169,21 +5212,21 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 89,
-  "roman_orion": 55,
+  "roman_abell": 92,
+  "roman_orion": 58,
   "earth_rise": 12,
-  "roman_carina": 67,
+  "roman_carina": 71,
   "roman_lmc": 53,
-  "roman_galcen": 75,
-  "earth_marble": 20,
-  "roman_fornax": 43,
+  "roman_galcen": 77,
+  "earth_marble": 21,
+  "roman_fornax": 44,
   "sizes_planets": 2,
-  "sizes_giants": 5,
+  "sizes_giants": 6,
   "sizes_home": 5,
   "sizes_stars": 2,
   "sizes_rocks": 2,
   "sizes_small": 1,
   "sizes_dwarfs": 3,
-  "sizes_worlds": 1
+  "sizes_worlds": 2
  }
 }
