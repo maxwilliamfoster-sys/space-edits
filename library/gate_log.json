@@ -1,73 +1,5 @@
 [
  {
-  "id": "20261022_0210",
-  "t": "2026-10-22T15:14:21+00:00",
-  "template": "nebulae",
-  "music": "Call to Adventure",
-  "hook": "You are smaller than you think.",
-  "closer": "AND YOU THOUGHT YOUR PROBLEMS WERE BIG",
-  "assets": [
-   "weic2506c",
-   "weic2520c",
-   "weic2208a",
-   "potm2607b",
-   "potm2607b",
-   "weic2418a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    2340
-   ],
-   [
-    "earth_exp65",
-    2116
-   ]
-  ],
-  "hashes": [
-   14761841357909716992,
-   6353781013063155712,
-   2026070689039908880,
-   23837620278689792,
-   12728507036109148296,
-   23838407934137241
-  ]
- },
- {
-  "id": "20261022_0247",
-  "t": "2026-10-22T15:18:29+00:00",
-  "template": "nebulae",
-  "music": "Impact Prelude",
-  "hook": "You are smaller than you think.",
-  "closer": "YOU ARE SMALLER THAN YOU THINK",
-  "assets": [
-   "weic2411b",
-   "potm2507a",
-   "potw2537a",
-   "heic2505g",
-   "heic2505g",
-   "heic1801a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    2814
-   ],
-   [
-    "earth_exp65",
-    140
-   ]
-  ],
-  "hashes": [
-   16278269821572929536,
-   8102239683029766224,
-   4082161978313469125,
-   42211277779509248,
-   2943268315903431853,
-   16201919561790914560
-  ]
- },
- {
   "id": "20261022_0277",
   "t": "2026-10-22T21:29:35+00:00",
   "template": "classic",
@@ -4943,5 +4875,51 @@
   "narrated": true,
   "clean": false,
   "sound": "7154203830077523970"
+ },
+ {
+  "id": "20261230_2002",
+  "t": "2026-12-30T14:37:41+00:00",
+  "template": "roman",
+  "music": "Jon Bj\u00f6rk - Careful Consideration",
+  "hook": "Every birthday you've had, on Earth",
+  "closer": "SEND THIS TO SOMEONE YOU'D LOOK UP WITH",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   29397025798750208,
+   15634660492471508446,
+   3944053971072639201,
+   14455389304182588411,
+   13890473578765271232,
+   14481540937173442592
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "6773562969839110145"
+ },
+ {
+  "id": "20261230_2009",
+  "t": "2026-12-30T14:38:03+00:00",
+  "template": "sizes",
+  "music": "Adri\u00e1n Berenguer - Reborn",
+  "hook": "Mars's moons are smaller than London",
+  "closer": "LONDON IS 476 PITCHES ACROSS",
+  "assets": [
+   "sizes_home"
+  ],
+  "windows": [],
+  "hashes": [
+   22752128890068992,
+   35608536838208,
+   207775885312,
+   603845591168,
+   73299656704,
+   211951334457601
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "6862233406797793282"
  }
 ]
