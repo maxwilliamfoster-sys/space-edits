@@ -4954,6 +4954,49 @@
    "assets": [
     "sizes_home"
    ]
+  },
+  {
+   "id": "20261230_2011",
+   "seed": 2011,
+   "template": "roman",
+   "music": "Frozen Silence - Dark Piano",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_orion",
+    "roman_fornax",
+    "roman_abell",
+    "roman_galcen",
+    "roman_fornax",
+    "roman_galcen",
+    "roman_abell",
+    "roman_galcen",
+    "roman_abell",
+    "roman_orion",
+    "roman_galcen",
+    "roman_orion",
+    "roman_lmc"
+   ]
+  },
+  {
+   "id": "20261230_2018",
+   "seed": 2018,
+   "template": "sizes",
+   "music": "\u9b4f\u4e1c\u660e - \u5b64\u72ec\u7684\u821e\u8005\u964dD\u5927\u8c03",
+   "qc": true,
+   "assets": [
+    "sizes_dwarfs"
+   ]
+  },
+  {
+   "id": "20261230_2019",
+   "seed": 2019,
+   "template": "sizes",
+   "music": "\u9b4f\u4e1c\u660e - \u5b64\u72ec\u7684\u821e\u8005\u964dD\u5927\u8c03",
+   "qc": true,
+   "assets": [
+    "sizes_planets"
+   ]
   }
  ],
  "usage": {
@@ -5278,21 +5321,21 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 98,
-  "roman_orion": 62,
+  "roman_abell": 101,
+  "roman_orion": 65,
   "earth_rise": 12,
   "roman_carina": 77,
-  "roman_lmc": 56,
-  "roman_galcen": 80,
-  "earth_marble": 23,
-  "roman_fornax": 48,
-  "sizes_planets": 2,
+  "roman_lmc": 57,
+  "roman_galcen": 84,
+  "earth_marble": 24,
+  "roman_fornax": 50,
+  "sizes_planets": 3,
   "sizes_giants": 6,
   "sizes_home": 6,
   "sizes_stars": 2,
   "sizes_rocks": 2,
   "sizes_small": 2,
-  "sizes_dwarfs": 3,
+  "sizes_dwarfs": 4,
   "sizes_worlds": 2
  }
 }

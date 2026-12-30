@@ -1,75 +1,5 @@
 [
  {
-  "id": "20261022_0277",
-  "t": "2026-10-22T21:29:35+00:00",
-  "template": "classic",
-  "music": "Eternal Hope",
-  "hook": "This is how big the universe really is.",
-  "closer": "EVERYTHING YOU LOVE IS ON ONE SPECK",
-  "assets": [
-   "heic1914b",
-   "weic2517c",
-   "weic2517c",
-   "heic1711a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    118
-   ],
-   [
-    "earth_exp65",
-    468
-   ],
-   [
-    "sdo_year6",
-    210
-   ]
-  ],
-  "hashes": [
-   9553586151592296448,
-   17339762026567141328,
-   178561298464768,
-   208039575560,
-   633322388586496,
-   1506819442597851745
-  ]
- },
- {
-  "id": "20261022_0302",
-  "t": "2026-10-22T21:32:46+00:00",
-  "template": "nebulae",
-  "music": "Epic Unease",
-  "hook": "Zoom out. Keep zooming out.",
-  "closer": "EVERYTHING YOU LOVE IS ON ONE SPECK",
-  "assets": [
-   "potw2507a",
-   "potw2317a",
-   "potw2534a",
-   "heic1901b",
-   "heic1901b",
-   "weic2522a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    2698
-   ],
-   [
-    "earth_exp65",
-    1624
-   ]
-  ],
-  "hashes": [
-   10249188639954173952,
-   12073903145903588142,
-   6331779849947264,
-   15059755665805148160,
-   16204216376904147413,
-   246443715748450
-  ]
- },
- {
   "id": "20261022_0335",
   "t": "2026-10-22T21:35:43+00:00",
   "template": "tour",
@@ -4921,5 +4851,51 @@
   "narrated": true,
   "clean": false,
   "sound": "6862233406797793282"
+ },
+ {
+  "id": "20261230_2011",
+  "t": "2026-12-30T22:19:18+00:00",
+  "template": "roman",
+  "music": "Frozen Silence - Dark Piano",
+  "hook": "Your soulmate is somewhere on Earth",
+  "closer": "YOU ARE MADE OF THIS",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   27145157265588224,
+   9525219626417414212,
+   7799245238833838460,
+   16196299769699942624,
+   16497987676940853452,
+   1221865770810614884
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7155827568371828737"
+ },
+ {
+  "id": "20261230_2019",
+  "t": "2026-12-30T22:19:31+00:00",
+  "template": "sizes",
+  "music": "\u9b4f\u4e1c\u660e - \u5b64\u72ec\u7684\u821e\u8005\u964dD\u5927\u8c03",
+  "hook": "The Moon next to the giant planets",
+  "closer": "1,300 EARTHS FIT INSIDE JUPITER",
+  "assets": [
+   "sizes_planets"
+  ],
+  "windows": [],
+  "hashes": [
+   171242752886972418,
+   216199791958306818,
+   216204344623640577,
+   72111405417902337,
+   72084741187186689,
+   144247888338223617
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7403235291638859777"
  }
 ]
