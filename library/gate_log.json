@@ -1,35 +1,5 @@
 [
  {
-  "id": "20261022_0377",
-  "t": "2026-10-22T21:39:03+00:00",
-  "template": "tour",
-  "music": "Cut and Run",
-  "hook": "Earth is not the main character.",
-  "closer": "AND YOU THOUGHT YOUR PROBLEMS WERE BIG",
-  "assets": [
-   "heic2312b",
-   "potw2514a",
-   "potm2602a",
-   "heic2011c",
-   "heic2011c",
-   "potm2312a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    846
-   ]
-  ],
-  "hashes": [
-   13902859302785835256,
-   67264723211843808,
-   247160484397056,
-   3785769874994,
-   20276997753216009,
-   924214496566509857
-  ]
- },
- {
   "id": "20261023_0391",
   "t": "2026-10-23T00:06:49+00:00",
   "template": "nebulae",
@@ -4890,5 +4860,28 @@
   "narrated": false,
   "clean": false,
   "sound": "7676575508050348033"
+ },
+ {
+  "id": "20261231_2029",
+  "t": "2026-12-31T22:01:51+00:00",
+  "template": "roman",
+  "music": "SOL - Sundial Dreams",
+  "hook": "Everyone you love, on 1 tiny dot",
+  "closer": "AND WE'VE ONLY JUST STARTED LOOKING",
+  "assets": [
+   "roman_orion"
+  ],
+  "windows": [],
+  "hashes": [
+   29396957079273472,
+   13903351887115251908,
+   16617403998718845350,
+   18230559183695044832,
+   18014395180629684960,
+   18157520258480661174
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7407403480664786945"
  }
 ]
