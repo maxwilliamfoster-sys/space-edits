@@ -1964,18 +1964,22 @@
   "due": "2026-12-30T22:00:00Z",
   "file": "space_20261229_1984.mp4",
   "mode": "own",
-  "status": "scheduled",
+  "status": "sent",
   "via": "zernio",
-  "sound": "7557010246070421520"
+  "sound": "7557010246070421520",
+  "sent_at": "2026-12-30T22:02:31.876Z",
+  "link": "https://www.tiktok.com/@mcfiddler.bob/video/7725220809416953121"
  },
  "20261229_1986": {
   "post": "6b34326d47f8e1c383b0ad42",
   "due": "2026-12-31T12:00:00Z",
   "file": "space_20261229_1986.mp4",
   "mode": "own",
-  "status": "scheduled",
+  "status": "sent",
   "via": "zernio",
-  "sound": "7418359111711426577"
+  "sound": "7418359111711426577",
+  "sent_at": "2026-12-31T12:03:17.291Z",
+  "link": "https://www.tiktok.com/@mcfiddler.bob/video/7725437413975199015"
  },
  "20261229_1999": {
   "post": "6b34327cae97052adec00fa4",
@@ -2021,5 +2025,14 @@
   "status": "scheduled",
   "via": "zernio",
   "sound": "7403235291638859777"
+ },
+ "20261231_2022": {
+  "post": "6b366b160dee14915d965ef9",
+  "due": "2027-01-02T12:00:00Z",
+  "file": "space_20261231_2022.mp4",
+  "mode": "own",
+  "status": "scheduled",
+  "via": "zernio",
+  "sound": "7676575508050348033"
  }
 }

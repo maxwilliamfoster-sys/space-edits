@@ -1,35 +1,5 @@
 [
  {
-  "id": "20261022_0335",
-  "t": "2026-10-22T21:35:43+00:00",
-  "template": "tour",
-  "music": "Call to Adventure",
-  "hook": "Earth is not the main character.",
-  "closer": "AND WE ARE ONE TINY ROCK",
-  "assets": [
-   "weic2332a",
-   "heic1910b",
-   "weic2514b",
-   "heic1720a",
-   "heic1720a",
-   "heic1816b"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    1784
-   ]
-  ],
-  "hashes": [
-   15914844834619768896,
-   13526817550581164093,
-   17429177676396003328,
-   805306368,
-   4845962636853141730,
-   448908728831052800
-  ]
- },
- {
   "id": "20261022_0377",
   "t": "2026-10-22T21:39:03+00:00",
   "template": "tour",
@@ -4897,5 +4867,28 @@
   "narrated": true,
   "clean": false,
   "sound": "7403235291638859777"
+ },
+ {
+  "id": "20261231_2022",
+  "t": "2026-12-31T14:47:53+00:00",
+  "template": "roman",
+  "music": "L\u00edricus Instrumental - Dreamy Piano",
+  "hook": "8 billion of us on one planet",
+  "closer": "SEND THIS TO SOMEONE YOU'D LOOK UP WITH",
+  "assets": [
+   "roman_fornax"
+  ],
+  "windows": [],
+  "hashes": [
+   27056782405796064,
+   12752078798268987640,
+   14480441581865462756,
+   18446353225592631296,
+   4106430154984710154,
+   17468462269641312424
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7676575508050348033"
  }
 ]

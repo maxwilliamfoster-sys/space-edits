@@ -4997,6 +4997,29 @@
    "assets": [
     "sizes_planets"
    ]
+  },
+  {
+   "id": "20261231_2022",
+   "seed": 2022,
+   "template": "roman",
+   "music": "L\u00edricus Instrumental - Dreamy Piano",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_lmc",
+    "roman_galcen",
+    "roman_carina",
+    "roman_lmc",
+    "roman_carina",
+    "roman_abell",
+    "roman_galcen",
+    "roman_lmc",
+    "roman_abell",
+    "roman_galcen",
+    "roman_lmc",
+    "roman_galcen",
+    "roman_fornax"
+   ]
   }
  ],
  "usage": {
@@ -5321,14 +5344,14 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 101,
+  "roman_abell": 103,
   "roman_orion": 65,
-  "earth_rise": 12,
-  "roman_carina": 77,
-  "roman_lmc": 57,
-  "roman_galcen": 84,
+  "earth_rise": 13,
+  "roman_carina": 79,
+  "roman_lmc": 61,
+  "roman_galcen": 88,
   "earth_marble": 24,
-  "roman_fornax": 50,
+  "roman_fornax": 51,
   "sizes_planets": 3,
   "sizes_giants": 6,
   "sizes_home": 6,
