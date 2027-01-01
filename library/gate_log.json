@@ -1,72 +1,5 @@
 [
  {
-  "id": "20261023_0391",
-  "t": "2026-10-23T00:06:49+00:00",
-  "template": "nebulae",
-  "music": "Eternal Hope",
-  "hook": "How small are you? Watch this.",
-  "closer": "ALL OF HISTORY HAPPENED ON ONE SPECK",
-  "assets": [
-   "potm2408a",
-   "heic1812c",
-   "potm2604c",
-   "weic2518b",
-   "weic2518b",
-   "weic2305a"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    2042
-   ],
-   [
-    "earth_exp65",
-    600
-   ]
-  ],
-  "hashes": [
-   10393589892319543296,
-   14454477344210019264,
-   17577779078880621682,
-   27553084959907840,
-   15055780810750737656,
-   13835498447278497954
-  ]
- },
- {
-  "id": "20261023_0393",
-  "t": "2026-10-23T06:12:38+00:00",
-  "template": "deep",
-  "music": "Impact Prelude",
-  "hook": "This is how big the universe really is.",
-  "closer": "AND YOU THOUGHT YOUR PROBLEMS WERE BIG",
-  "assets": [
-   "potm2502a",
-   "potw2329a",
-   "weic2503c",
-   "weic2503c",
-   "potm2606b"
-  ],
-  "windows": [
-   [
-    "earth_exp65",
-    22
-   ],
-   [
-    "sdo_year6",
-    180
-   ]
-  ],
-  "hashes": [
-   11301902862548730106,
-   17940362352205006064,
-   11593093256757181680,
-   15336049312957958,
-   70699319296,
-   150083447230208
-  ]
- },
- {
   "id": "20261023_0397",
   "t": "2026-10-23T20:20:48+00:00",
   "template": "classic",
@@ -4883,5 +4816,51 @@
   "narrated": false,
   "clean": false,
   "sound": "7407403480664786945"
+ },
+ {
+  "id": "20270101_2031",
+  "t": "2027-01-01T15:14:54+00:00",
+  "template": "roman",
+  "music": "Ember - Peaceful Piano",
+  "hook": "Everyone you miss is on Earth",
+  "closer": "TELL SOMEONE YOU LOVE THEM",
+  "assets": [
+   "roman_lmc"
+  ],
+  "windows": [],
+  "hashes": [
+   29326588335095808,
+   15041729115407771641,
+   17905797516725583872,
+   16782908613118562038,
+   14187570556580716772,
+   1217344579005588580
+  ],
+  "narrated": false,
+  "clean": false,
+  "sound": "7664948391051249680"
+ },
+ {
+  "id": "20270101_2037",
+  "t": "2027-01-01T15:15:19+00:00",
+  "template": "sizes",
+  "music": "Aghata Ashanti - In the Touch of Silence",
+  "hook": "The smallest worlds out there vs London",
+  "closer": "EARTH IS 255 LONDONS WIDE",
+  "assets": [
+   "sizes_dwarfs"
+  ],
+  "windows": [],
+  "hashes": [
+   282860848579942657,
+   216791132316700929,
+   144786743894278400,
+   144892322884172032,
+   144892046795145473,
+   433687822675804417
+  ],
+  "narrated": true,
+  "clean": false,
+  "sound": "7437199130570967057"
  }
 ]

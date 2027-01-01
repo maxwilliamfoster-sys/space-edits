@@ -5043,6 +5043,39 @@
     "roman_galcen",
     "roman_orion"
    ]
+  },
+  {
+   "id": "20270101_2031",
+   "seed": 2031,
+   "template": "roman",
+   "music": "Ember - Peaceful Piano",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_carina",
+    "roman_abell",
+    "roman_carina",
+    "roman_orion",
+    "roman_carina",
+    "roman_orion",
+    "roman_abell",
+    "roman_galcen",
+    "roman_orion",
+    "roman_carina",
+    "roman_abell",
+    "roman_galcen",
+    "roman_lmc"
+   ]
+  },
+  {
+   "id": "20270101_2037",
+   "seed": 2037,
+   "template": "sizes",
+   "music": "Aghata Ashanti - In the Touch of Silence",
+   "qc": true,
+   "assets": [
+    "sizes_dwarfs"
+   ]
   }
  ],
  "usage": {
@@ -5367,13 +5400,13 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 105,
-  "roman_orion": 66,
+  "roman_abell": 108,
+  "roman_orion": 69,
   "earth_rise": 13,
-  "roman_carina": 79,
-  "roman_lmc": 65,
-  "roman_galcen": 92,
-  "earth_marble": 25,
+  "roman_carina": 83,
+  "roman_lmc": 66,
+  "roman_galcen": 94,
+  "earth_marble": 26,
   "roman_fornax": 53,
   "sizes_planets": 3,
   "sizes_giants": 6,
@@ -5381,7 +5414,7 @@
   "sizes_stars": 2,
   "sizes_rocks": 2,
   "sizes_small": 2,
-  "sizes_dwarfs": 4,
+  "sizes_dwarfs": 5,
   "sizes_worlds": 2
  }
 }
