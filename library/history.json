@@ -5076,6 +5076,39 @@
    "assets": [
     "sizes_dwarfs"
    ]
+  },
+  {
+   "id": "20270101_2039",
+   "seed": 2039,
+   "template": "roman",
+   "music": "nohssiwi & insensible & .diedlonely - memories143 (.diedlonely remix)",
+   "qc": true,
+   "assets": [
+    "earth_marble",
+    "roman_lmc",
+    "roman_carina",
+    "roman_galcen",
+    "roman_carina",
+    "roman_abell",
+    "roman_carina",
+    "roman_galcen",
+    "roman_carina",
+    "roman_abell",
+    "roman_lmc",
+    "roman_carina",
+    "roman_lmc",
+    "roman_fornax"
+   ]
+  },
+  {
+   "id": "20270101_2046",
+   "seed": 2046,
+   "template": "sizes",
+   "music": "\u306e\u308b - under the snowy sky",
+   "qc": true,
+   "assets": [
+    "sizes_small"
+   ]
   }
  ],
  "usage": {
@@ -5400,20 +5433,20 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 108,
+  "roman_abell": 110,
   "roman_orion": 69,
   "earth_rise": 13,
-  "roman_carina": 83,
-  "roman_lmc": 66,
-  "roman_galcen": 94,
-  "earth_marble": 26,
-  "roman_fornax": 53,
+  "roman_carina": 88,
+  "roman_lmc": 69,
+  "roman_galcen": 96,
+  "earth_marble": 27,
+  "roman_fornax": 54,
   "sizes_planets": 3,
   "sizes_giants": 6,
   "sizes_home": 6,
   "sizes_stars": 2,
   "sizes_rocks": 2,
-  "sizes_small": 2,
+  "sizes_small": 3,
   "sizes_dwarfs": 5,
   "sizes_worlds": 2
  }
