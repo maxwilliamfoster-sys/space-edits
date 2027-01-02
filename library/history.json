@@ -5109,6 +5109,29 @@
    "assets": [
     "sizes_small"
    ]
+  },
+  {
+   "id": "20270102_2052",
+   "seed": 2052,
+   "template": "roman",
+   "music": "rexlity - my dark fantasy dream",
+   "qc": true,
+   "assets": [
+    "earth_rise",
+    "roman_carina",
+    "roman_fornax",
+    "roman_abell",
+    "roman_galcen",
+    "roman_abell",
+    "roman_fornax",
+    "roman_abell",
+    "roman_carina",
+    "roman_abell",
+    "roman_carina",
+    "roman_abell",
+    "roman_galcen",
+    "roman_orion"
+   ]
   }
  ],
  "usage": {
@@ -5433,14 +5456,14 @@
   "potw2422a": 1,
   "potm2512b": 1,
   "potm2402a": 1,
-  "roman_abell": 110,
-  "roman_orion": 69,
-  "earth_rise": 13,
-  "roman_carina": 88,
+  "roman_abell": 115,
+  "roman_orion": 70,
+  "earth_rise": 14,
+  "roman_carina": 91,
   "roman_lmc": 69,
-  "roman_galcen": 96,
+  "roman_galcen": 98,
   "earth_marble": 27,
-  "roman_fornax": 54,
+  "roman_fornax": 56,
   "sizes_planets": 3,
   "sizes_giants": 6,
   "sizes_home": 6,
